@@ -8,7 +8,8 @@ mkdir -p build
 
 echo "🌸 Compiling…"
 swift build -c release
-BIN="$(swift build -c release --show-bin-path)/Vorleser"
+BIN_DIR="$(swift build -c release --show-bin-path)"
+BIN="$BIN_DIR/Vorleser"
 
 if [ ! -f build/AppIcon.icns ]; then
   echo "🎀 Drawing icon…"
@@ -19,10 +20,13 @@ fi
 
 echo "📦 Bundling…"
 rm -rf "$APP"
-mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
+mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources" "$APP/Contents/Frameworks"
 cp Resources/Info.plist "$APP/Contents/Info.plist"
 cp "$BIN" "$APP/Contents/MacOS/Vorleser"
 cp build/AppIcon.icns "$APP/Contents/Resources/AppIcon.icns"
+# Sparkle (auto-update): embed the framework, keeping its symlinks.
+ditto "$BIN_DIR/Sparkle.framework" "$APP/Contents/Frameworks/Sparkle.framework"
+install_name_tool -add_rpath "@executable_path/../Frameworks" "$APP/Contents/MacOS/Vorleser" 2>/dev/null || true
 
 # Sign with a stable identity (keeps the Accessibility permission across rebuilds), else ad-hoc.
 # Create the identity once with ./scripts/setup-signing.sh
@@ -34,7 +38,14 @@ if [ -z "$IDENTITY" ] && security find-certificate -c "Vorleser Local Signing" "
 fi
 STABLE=1
 if [ -z "$IDENTITY" ]; then IDENTITY="-"; STABLE=0; echo "⚠️  Ad-hoc signing: Accessibility permission resets each build (run ./scripts/setup-signing.sh once)"; fi
-codesign --force --deep --sign "$IDENTITY" "$APP"
+# Inside-out signing (Sparkle's helpers first, then the framework, then the app).
+SPK="$APP/Contents/Frameworks/Sparkle.framework/Versions/B"
+for item in "$SPK/XPCServices/Installer.xpc" "$SPK/XPCServices/Downloader.xpc" "$SPK/Autoupdate" "$SPK/Updater.app"; do
+  [ -e "$item" ] && codesign --force --sign "$IDENTITY" --preserve-metadata=entitlements "$item"
+done
+codesign --force --sign "$IDENTITY" "$APP/Contents/Frameworks/Sparkle.framework"
+codesign --force --sign "$IDENTITY" "$APP"
+codesign --verify --deep --strict "$APP"
 
 rm -f build/Vorleser.zip
 ditto -c -k --keepParent "$APP" build/Vorleser.zip

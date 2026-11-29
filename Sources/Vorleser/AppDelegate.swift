@@ -32,6 +32,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
         watcher.onSelectionGesture = { [weak self] p, multi in self?.handleSelectionGesture(at: p, multiClick: multi) }
         ContextSense.prewarm()
+        Updater.shared.start()
         watcher.onMouseDown = { [weak self] p in
             self?.panel.handleOutsideClick(p)
             self?.bubble.handleOutsideClick(p)
@@ -156,7 +157,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     func menuNeedsUpdate(_ menu: NSMenu) {
         menu.removeAllItems()
 
-        let title = NSMenuItem(title: "🌸 Vorleser", action: nil, keyEquivalent: "")
+        let title = NSMenuItem(title: "🌸 Vorleser \(Updater.version)", action: nil, keyEquivalent: "")
         title.isEnabled = false
         menu.addItem(title)
         menu.addItem(.separator())
@@ -235,6 +236,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             warn.target = self
             menu.addItem(warn)
         }
+        if Updater.shared.isAvailable {
+            let upd = NSMenuItem(title: "Kiểm tra cập nhật…", action: #selector(checkUpdates), keyEquivalent: "")
+            upd.target = self
+            menu.addItem(upd)
+        }
         menu.addItem(.separator())
         let quit = NSMenuItem(title: "Thoát", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
         menu.addItem(quit)
@@ -252,6 +258,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     @objc private func selectLang(_ sender: NSMenuItem) {
         if let raw = sender.representedObject as? String, let l = TargetLang(rawValue: raw) { model.switchTarget(l) }
     }
+
+    @objc private func checkUpdates() { Updater.shared.checkForUpdates() }
 
     @objc private func togglePause() { settings.paused.toggle() }
 

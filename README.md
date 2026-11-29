@@ -71,6 +71,14 @@ Khi học tiếng Đức, gặp từ không biết đọc thì phải copy, mở
 - Theme **Hồng sữa ☁️** và **Hồng đêm 🌙**.
 - Lưu cache từ điển: từ đã tra một lần sau đó mở trong khoảng 0.02 giây, tra được cả khi mất mạng.
 
+## 🔄 Cập nhật tự động
+
+App tự kiểm tra bản mới mỗi ngày bằng [Sparkle](https://sparkle-project.org). Khi có bản mới, app hiện hộp thoại có ghi chú thay đổi, người dùng bấm **Cài đặt** thì app tự tải, kiểm tra chữ ký, cài và mở lại. Kiểm tra bằng tay: menu bar → **Kiểm tra cập nhật…**, hoặc Cài đặt → **Kiểm tra ngay**.
+
+- Nguồn cập nhật: `appcast.xml` trên [GitHub Releases](https://github.com/duclong565/Dustch-Translator/releases) (bản mới nhất).
+- Mỗi bản cập nhật được ký **EdDSA**. App chỉ cài bản có chữ ký khớp với public key trong `Info.plist`.
+- Bản cập nhật được ký app bằng cùng chứng chỉ nên **quyền Trợ năng được giữ nguyên**.
+
 ## Phím tắt
 
 | Phím | Tác dụng |
@@ -114,6 +122,19 @@ Gửi file `build/Vorleser.zip`, giải nén rồi kéo vào **Applications**. A
 xattr -cr /Applications/Vorleser.app
 ```
 
+## Phát hành bản mới (dành cho người phát triển)
+
+```bash
+./scripts/setup-updates.sh                                   # 1 lần: tạo khoá ký cập nhật
+./scripts/release.sh 1.2 "Sửa lỗi panel; Thêm phím tắt mới"   # mỗi lần phát hành
+```
+
+`release.sh` sẽ: tăng số phiên bản → build → nén zip → ký EdDSA → tạo `appcast.xml` → commit, tag `v1.2`, push → tạo GitHub Release (đính kèm zip và appcast). Ghi chú thay đổi ngăn cách bằng `;`, mỗi ý thành một dòng trong hộp thoại cập nhật.
+
+> ⚠️ **Sao lưu 2 thứ này** (password manager hoặc iCloud Keychain). Mất thì người đã cài app sẽ không nhận được cập nhật, hoặc phải cấp lại quyền:
+> - Khoá ký cập nhật: `~/Library/Application Support/Vorleser-Release/sparkle_ed25519_private.key`
+> - Chứng chỉ ký app: keychain `~/Library/Keychains/vorleser-signing.keychain-db` (mật khẩu `vorleser`)
+
 ## Dữ liệu & quyền riêng tư
 
 | Việc | Ở đâu |
@@ -124,6 +145,7 @@ xattr -cr /Applications/Vorleser.app
 | Tra từ điển | Gửi **từ** đang tra tới `de.wiktionary.org` (lưu cache 14 ngày trong `~/Library/Caches/Vorleser`) |
 | Dịch khi chưa có gói Apple, hoặc giọng Google | Gửi chữ đang tra tới Google Translate |
 | Sổ từ | `~/Library/Application Support/Vorleser/words.json` |
+| Kiểm tra cập nhật | Tải `appcast.xml` từ GitHub mỗi ngày một lần |
 
 App không có tài khoản, không thu thập số liệu sử dụng, không dùng API key.
 
@@ -155,10 +177,13 @@ Sources/Vorleser/
   VocabStore.swift       lưu sổ từ, xuất CSV cho Anki
   Theme.swift            bảng màu hồng sữa / hồng đêm
   HotKey.swift           phím tắt toàn cục (Carbon)
+  Updater.swift          tự cập nhật (Sparkle)
 scripts/
   build.sh               build → .app → ký → zip (→ cài)
   setup-signing.sh       tạo chứng chỉ ký cố định
   make-icon.swift        vẽ icon app
+  setup-updates.sh       tạo khoá EdDSA để ký bản cập nhật
+  release.sh             phát hành: version → build → ký → appcast → GitHub Release
 ```
 
 Một vài quyết định kỹ thuật:

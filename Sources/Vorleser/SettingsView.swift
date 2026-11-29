@@ -98,6 +98,7 @@ struct GeneralSettingsView: View {
     @State private var langStatus: LanguageAvailability.Status?
     @State private var downloadConfig: TranslationSession.Configuration?
     @State private var loginEnabled = SMAppService.mainApp.status == .enabled
+    @State private var autoUpdate = Updater.shared.automaticallyChecks
     @State private var voices: [AVSpeechSynthesisVoice] = Speaker.germanVoices()
     private let timer = Timer.publish(every: 2, on: .main, in: .common).autoconnect()
     private var t: Theme { settings.palette }
@@ -175,11 +176,20 @@ struct GeneralSettingsView: View {
                             .font(.system(size: 12))
                     }
                 }
-                Card(title: "🎀 Giao diện & khởi động") {
+                Card(title: "🎀 Giao diện, khởi động & cập nhật") {
                     Picker("Theme", selection: $settings.theme) {
                         ForEach(ThemeChoice.allCases) { Text($0.label).tag($0) }
                     }
                     .pickerStyle(.segmented)
+                    if Updater.shared.isAvailable {
+                        HStack {
+                            Toggle("Tự kiểm tra bản mới mỗi ngày", isOn: $autoUpdate)
+                                .onChange(of: autoUpdate) { _, on in Updater.shared.automaticallyChecks = on }
+                            Spacer()
+                            Button("Kiểm tra ngay") { Updater.shared.checkForUpdates() }
+                        }
+                    }
+                    Text("Phiên bản \(Updater.version)").font(.system(size: 11)).foregroundStyle(t.subtext)
                     Toggle("Mở Vorleser khi đăng nhập máy", isOn: $loginEnabled)
                         .onChange(of: loginEnabled) { _, on in
                             do { if on { try SMAppService.mainApp.register() } else { try SMAppService.mainApp.unregister() } }
