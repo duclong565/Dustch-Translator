@@ -1,6 +1,11 @@
 import Foundation
 
 /// Everything we pull out of a German Wiktionary entry.
+struct Idiom: Equatable {
+    var title: String
+    var note: String?   // inline explanation after "–", if Wiktionary gives one
+}
+
 struct WordInfo: Equatable {
     var lemma: String
     var queried: String
@@ -19,6 +24,8 @@ struct WordInfo: Equatable {
     var english: [String] = []
     var vietnamese: [String] = []
     var isProperNoun = false
+    /// Redewendungen / Sprichwörter listed on the entry ("jemandem einen Bären aufbinden").
+    var idioms: [Idiom] = []
     /// Compound split when the whole word has no entry: ["Krankenversicherung", "Karte"].
     var compoundParts: [String] = []
 
@@ -177,6 +184,13 @@ enum Wiktionary {
         return nil
     }
 
+    /// First meaning of an idiom's own page ("jemanden anlügen, täuschen").
+    static func idiomMeaning(_ title: String) async -> String? {
+        guard case .page(let text) = await store.page(title), let sec = germanSection(text),
+              let block = blocks(of: sec).first else { return nil }
+        return parse(block, title: title).meanings.first
+    }
+
     /// First reading only (debug CLI).
     static func lookup(_ raw: String) async -> WordInfo? { await lookupAll(raw).entries.first }
 
@@ -318,14 +332,23 @@ enum Wiktionary {
             // Regional preamble "Deutschland sonst Südafrika (KwaZulu-Natal): …" → just the meaning.
             .map { $0.replacingOccurrences(of: #"^[^:]{0,60}\b(Deutschland|Österreich|Schweiz|Südafrika|sonst)\b[^:]{0,40}:\s*"#,
                                             with: "", options: .regularExpression) }
+            .map { $0.replacingOccurrences(of: #"^[\s),;:.]+"#, with: "", options: .regularExpression) }
             .filter { !$0.isEmpty }
-        var ordered = all.enumerated()
-            .sorted { (learnerPenalty($0.element), $0.offset) < (learnerPenalty($1.element), $1.offset) }
-            .map(\.element)
-        // Sensitive senses are dropped entirely when at least two everyday ones remain.
-        let everyday = ordered.filter { learnerPenalty($0) < 3 }
+        // Keep Wiktionary's order (re-sorting by labels pushed "pine tree" and "lock" down);
+        // only sensitive senses are dropped, when at least two everyday ones remain.
+        var ordered = all
+        let everyday = all.filter { learnerPenalty($0) < 3 }
         if everyday.count >= 2 { ordered = everyday }
         info.meanings = Array(ordered.prefix(5))
+
+        for section in ["Redewendungen", "Sprichwörter"] {
+            for line in subsection(section, in: block) {
+                guard let title = firstMatch(#"\[\[([^\]|]+)"#, in: line) else { continue }
+                var note: String?
+                if let dash = line.range(of: " – ") { note = clean(String(line[dash.upperBound...])) }
+                info.idioms.append(Idiom(title: clean(title), note: note?.isEmpty == true ? nil : note))
+            }
+        }
 
         // Prefer examples for meanings [1]/[2] so they match what's shown first.
         let exampleLines = subsection("Beispiele", in: block)
@@ -529,6 +552,12 @@ extension WordInfo {
         return target == .vi ? m.vi : m.en
     }
 
+    /// "zu + Dativ", "jemanden etwas heißen", "mit Akkusativ": grammar patterns a learner must see in German.
+    static func isGermanPattern(_ l: String) -> Bool {
+        l.contains("+") || ["jemand", "etwas", "sich ", "Dativ", "Akkusativ", "Genitiv", "Nominativ"].contains { l.contains($0) }
+            || l.split(separator: " ").count >= 3
+    }
+
     /// Unknown short abbreviations ("Bedva.") and long junk mean nothing to a learner — hide them.
     static func showLabel(_ l: String) -> Bool {
         if labelName(l, target: .vi) != l { return true }
@@ -551,6 +580,7 @@ extension WordInfo {
             ("Konjunktiv Präteritum", "giả định II", "subjunctive II"), ("Konjunktiv Präsens", "giả định I", "subjunctive I"),
             ("Maskulinum", "giống đực", "masculine"), ("Femininum", "giống cái", "feminine"),
             ("der Nebensatzkonjugation", "(mệnh đề phụ)", "(subordinate clause)"),
+            ("Partizip Perfekt", "phân từ II", "past participle"), (" von ", " của ", " of "),
             ("Konjunktiv II", "giả định II", "subjunctive II"), ("Konjunktiv I", "giả định I", "subjunctive I"),
             ("Partizip II", "phân từ II", "past participle"), ("Partizip I", "phân từ I", "present participle"),
             ("Singular", "số ít", "singular"), ("Plural", "số nhiều", "plural"),

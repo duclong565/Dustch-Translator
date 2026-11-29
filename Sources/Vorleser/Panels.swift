@@ -105,7 +105,7 @@ final class LookupPanelController {
         if model.isSettled { reveal(); return }
         let w = DispatchWorkItem { [weak self] in self?.reveal() }
         revealWork = w
-        DispatchQueue.main.asyncAfter(deadline: .now() + 1.0, execute: w)
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.45, execute: w)
     }
 
     private func reveal() {

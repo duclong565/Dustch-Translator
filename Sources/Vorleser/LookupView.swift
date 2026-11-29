@@ -216,7 +216,7 @@ struct LookupView: View {
                     sectionTitle(L("🧠 Trong câu này", "🧠 In this sentence"))
                     Spacer()
                     if let g = model.contextGloss {
-                        Text(g.byAI ? L("✨ AI trên máy", "✨ on-device AI") : L("📐 đoán theo ngữ pháp", "📐 grammar guess"))
+                        Text(sourceBadge(g))
                             .font(ui.font(9, .bold))
                             .foregroundStyle(t.subtext)
                     }
@@ -226,6 +226,24 @@ struct LookupView: View {
                     .italic(!t.isPixel)
                     .lineLimit(3)
                     .fixedSize(horizontal: false, vertical: true)
+                // The whole sentence translated — what Google Translate shows; always the most reliable line.
+                if let st = model.sentenceTranslation {
+                    Text("→ " + st)
+                        .font(ui.font(12))
+                        .foregroundStyle(t.subtext)
+                        .lineLimit(4)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                if let (idiom, meaning) = model.idiom {
+                    VStack(alignment: .leading, spacing: 1) {
+                        Text(L("📜 Thành ngữ: ", "📜 Idiom: ") + idiom.title)
+                            .font(ui.font(12, .bold))
+                            .foregroundStyle(t.accent)
+                        if let m = meaning ?? idiom.note {
+                            Text("= " + m).font(ui.font(12, .semibold)).fixedSize(horizontal: false, vertical: true)
+                        }
+                    }
+                }
                 if model.contextLoading && model.contextGloss == nil {
                     HStack(spacing: 6) { BouncingHearts(); Text(L("Đang hiểu ngữ cảnh…", "Reading the sentence…")).font(ui.font(11)).foregroundStyle(t.subtext) }
                 } else if let g = model.contextGloss {
@@ -244,6 +262,14 @@ struct LookupView: View {
             }
             .padding(10)
             .themedCard(t, fill: t.isPixel ? t.card : t.accentSoft.opacity(0.55), tail: .right)
+        }
+    }
+
+    private func sourceBadge(_ g: ContextGloss) -> String {
+        switch g.source {
+        case .ai: return L("✨ AI trên máy", "✨ on-device AI")
+        case .sentence: return L("🌐 theo bản dịch câu", "🌐 from the translated sentence")
+        case .grammar: return L("📐 theo ngữ pháp", "📐 by grammar")
         }
     }
 
@@ -279,6 +305,8 @@ struct LookupView: View {
                                     let plurals = Set(twins.map { $0.plural ?? "" })
                                     if plurals.count == twins.count, let pl = e.plural {
                                         Text("(Pl. \(pl))").fontWeight(.medium)
+                                    } else if let tr = model.candidateTranslations[settings.target], i < tr.count, !tr[i].isEmpty {
+                                        Text("(" + tr[i] + ")").fontWeight(.medium)
                                     } else if let m = e.meanings.first {
                                         // Same plural too (die Leiter = ladder / ladder in a stocking): first words of the meaning.
                                         Text("(" + WordInfo.splitLabels(m).text.split(separator: " ").prefix(3).joined(separator: " ") + "…)")
@@ -336,7 +364,7 @@ struct LookupView: View {
                 }
                 .buttonStyle(.plain)
             }
-            if model.context != nil, model.isWordLike, model.translation != nil, model.contextMeanings[settings.target] != nil {
+            if model.context != nil, model.isWordLike, model.translation != nil {
                 // The context card above has the meaning *in this sentence*; this box is the word in general.
                 Text(L("Nghĩa chung của từ", "General meaning"))
                     .font(ui.font(10, .semibold))

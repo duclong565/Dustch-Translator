@@ -21,11 +21,19 @@ final class LookupModel: ObservableObject {
     @Published private(set) var contextLoading = false
     /// What the word means in this sentence, from a real translator (bracket trick) — shown on the context card.
     @Published private(set) var contextMeanings: [TargetLang: String] = [:]
-    @Published private var contextMeaningPending = false
+    /// Whole sentence translated (shown on the context card, like Google Translate would).
+    @Published private(set) var sentenceTranslations: [TargetLang: String] = [:]
+    /// Each reading's own short translation (twin chips show it instead of a German definition).
+    @Published private(set) var candidateTranslations: [TargetLang: [String]] = [:]
+    /// Idiom from Wiktionary that matches the sentence, with its translated meaning.
+    @Published private(set) var idioms: [TargetLang: (Idiom, String?)] = [:]
 
     /// One meaning for the context card: in-sentence translation (bracket trick) → AI → dictionary translation.
     /// The bracket trick fails mostly on auxiliaries (würde, heiße), exactly where the AI's short answer is right.
-    var contextMeaning: String? { contextMeanings[target] ?? contextGloss?.meaning ?? translation?.text }
+    /// The word's meaning on the context card comes only from the translated sentence (or the AI if the user enabled it).
+    var contextMeaning: String? { contextMeanings[target] ?? (contextGloss?.byAI == true ? contextGloss?.meaning : nil) }
+    var sentenceTranslation: String? { sentenceTranslations[target] }
+    var idiom: (Idiom, String?)? { idioms[target] }
     /// Translations keyed by "lang|source text" — source is the lemma for words, the text for sentences.
     @Published private(set) var translations: [String: TranslationResult] = [:]
     @Published private(set) var translatingKeys: Set<String> = []
@@ -68,25 +76,25 @@ final class LookupModel: ObservableObject {
     /// ("sein (Possessivpronomen)" → "his", "einkaufen (Verb)" → "mua sắm", not "cửa hàng").
     private var translationSource: String {
         guard isWordLike, let info else { return text }
-        let same = entries.filter { $0.lemma == info.lemma }
-        if same.count > 1, Set(same.map { $0.partOfSpeech ?? "" }).count == 1, let def = info.meanings.first {
-            let short = WordInfo.splitLabels(def).text
-            return "\(info.lemma) (\(short.prefix(60)))"
-        }
-        if let pos = info.partOfSpeech, entries.count > 1 || pos.contains("Verb") || pos.contains("pronomen") {
-            return "\(info.lemma) (\(pos))"
-        }
-        return info.lemma
+        return Self.hintSource(for: info, among: entries)
     }
 
     /// Everything shown on the panel has arrived (the panel waits for this, up to ~1 s, so it doesn't jump).
     var isSettled: Bool {
-        !loadingDict && !translationPending && !contextLoading && !contextMeaningPending && glossingKeys.isEmpty
+        !loadingDict && !translationPending && !contextLoading && glossingKeys.isEmpty
     }
 
     private var translationPending: Bool { !translatingKeys.filter { $0.hasPrefix(target.rawValue + "|") }.isEmpty }
 
     var translation: TranslationResult? {
+        // A word with several readings: Wiktionary's own translation of the chosen one is safest.
+        if isWordLike, entries.count > 1, let info {
+            let curated = target == .vi ? info.vietnamese : info.english
+            if !curated.isEmpty { return TranslationResult(text: curated.prefix(3).joined(separator: ", "), source: "Wiktionary") }
+            if target == .vi, !info.english.isEmpty, let c = candidateTranslations[target], selected < c.count, !c[selected].isEmpty {
+                return TranslationResult(text: c[selected], source: "Wiktionary")
+            }
+        }
         if let t = translations[key(target, translationSource)] ?? translations[key(target, text)] { return t }
         // Translators down (no Apple pack + Google rate-limited): Wiktionary's own translations still help.
         guard !translationPending, let info else { return nil }
@@ -134,9 +142,8 @@ final class LookupModel: ObservableObject {
         AppSettings.shared.target = lang
         objectWillChange.send()
         refreshForSelection()
-        askContext()
+        resolveContext()
         checkApplePack()
-        fetchContextMeaning()
     }
 
     /// Pick another reading ("Nghĩa khác").
@@ -158,7 +165,9 @@ final class LookupModel: ObservableObject {
         contextGlosses = [:]
         contextLoading = false
         contextMeanings = [:]
-        contextMeaningPending = false
+        sentenceTranslations = [:]
+        candidateTranslations = [:]
+        idioms = [:]
         translations = [:]
         translatingKeys = []
         glosses = [:]
@@ -170,7 +179,6 @@ final class LookupModel: ObservableObject {
 
         translate(t, to: target) // instant feedback; replaced by the lemma translation when known
         checkApplePack()
-        fetchContextMeaning()
 
         guard isWordLike else { return }
         let term = ContextSense.dictionaryTerm(t)
@@ -224,21 +232,7 @@ final class LookupModel: ObservableObject {
                 self.selected = ContextSense.heuristicIndex(found, word: term, sentence: sentence)
             }
             self.refreshForSelection()
-            self.askContext()
-        })
-    }
-
-    private func fetchContextMeaning() {
-        guard isWordLike, let sentence = context, contextMeanings[target] == nil else { return }
-        let lang = target
-        let t = text
-        let word = ContextSense.dictionaryTerm(t)
-        contextMeaningPending = true
-        tasks.append(Task { [weak self] in
-            let m = await ContextSense.meaningInSentence(word: word, sentence: sentence, target: lang)
-            guard let self, !Task.isCancelled, self.text == t else { return }
-            self.contextMeaningPending = false
-            if let m { self.contextMeanings[lang] = m }
+            self.resolveContext()
         })
     }
 
@@ -256,50 +250,109 @@ final class LookupModel: ObservableObject {
         gloss(to: target)
     }
 
-    /// Ask on-device AI which reading fits the sentence (and its meaning there).
-    private func askContext() {
-        guard let sentence = context, isWordLike, !entries.isEmpty || !loadingDict else { return }
+    /// Which reading fits the sentence, and what the word means there — from sources, not guesses:
+    /// 1. separable verb found in the clause, 2. clear grammar, 3. the reading whose dictionary translation
+    /// agrees with the word's translation inside the translated sentence, 4. on-device AI (only if enabled).
+    private func resolveContext() {
+        guard let sentence = context, isWordLike else { return }
         let lang = target
         guard contextGlosses[lang] == nil else { return }
-        guard ContextSense.aiAvailable else {
-            // No AI: show what the grammar heuristics picked.
-            if let info, entries.count > 1 { contextGlosses[lang] = ContextGloss(lemma: info.lemma, meaning: nil, byAI: false) }
-            return
-        }
         let t = text
         let term = ContextSense.dictionaryTerm(t)
         let all = entries
-        // Grammar's pick goes first: the small model leans towards option 1, so let that bias point the right way.
-        let (best, margin) = separableChosen ? (0, 99) : ContextSense.heuristic(all, word: term, sentence: sentence)
-        let confident = all.count > 1 && margin >= 3
-        let order = [best] + all.indices.filter { $0 != best }
-        let candidates = order.map { all[$0] }
+        let separable = separableChosen
+        let sources = all.map { Self.hintSource(for: $0, among: all) }
         contextLoading = true
         tasks.append(Task { [weak self] in
-            var g = await ContextSense.ask(word: t, sentence: sentence, candidates: candidates, target: lang)
-            var picked = g?.index.map { order.indices.contains($0) ? order[$0] : best }
-            // Clear grammar beats the model: keep our pick and only ask what it means here.
-            if confident, let p = picked, p != best {
-                vlog.notice("context: AI picked \(all[p].lemma, privacy: .public), grammar is sure of \(all[best].lemma, privacy: .public)")
-                let m = await ContextSense.ask(word: t, sentence: sentence, candidates: [all[best]], target: lang)
-                g = ContextGloss(lemma: all[best].lemma, meaning: m?.meaning, byAI: m != nil, index: 0)
-                picked = best
+            async let markedTask = ContextSense.translateMarked(word: term, sentence: sentence, target: lang)
+            async let candTask = all.count > 1 ? Translator.shared.translateBatch(sources, to: lang.rawValue) : nil
+            let marked = await markedTask
+            let machine = (await candTask)?.map(Self.cutHint)
+            // Wiktionary's hand-made translations first (sein → his, its), machine translation otherwise.
+            // Few entries have Vietnamese ones, so English ones are translated to Vietnamese (reliable for short words).
+            let pivots = lang == .vi ? await Self.viaEnglish(all) : Array(repeating: nil, count: all.count)
+            let cands: [String]? = machine.map { m in
+                m.enumerated().map { i, tr in
+                    let curated = lang == .vi ? all[i].vietnamese : all[i].english
+                    if !curated.isEmpty { return curated.prefix(2).joined(separator: ", ") }
+                    return pivots[i] ?? tr
+                }
             }
+            var idiom = ContextSense.findIdiom(in: sentence, entries: all)
+            var idiomMeaning: String?
+            if let found = idiom {
+                var german = found.note
+                if german == nil { german = await Wiktionary.idiomMeaning(found.title) }
+                if let german { idiomMeaning = await Translator.shared.translate(german, to: lang.rawValue)?.text }
+                if idiomMeaning == nil && found.note == nil { idiom = nil } // no explanation anywhere → don't show
+            }
+
+            var pick: Int? = nil
+            var how: ContextGloss.Source = .grammar
+            if all.count > 1 {
+                let (best, margin) = separable ? (0, 99) : ContextSense.heuristic(all, word: term, sentence: sentence)
+                pick = best
+                if margin < 3, let gloss = marked?.gloss, let cands {
+                    // Agreement with the translated sentence beats a weak grammar guess.
+                    let scores = cands.enumerated().map { i, c in
+                        ContextSense.overlap(gloss, c) * 2
+                            + (lang == .vi ? all[i].vietnamese : all[i].english).map { ContextSense.overlap(gloss, $0) }.reduce(0, +)
+                    }
+                    if let top = scores.max(), top > 0, let i = scores.firstIndex(of: top) { pick = i; how = .sentence }
+                }
+                if margin < 3, how != .sentence, AppSettings.shared.useAI, ContextSense.aiAvailable,
+                   let g = await ContextSense.ask(word: t, sentence: sentence, candidates: all, target: lang), let i = g.index {
+                    pick = i
+                    how = .ai
+                }
+            } else if marked?.gloss != nil {
+                how = .sentence
+            }
+
             guard let self, !Task.isCancelled, self.text == t else { return }
             self.contextLoading = false
-            guard var g else {
-                if let info = self.info, self.entries.count > 1 {
-                    self.contextGlosses[lang] = ContextGloss(lemma: info.lemma, meaning: nil, byAI: false)
-                }
-                return
-            }
-            g.index = picked
-            self.contextGlosses[lang] = g
-            if let i = picked, self.entries.indices.contains(i), i != self.selected {
+            if let marked { self.sentenceTranslations[lang] = marked.sentence }
+            if let g = marked?.gloss { self.contextMeanings[lang] = g }
+            if let cands { self.candidateTranslations[lang] = cands }
+            if let idiom { self.idioms[lang] = (idiom, idiomMeaning) }
+            let lemma = pick.map { all[$0].lemma } ?? self.info?.lemma ?? term
+            self.contextGlosses[lang] = ContextGloss(lemma: lemma, meaning: marked?.gloss, byAI: how == .ai, index: pick, source: how)
+            if let i = pick, self.entries.indices.contains(i), i != self.selected {
                 self.selected = i
                 self.refreshForSelection()
             }
         })
+    }
+
+    /// "lemma (part of speech)" / "lemma (definition)" for a reading — the hint steers the translator.
+    static func hintSource(for info: WordInfo, among entries: [WordInfo]) -> String {
+        let same = entries.filter { $0.lemma == info.lemma }
+        if same.count > 1, Set(same.map { $0.partOfSpeech ?? "" }).count == 1, let def = info.meanings.first {
+            return "\(info.lemma) (\(WordInfo.splitLabels(def).text.prefix(60)))"
+        }
+        if let pos = info.partOfSpeech, entries.count > 1 || pos.contains("Verb") || pos.contains("pronomen") {
+            return "\(info.lemma) (\(pos))"
+        }
+        return info.lemma
+    }
+
+    /// Vietnamese for each reading through its curated English translations ("his, its" → "của anh ấy, của nó").
+    static func viaEnglish(_ entries: [WordInfo]) async -> [String?] {
+        let english = entries.map { $0.vietnamese.isEmpty && !$0.english.isEmpty ? $0.english.prefix(2).joined(separator: ", ") : "" }
+        let todo = english.indices.filter { !english[$0].isEmpty }
+        guard !todo.isEmpty, let out = await Translator.shared.translateBatch(todo.map { english[$0] }, from: "en", to: "vi") else {
+            return Array(repeating: nil, count: entries.count)
+        }
+        var result = [String?](repeating: nil, count: entries.count)
+        for (k, i) in todo.enumerated() where k < out.count && !out[k].isEmpty { result[i] = out[k].lowercased() }
+        return result
+    }
+
+    /// "bench (seating …)" → "bench"
+    static func cutHint(_ s: String) -> String {
+        guard let open = s.firstIndex(of: "(") else { return s }
+        let head = s[..<open].trimmingCharacters(in: .whitespaces)
+        return head.isEmpty ? s : head
     }
 
     private func translate(_ source: String, to lang: TargetLang) {
@@ -339,7 +392,8 @@ final class LookupModel: ObservableObject {
         var unknown: [String] = []
         for m in info.meanings.prefix(4) {
             for l in WordInfo.splitLabels(m).labels
-            where WordInfo.showLabel(l) && WordInfo.labelName(l, target: lang) == l && labelTranslations[lang]?[l] == nil && !unknown.contains(l) {
+            where WordInfo.showLabel(l) && WordInfo.labelName(l, target: lang) == l && labelTranslations[lang]?[l] == nil
+                && !unknown.contains(l) && !WordInfo.isGermanPattern(l) {
                 unknown.append(l)
             }
         }

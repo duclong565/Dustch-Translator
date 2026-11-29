@@ -58,6 +58,8 @@ final class AppSettings: ObservableObject {
     @Published var copyFallback: Bool { didSet { save(copyFallback, forKey: "copyFallback") } }
     @Published var onboarded: Bool { didSet { save(onboarded, forKey: "onboarded") } }
     @Published var germanOnly: Bool { didSet { save(germanOnly, forKey: "germanOnly") } }
+    /// On-device Apple Intelligence as a last-resort tie-breaker. Off by default: translators and dictionaries are more reliable.
+    @Published var useAI: Bool { didSet { save(useAI, forKey: "useAI") } }
 
     /// Debug renders (--preview …) change the theme/target in memory only.
     static var persist = true
@@ -75,6 +77,7 @@ final class AppSettings: ObservableObject {
         copyFallback = d.object(forKey: "copyFallback") as? Bool ?? true
         onboarded = d.bool(forKey: "onboarded")
         germanOnly = d.object(forKey: "germanOnly") as? Bool ?? true
+        useAI = d.bool(forKey: "useAI")
     }
 
     var palette: Theme {

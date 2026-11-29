@@ -214,13 +214,13 @@ struct GeneralSettingsView: View {
                     }
                     Text("Dịch offline ngay trên máy bằng Apple Translation. Chưa tải thì tạm dùng Google (cần mạng).")
                         .font(currentUI.font(11)).foregroundStyle(t.subtext)
-                    HStack {
-                        Circle().fill(ContextSense.aiAvailable ? Color.green : Color.gray).frame(width: 8, height: 8)
-                        Text(ContextSense.aiAvailable
-                             ? "Apple Intelligence sẵn sàng — tự chọn đúng nghĩa theo câu ✨"
-                             : "Không có Apple Intelligence — chọn nghĩa theo luật ngữ pháp")
-                            .font(currentUI.font(12))
-                    }
+                    Text("Nghĩa trong câu lấy từ bản dịch cả câu + từ điển Wiktionary + luật ngữ pháp — không đoán.")
+                        .font(currentUI.font(11)).foregroundStyle(t.subtext)
+                    Toggle(ContextSense.aiAvailable
+                           ? "Dùng thêm AI trên máy (Apple Intelligence) khi chưa chắc — thử nghiệm"
+                           : "Dùng thêm AI trên máy — máy này không có Apple Intelligence",
+                           isOn: $settings.useAI)
+                        .disabled(!ContextSense.aiAvailable)
                 }
                 Card(title: "🎀 Giao diện, khởi động & cập nhật") {
                     Picker("Theme", selection: $settings.theme) {

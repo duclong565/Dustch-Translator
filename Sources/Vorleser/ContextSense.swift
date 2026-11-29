@@ -3,10 +3,12 @@ import FoundationModels
 
 /// Which dictionary reading fits the sentence? ("Ich heiße Anna" → heißen, "die heiße Suppe" → heiß)
 struct ContextGloss: Equatable {
+    enum Source { case grammar, sentence, ai }
     var lemma: String
-    var meaning: String?      // short meaning in the target language (AI only)
+    var meaning: String?      // the word's translation inside the translated sentence
     var byAI: Bool
-    var index: Int? = nil     // which entry the AI picked (lemmas can repeat, e.g. Bank/Bank)
+    var index: Int? = nil     // which entry was picked (lemmas can repeat, e.g. Bank/Bank)
+    var source: Source = .grammar
 }
 
 enum ContextSense {
@@ -45,6 +47,14 @@ enum ContextSense {
         "unser", "unsere", "unseren", "unserem", "unserer", "euer", "eure", "euren", "eurem", "eurer",
         "ihre", "ihren", "ihrem", "ihrer", "diese", "dieser", "dieses", "diesen", "diesem",
         "sehr", "so", "zu", "ganz", "ziemlich", "viel", "viele",
+        "im", "am", "zum", "zur", "vom", "beim", "ins", "ans",
+    ]
+
+    /// Article/contraction → genders it can introduce (soft hint: der Kiefer / die Kiefer).
+    private static let articleGenders: [String: Set<String>] = [
+        "der": ["m", "f"], "die": ["f"], "das": ["n"], "den": ["m"], "dem": ["m", "n"], "des": ["m", "n"],
+        "ein": ["m", "n"], "eine": ["f"], "einen": ["m"], "einem": ["m", "n"], "einer": ["f"], "eines": ["m", "n"],
+        "im": ["m", "n"], "am": ["m", "n"], "zum": ["m", "n"], "zur": ["f"], "vom": ["m", "n"], "beim": ["m", "n"], "ins": ["n"],
     ]
 
     private static func tokens(_ s: String) -> [String] {
@@ -65,6 +75,9 @@ enum ContextSense {
         let w = word.lowercased()
         guard let i = toks.firstIndex(of: w) else { return (0, 0) }
         let endsWithBang = sentence.trimmingCharacters(in: .whitespaces).hasSuffix("!")
+        let rawWords = sentence.split(whereSeparator: { $0.isWhitespace })
+            .map { $0.trimmingCharacters(in: CharacterSet.punctuationCharacters.union(.symbols)) }.filter { !$0.isEmpty }
+        let rawNext: String? = i + 1 < rawWords.count ? rawWords[i + 1] : nil
         let prev = i > 0 ? toks[i - 1] : nil
         let next = i + 1 < toks.count ? toks[i + 1] : nil
         let sentenceInitial = i == 0
@@ -82,6 +95,15 @@ enum ContextSense {
             if let p = prev, determiners.contains(p) {
                 if pos == "Adjektiv" || pos == "Substantiv" { s += 3 }
                 if verbs.contains(pos) { s -= 1 }
+            }
+            // "sucht sein Handy": possessive right before a (capitalised) noun.
+            if pos.contains("Possessivpronomen"), let n = next, let raw = rawNext, raw.first?.isUppercase == true, !n.isEmpty { s += 4 }
+            // Article/contraction agrees with the noun's gender (eine alte Kiefer → die Kiefer).
+            if pos == "Substantiv", !e.genders.isEmpty {
+                let near = [prev, i >= 2 ? toks[i - 2] : nil, i >= 3 ? toks[i - 3] : nil].compactMap { $0 }
+                if let art = near.first(where: { articleGenders[$0] != nil }), let g = articleGenders[art] {
+                    s += e.genders.contains(where: g.contains) ? 2 : -1
+                }
             }
             // Capitalised in the middle of a sentence → noun.
             if !sentenceInitial, word.first?.isUppercase == true, pos == "Substantiv" { s += 3 }
@@ -134,23 +156,86 @@ enum ContextSense {
 
     // MARK: Meaning in this sentence — the bracket trick
 
-    /// Translate the whole sentence with the word wrapped in [brackets]; translators keep the brackets around
-    /// the matching words, so "im [Schloss] der Haustür" → "trong [ổ khóa] của cửa" tells us what it means *here*.
-    /// Returns nil when the brackets get lost or the result doesn't look like a short gloss.
-    static func meaningInSentence(word: String, sentence: String, target: TargetLang) async -> String? {
+    struct MarkedTranslation {
+        var sentence: String   // the whole sentence, translated (what Google Translate would show)
+        var gloss: String?     // the bracketed word's translation, if the brackets survived
+    }
+
+    /// Translate the sentence with the word wrapped in [brackets]: one request gives both the sentence
+    /// translation and what the word means *here* ("im [Schloss] der Haustür" → "ở [ổ khóa] cửa trước").
+    static func translateMarked(word: String, sentence: String, target: TargetLang) async -> MarkedTranslation? {
         let ns = sentence as NSString
         let pattern = "(?<![\\p{L}])" + NSRegularExpression.escapedPattern(for: word) + "(?![\\p{L}])"
         guard let re = try? NSRegularExpression(pattern: pattern, options: [.caseInsensitive]),
-              let m = re.firstMatch(in: sentence, range: NSRange(location: 0, length: ns.length)) else { return nil }
+              let m = re.firstMatch(in: sentence, range: NSRange(location: 0, length: ns.length)) else {
+            return await Translator.shared.translate(sentence, to: target.rawValue).map { MarkedTranslation(sentence: $0.text, gloss: nil) }
+        }
         let marked = ns.replacingCharacters(in: m.range, with: "[" + ns.substring(with: m.range) + "]")
-        guard let out = await Translator.shared.translate(marked, to: target.rawValue)?.text,
-              let open = out.firstIndex(of: "["), let close = out[open...].firstIndex(of: "]") else { return nil }
+        // Brackets can derail a translator ("Die [Lage]…" → "Điền địa phương…"), so the sentence line uses the
+        // plain translation, and the bracketed gloss only counts if the plain translation says the same words.
+        async let plainTask = Translator.shared.translate(sentence, to: target.rawValue)
+        async let markedTask = Translator.shared.translate(marked, to: target.rawValue)
+        let (plainR, markedR) = await (plainTask, markedTask)
+        guard let out = markedR?.text ?? plainR?.text else { return nil }
+        let plain = plainR?.text ?? out.replacingOccurrences(of: "[", with: "").replacingOccurrences(of: "]", with: "")
+        guard let open = out.firstIndex(of: "["), let close = out[open...].firstIndex(of: "]") else {
+            return MarkedTranslation(sentence: plain, gloss: nil)
+        }
         let gloss = out[out.index(after: open)..<close].trimmingCharacters(in: .whitespaces)
-        guard !gloss.isEmpty, gloss.count <= 40, gloss.split(separator: " ").count <= 5,
-              gloss.rangeOfCharacter(from: .letters) != nil else { return nil }
-        // Untranslated German back is no gloss (English cognates like Bank → bank are fine).
-        if target == .vi, gloss.lowercased() == word.lowercased() { return nil }
-        return gloss.prefix(1).lowercased() + gloss.dropFirst()
+        let glossWords = gloss.lowercased().split(whereSeparator: { !$0.isLetter }).map(String.init).filter { $0.count >= 2 }
+        let plainLower = plain.lowercased()
+        let agrees = !glossWords.isEmpty && glossWords.filter { plainLower.contains($0) }.count * 2 >= glossWords.count
+        let ok = agrees && !gloss.isEmpty && gloss.count <= 40 && gloss.split(separator: " ").count <= 5
+            && gloss.rangeOfCharacter(from: .letters) != nil
+            && !(target == .vi && gloss.lowercased() == word.lowercased())
+        return MarkedTranslation(sentence: plain, gloss: ok ? gloss.prefix(1).lowercased() + gloss.dropFirst() : nil)
+    }
+
+    /// Words two translations share ("băng ghế" vs "ghế dài" → 1). Used to pick the reading whose
+    /// dictionary translation agrees with what the word means in the translated sentence.
+    static func overlap(_ a: String, _ b: String) -> Int {
+        func words(_ s: String) -> Set<String> {
+            Set(s.lowercased().split(whereSeparator: { !$0.isLetter }).map(String.init).filter { $0.count >= 2 })
+        }
+        return words(a).intersection(words(b)).count
+    }
+
+    // MARK: Idioms (Wiktionary's Redewendungen), no guessing
+
+    private static let idiomFiller: Set<String> = [
+        "jemand", "jemanden", "jemandem", "jemandes", "etwas", "sich", "irgendwo", "irgendwie",
+        "der", "die", "das", "den", "dem", "des", "ein", "eine", "einen", "einem", "einer", "eines",
+        "sein", "haben", "werden", "ist", "sind", "war", "hat", "im", "am", "zum", "zur", "in", "an", "auf", "zu", "mit", "von",
+    ]
+
+    /// An idiom listed on one of the entries whose words all occur in the sentence
+    /// ("Er hat mir einen Bären aufgebunden." ↔ "jemandem einen Bären aufbinden").
+    static func findIdiom(in sentence: String, entries: [WordInfo]) -> Idiom? {
+        let toks = tokens(sentence)
+        let lowered = " " + toks.joined(separator: " ") + " "
+        var best: (Idiom, Int)?
+        for idiom in entries.flatMap(\.idioms) {
+            let words = tokens(idiom.title)
+            let content = words.filter { !idiomFiller.contains($0) }
+            guard !content.isEmpty else { continue }
+            // Short idioms ("in einem Zug") must appear literally.
+            if content.count < 2 {
+                if lowered.contains(" " + words.joined(separator: " ") + " "), best == nil || best!.1 < words.count {
+                    best = (idiom, words.count)
+                }
+                continue
+            }
+            let matched = content.allSatisfy { w in
+                toks.contains { t in
+                    t == w || (w.count >= 4 && t.hasPrefix(String(w.prefix(4))))       // Bären/Bär
+                        || (w.count >= 5 && t.contains(String(w.dropLast(2).suffix(4)))) // stems inside participles
+                        || (w.count >= 6 && w.hasSuffix("en") && t.count >= 6
+                            && t.hasPrefix(String(w.prefix(3))) && t.contains("ge"))    // aufbinden ↔ aufgebunden
+                }
+            }
+            if matched, best == nil || best!.1 < content.count { best = (idiom, content.count) }
+        }
+        return best?.0
     }
 
     // MARK: On-device AI (Apple Intelligence)

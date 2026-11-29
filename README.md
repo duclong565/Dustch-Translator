@@ -60,7 +60,8 @@ Khi học tiếng Đức, gặp từ không biết đọc thì phải copy, mở
 
 ### 🧠 Hiểu ngữ cảnh
 - Một dạng chữ có thể có nhiều từ gốc: `heiße` = *heißen* / *heiß*, `Bank` = *ghế* / *ngân hàng*, `sein` = *là* / *của anh ấy*.
-- App đọc câu chứa chữ đó, rồi dùng **Apple Intelligence trên máy** (offline, miễn phí) để chọn đúng nghĩa. Nếu máy không có AI thì app chọn theo luật ngữ pháp (đại từ + động từ, mạo từ + tính từ…).
+- App đọc câu chứa chữ đó, rồi **dịch cả câu** (như Google Dịch) và lấy nghĩa của chữ ngay trong câu đã dịch, kết hợp từ điển Wiktionary và luật ngữ pháp (đại từ + động từ, mạo từ + giống, động từ tách…). Không đoán bằng AI. AI trên máy (Apple Intelligence) chỉ là tuỳ chọn trong Cài đặt.
+- **Thành ngữ** lấy từ Wiktionary: „Er hat mir einen **Bären aufgebunden**“ → *jemandem einen Bären aufbinden* = nói dối, lừa ai.
 - **Động từ tách:** „Ich **mache** das Fenster **auf**“ → *aufmachen*.
 - Bôi đen kèm mạo từ (`das Haus`) hoặc `sich` (`sich freuen`) vẫn tra được.
 - Câu mệnh lệnh và câu hỏi đầu câu: „**Mach** bitte die Tür **zu**“ → *zumachen* (đóng), „**Gehen** wir?“ → *gehen*.
@@ -115,7 +116,8 @@ Dành cho người phát triển, xem **[docs/DEVELOPMENT.md](docs/DEVELOPMENT.m
 |---|---|
 | Đọc to (giọng Apple) | Trên máy |
 | Dịch (khi đã tải gói Apple) | Trên máy |
-| Hiểu ngữ cảnh (Apple Intelligence) | Trên máy |
+| Dịch câu để hiểu ngữ cảnh | Apple (trên máy) hoặc Google |
+| AI trên máy (tuỳ chọn, mặc định tắt) | Trên máy |
 | Tra từ điển | Gửi **từ** đang tra tới `de.wiktionary.org` (lưu cache 14 ngày trong `~/Library/Caches/Vorleser`) |
 | Dịch khi chưa có gói Apple, hoặc giọng Google | Gửi chữ đang tra tới Google Translate |
 | Sổ từ | `~/Library/Application Support/Vorleser/words.json` |

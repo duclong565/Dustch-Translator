@@ -31,7 +31,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         }
 
         watcher.onSelectionGesture = { [weak self] p, multi in self?.handleSelectionGesture(at: p, multiClick: multi) }
-        ContextSense.prewarm()
+        if settings.useAI { ContextSense.prewarm() }
         NotificationCenter.default.addObserver(forName: .vorleserOpenSettings, object: nil, queue: .main) { [weak self] _ in
             MainActor.assumeIsolated { self?.openSettings(tab: .settings) }
         }
