@@ -31,9 +31,15 @@ enum TargetLang: String, CaseIterable, Identifiable {
 }
 
 enum ThemeChoice: String, CaseIterable, Identifiable {
-    case milk, night
+    case milk, night, pixel
     var id: String { rawValue }
-    var label: String { self == .milk ? "Hồng sữa ☁️" : "Hồng đêm 🌙" }
+    var label: String {
+        switch self {
+        case .milk: return "Hồng sữa ☁️"
+        case .night: return "Hồng đêm 🌙"
+        case .pixel: return "Pixel ✦"
+        }
+    }
 }
 
 final class AppSettings: ObservableObject {
@@ -67,7 +73,13 @@ final class AppSettings: ObservableObject {
         germanOnly = d.object(forKey: "germanOnly") as? Bool ?? true
     }
 
-    var palette: Theme { theme == .night ? .night : .milk }
+    var palette: Theme {
+        switch theme {
+        case .milk: return .milk
+        case .night: return .night
+        case .pixel: return .pixel
+        }
+    }
 }
 
 /// Recent lookups shown in the menu bar.

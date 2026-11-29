@@ -24,6 +24,8 @@ mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources" "$APP/Contents/Framewor
 cp Resources/Info.plist "$APP/Contents/Info.plist"
 cp "$BIN" "$APP/Contents/MacOS/Vorleser"
 cp build/AppIcon.icns "$APP/Contents/Resources/AppIcon.icns"
+# Pixel theme fonts (VT323 + Tiny5, OFL)
+ditto Resources/Fonts "$APP/Contents/Resources/Fonts"
 # Sparkle (auto-update): embed the framework, keeping its symlinks.
 ditto "$BIN_DIR/Sparkle.framework" "$APP/Contents/Frameworks/Sparkle.framework"
 install_name_tool -add_rpath "@executable_path/../Frameworks" "$APP/Contents/MacOS/Vorleser" 2>/dev/null || true

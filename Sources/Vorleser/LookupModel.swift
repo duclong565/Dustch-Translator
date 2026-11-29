@@ -23,6 +23,8 @@ final class LookupModel: ObservableObject {
     @Published private(set) var glosses: [String: [String]] = [:]
     @Published private(set) var exampleGlosses: [String: [String]] = [:]
     @Published var pinned = false
+    /// Pixel theme "–" button: show only word + translation.
+    @Published var compact = false
     @Published private var backStack: [Frame] = []
 
     private var tasks: [Task<Void, Never>] = []

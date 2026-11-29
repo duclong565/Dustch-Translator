@@ -90,6 +90,7 @@ final class LookupPanelController {
     }
 
     func show(near point: NSPoint, keepPosition: Bool = false) {
+        panel.hasShadow = !AppSettings.shared.palette.isPixel // Pixel draws its own hard shadow
         if keepPosition, panel.isVisible { relayout(); return } // pinned: stay where the user put it
         let screen = NSScreen.screens.first { $0.frame.contains(point) } ?? NSScreen.main
         let vf = screen?.visibleFrame ?? NSRect(x: 0, y: 0, width: 1440, height: 900)
@@ -176,14 +177,49 @@ struct BubbleView: View {
     @ObservedObject private var settings = AppSettings.shared
 
     var body: some View {
-        HStack(spacing: 4) {
-            BubbleButton(symbol: "speaker.wave.2.fill", help: "Đọc + dịch", action: onSpeak)
-            BubbleButton(symbol: "translate", help: settings.target == .vi ? "Dịch sang tiếng Việt" : "Translate to English",
-                         action: onTranslate)
+        let t = settings.palette
+        if t.isPixel {
+            HStack(spacing: 4) {
+                PixelBubbleButton(t: t, help: "Đọc + dịch", action: onSpeak) { t.sprite(.speaker, scale: 2, icon: t.outline) }
+                PixelBubbleButton(t: t, help: settings.target == .vi ? "Dịch sang tiếng Việt" : "Translate to English",
+                                  action: onTranslate) {
+                    Text("文A").font(.custom("VT323", size: 17)).foregroundStyle(t.outline)
+                }
+            }
+            .padding(5)
+            .background(PixelBox(fill: t.card, border: t.outline, px: 2, shadow: true))
+            .overlay(alignment: .topTrailing) { t.sprite(.heart, scale: 1.5).offset(x: 5, y: -5) }
+            .padding(7)
+        } else {
+            HStack(spacing: 4) {
+                BubbleButton(symbol: "speaker.wave.2.fill", help: "Đọc + dịch", action: onSpeak)
+                BubbleButton(symbol: "translate", help: settings.target == .vi ? "Dịch sang tiếng Việt" : "Translate to English",
+                             action: onTranslate)
+            }
+            .padding(4)
+            .background(Capsule().fill(.white.opacity(settings.theme == .night ? 0.12 : 0.85)))
+            .padding(2)
         }
-        .padding(4)
-        .background(Capsule().fill(.white.opacity(settings.theme == .night ? 0.12 : 0.85)))
-        .padding(2)
+    }
+}
+
+private struct PixelBubbleButton<Label: View>: View {
+    let t: Theme
+    let help: String
+    let action: () -> Void
+    @ViewBuilder var label: Label
+    @State private var down = false
+
+    var body: some View {
+        Button(action: action) {
+            label
+                .frame(width: 30, height: 26)
+                .background(PixelBox(fill: t.accentSoft, border: t.outline, px: 2, bevel: true, shadow: false, pressed: down))
+                .offset(y: down ? 1 : 0)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(PressTracking(down: $down))
+        .help(help)
     }
 }
 
@@ -230,6 +266,7 @@ final class BubbleController {
         )
         let hosting = FirstMouseHostingView(rootView: view)
         panel.contentView = hosting
+        panel.hasShadow = !AppSettings.shared.palette.isPixel
         let size = hosting.fittingSize
         panel.setFrame(NSRect(x: p.x + 8, y: p.y + 6, width: size.width, height: size.height), display: true)
         panel.alphaValue = 1

@@ -10,22 +10,42 @@ struct LookupView: View {
     var onClose: () -> Void
 
     private var t: Theme { settings.palette }
+    private var ui: UIStyle { UIStyle(pixel: t.isPixel) }
 
     var body: some View {
         Group {
-            if let h = layout.maxHeight {
-                ScrollView { content }.frame(height: h).scrollIndicators(.automatic)
+            if t.isPixel {
+                PixelWindow(t: t, title: windowTitle,
+                            minimized: model.compact, onMinimize: { model.compact.toggle() },
+                            pinned: model.pinned, onPin: { model.pinned.toggle() },
+                            onClose: onClose) {
+                    scrollable(chromeHeight: 52)
+                }
             } else {
-                content
+                scrollable(chromeHeight: 0)
+                    .background(t.background)
+                    .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous).strokeBorder(t.border, lineWidth: 1.5))
+                    .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
             }
         }
-        .frame(width: 370, alignment: .leading)
-        .background(t.background)
-        .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous).strokeBorder(t.border, lineWidth: 1.5))
-        .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
-        .fontDesign(.rounded)
+        .fontDesign(t.isPixel ? nil : .rounded) // fontDesign would turn the pixel fonts back into system fonts
         .foregroundStyle(t.text)
         .environment(\.colorScheme, t.scheme)
+    }
+
+    /// "heißen.exe" in the title bar, because why not.
+    private var windowTitle: String {
+        let base = model.isWordLike ? (model.info?.lemma ?? model.text) : "vorleser"
+        let clean = base.lowercased().replacingOccurrences(of: " ", with: "_")
+        return String(clean.prefix(18)) + ".exe"
+    }
+
+    @ViewBuilder private func scrollable(chromeHeight: CGFloat) -> some View {
+        if let h = layout.maxHeight {
+            ScrollView { content }.frame(width: 370, height: max(120, h - chromeHeight)).scrollIndicators(.automatic)
+        } else {
+            content.frame(width: 370, alignment: .leading)
+        }
     }
 
     private var content: some View {
@@ -33,12 +53,16 @@ struct LookupView: View {
             header
             if model.isWordLike {
                 wordFacts
-                contextCard
-                alternatives
+                if !model.compact {
+                    contextCard
+                    alternatives
+                }
             }
             translationCard
-            if !model.sentenceWords.isEmpty { wordChips }
-            if model.isWordLike { dictionarySection }
+            if !model.compact {
+                if !model.sentenceWords.isEmpty { wordChips }
+                if model.isWordLike { dictionarySection }
+            }
             footer
         }
         .padding(14)
@@ -57,24 +81,24 @@ struct LookupView: View {
                     HStack(alignment: .firstTextBaseline, spacing: 6) {
                         if let info = model.info, !info.articles.isEmpty {
                             Text(info.articles.joined(separator: "/"))
-                                .font(.system(size: 20, weight: .bold, design: .rounded))
+                                .font(ui.font(20, .bold))
                                 .foregroundStyle(t.articleColor(info.articles[0]))
                         }
                         Text(model.info?.lemma ?? model.text)
-                            .font(.system(size: 24, weight: .heavy, design: .rounded))
+                            .font(ui.font(24, .heavy))
                             .textSelection(.enabled)
                             .lineLimit(2)
                     }
                     if let info = model.info, info.isInflected {
                         Text("“\(info.queried)” = " + (info.inflectionNote.map { WordInfo.grammarNote($0, target: settings.target) }
                                                           ?? (settings.target == .vi ? "dạng chia của \(info.lemma)" : "form of \(info.lemma)")))
-                            .font(.system(size: 11, weight: .medium))
+                            .font(ui.font(11, .medium))
                             .foregroundStyle(t.subtext)
                             .lineLimit(2)
                     }
                 } else {
                     Text(model.text)
-                        .font(.system(size: 15, weight: .semibold, design: .rounded))
+                        .font(ui.font(15, .semibold))
                         .textSelection(.enabled)
                         .lineLimit(5)
                 }
@@ -97,10 +121,12 @@ struct LookupView: View {
                         vocab.toggle(model.savedWord())
                     }
                 }
-                CuteIconButton(symbol: model.pinned ? "pin.fill" : "pin", help: "Ghim panel", active: model.pinned) {
-                    model.pinned.toggle()
+                if !t.isPixel {
+                    CuteIconButton(symbol: model.pinned ? "pin.fill" : "pin", help: "Ghim panel", active: model.pinned) {
+                        model.pinned.toggle()
+                    }
+                    CuteIconButton(symbol: "xmark", help: "Đóng (Esc)", action: onClose)
                 }
-                CuteIconButton(symbol: "xmark", help: "Đóng (Esc)", action: onClose)
             }
         }
     }
@@ -132,7 +158,7 @@ struct LookupView: View {
                 }
                 if !facts.isEmpty {
                     Text(facts.joined(separator: "  ·  "))
-                        .font(.system(size: 12, weight: .medium))
+                        .font(ui.font(12, .medium))
                         .foregroundStyle(t.subtext)
                         .textSelection(.enabled)
                         .fixedSize(horizontal: false, vertical: true)
@@ -140,7 +166,7 @@ struct LookupView: View {
                 if let plural = info.plural {
                     Button { speaker.speak("die \(plural)") } label: {
                         Label(settings.target == .vi ? "nghe số nhiều" : "hear plural", systemImage: "speaker.wave.1")
-                            .font(.system(size: 10, weight: .semibold))
+                            .font(ui.font(10, .semibold))
                             .foregroundStyle(t.accent)
                     }
                     .buttonStyle(.plain)
@@ -159,33 +185,33 @@ struct LookupView: View {
                     Spacer()
                     if let g = model.contextGloss {
                         Text(g.byAI ? "✨ AI trên máy" : "📐 đoán theo ngữ pháp")
-                            .font(.system(size: 9, weight: .bold))
+                            .font(ui.font(9, .bold))
                             .foregroundStyle(t.subtext)
                     }
                 }
                 Text(highlighted(sentence, word: model.text))
-                    .font(.system(size: 12))
-                    .italic()
+                    .font(ui.font(12))
+                    .italic(!t.isPixel)
                     .lineLimit(3)
                     .fixedSize(horizontal: false, vertical: true)
                 if model.contextLoading && model.contextGloss == nil {
-                    HStack(spacing: 6) { BouncingHearts(); Text("Đang hiểu ngữ cảnh…").font(.system(size: 11)).foregroundStyle(t.subtext) }
+                    HStack(spacing: 6) { BouncingHearts(); Text("Đang hiểu ngữ cảnh…").font(ui.font(11)).foregroundStyle(t.subtext) }
                 } else if let g = model.contextGloss {
                     HStack(alignment: .firstTextBaseline, spacing: 4) {
-                        Text(model.text).font(.system(size: 13, weight: .bold))
+                        Text(model.text).font(ui.font(13, .bold))
                         if g.lemma.lowercased() != model.text.lowercased() {
-                            Image(systemName: "arrow.right").font(.system(size: 9, weight: .bold)).foregroundStyle(t.accent)
-                            Text(g.lemma).font(.system(size: 13, weight: .bold)).foregroundStyle(t.accent)
+                            Image(systemName: "arrow.right").font(ui.font(9, .bold)).foregroundStyle(t.accent)
+                            Text(g.lemma).font(ui.font(13, .bold)).foregroundStyle(t.accent)
                         }
                         if let m = g.meaning {
-                            Text("· " + m).font(.system(size: 13, weight: .semibold))
+                            Text("· " + m).font(ui.font(13, .semibold))
                                 .fixedSize(horizontal: false, vertical: true)
                         }
                     }
                 }
             }
             .padding(10)
-            .background(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(t.accentSoft.opacity(0.55)))
+            .themedCard(t, fill: t.isPixel ? t.card : t.accentSoft.opacity(0.55), tail: .right)
         }
     }
 
@@ -193,7 +219,11 @@ struct LookupView: View {
     private func highlighted(_ sentence: String, word: String) -> AttributedString {
         var a = AttributedString("„" + sentence + "“")
         if let r = a.range(of: word, options: [.caseInsensitive, .diacriticInsensitive]) {
-            a[r].font = .system(size: 12, weight: .heavy).italic()
+            if t.isPixel {
+                a[r].backgroundColor = t.accentSoft
+            } else {
+                a[r].font = .system(size: 12, weight: .heavy).italic(!t.isPixel)
+            }
             a[r].foregroundColor = t.accent
         }
         return a
@@ -219,11 +249,10 @@ struct LookupView: View {
                                     Text("· " + pos).fontWeight(.medium)
                                 }
                             }
-                            .font(.system(size: 11))
+                            .font(ui.font(11))
                             .padding(.horizontal, 9).padding(.vertical, 4)
                             .foregroundStyle(on ? Color.white : t.text)
-                            .background(Capsule().fill(on ? t.accent : t.card))
-                            .overlay(Capsule().strokeBorder(on ? t.accent : t.border, lineWidth: 1))
+                            .themedChip(t, fill: on ? t.accent : t.card, stroke: t.isPixel ? t.outline : (on ? t.accent : t.border))
                         }
                         .buttonStyle(.plain)
                     }
@@ -243,60 +272,61 @@ struct LookupView: View {
     private var translationCard: some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack(spacing: 5) {
-                Image(systemName: "translate")
-                    .font(.system(size: 11, weight: .bold))
-                    .foregroundStyle(t.accent)
+                if !t.isPixel {
+                    Image(systemName: "translate")
+                        .font(ui.font(11, .bold))
+                        .foregroundStyle(t.accent)
+                }
                 ForEach(TargetLang.allCases) { lang in
                     langPill(lang)
                 }
                 Spacer(minLength: 0)
                 if let src = model.translation?.source {
-                    Text(src).font(.system(size: 9, weight: .bold)).foregroundStyle(t.subtext.opacity(0.8))
+                    Text(src).font(ui.font(9, .bold)).foregroundStyle(t.subtext.opacity(0.8))
                 }
             }
             if let info = model.info, info.lemma.lowercased() != model.text.lowercased(), model.translation != nil {
                 Text("Nghĩa từ điển của „\(info.lemma)“")
-                    .font(.system(size: 10, weight: .semibold))
+                    .font(ui.font(10, .semibold))
                     .foregroundStyle(t.subtext)
             }
             HStack(alignment: .top, spacing: 6) {
                 if model.translating {
-                    HStack(spacing: 6) { BouncingHearts(); Text("Đang dịch…").font(.system(size: 12)).foregroundStyle(t.subtext) }
+                    HStack(spacing: 6) { BouncingHearts(); Text("Đang dịch…").font(ui.font(12)).foregroundStyle(t.subtext) }
                 } else if let tr = model.translation {
                     Text(tr.text)
-                        .font(.system(size: 16, weight: .semibold))
+                        .font(ui.font(16, .semibold))
                         .textSelection(.enabled)
                         .fixedSize(horizontal: false, vertical: true)
                     Spacer(minLength: 0)
                     // Hear the translation too (vi-VN / en-US voice).
                     let lang = settings.target == .vi ? "vi-VN" : "en-US"
                     Button { speaker.toggle(tr.text, lang: lang) } label: {
-                        Image(systemName: speaker.speakingText == tr.text ? "speaker.wave.2.fill" : "speaker.wave.1")
-                            .font(.system(size: 12, weight: .semibold))
-                            .foregroundStyle(t.subtext)
+                        smallIcon(speaker.speakingText == tr.text ? "speaker.wave.2.fill" : "speaker.wave.1", color: t.subtext)
                     }
                     .buttonStyle(.plain)
                     .help("Nghe bản dịch")
                 } else {
                     Text("Chưa dịch được 🥺 — kiểm tra mạng hoặc mở Cài đặt để tải gói ngôn ngữ Apple (offline).")
-                        .font(.system(size: 12))
+                        .font(ui.font(12))
                         .foregroundStyle(t.subtext)
                         .fixedSize(horizontal: false, vertical: true)
                 }
             }
         }
         .padding(10)
-        .background(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(t.card))
+        .themedCard(t, fill: t.isPixel ? t.accentSoft : t.card, tail: .left)
+        .modifier(MascotBeside(t: t))
     }
 
     private func langPill(_ lang: TargetLang) -> some View {
         let selected = settings.target == lang
         return Button { model.switchTarget(lang) } label: {
             Text(lang == .vi ? "🇻🇳 Tiếng Việt" : "🇬🇧 English")
-                .font(.system(size: 11, weight: .bold))
+                .font(ui.font(11, .bold))
                 .padding(.horizontal, 8).padding(.vertical, 3)
                 .foregroundStyle(selected ? Color.white : t.accent)
-                .background(Capsule().fill(selected ? t.accent : t.accentSoft))
+                .themedChip(t, fill: selected ? t.accent : (t.isPixel ? t.card : t.accentSoft), stroke: t.isPixel ? t.outline : nil)
         }
         .buttonStyle(.plain)
         .help(lang == .vi ? "Dịch sang tiếng Việt" : "Translate to English")
@@ -306,7 +336,7 @@ struct LookupView: View {
 
     @ViewBuilder private var dictionarySection: some View {
         if model.loadingDict {
-            HStack(spacing: 6) { BouncingHearts(); Text("Đang tra từ điển…").font(.system(size: 12)).foregroundStyle(t.subtext) }
+            HStack(spacing: 6) { BouncingHearts(); Text("Đang tra từ điển…").font(ui.font(12)).foregroundStyle(t.subtext) }
         } else if let info = model.info {
             if !info.meanings.isEmpty {
                 VStack(alignment: .leading, spacing: 6) {
@@ -319,32 +349,35 @@ struct LookupView: View {
                         let gloss = i < model.meaningGlosses.count ? model.meaningGlosses[i] : ""
                         HStack(alignment: .top, spacing: 6) {
                             Text("\(i + 1)")
-                                .font(.system(size: 10, weight: .heavy))
+                                .font(t.isPixel ? .custom("Tiny5", size: 11) : ui.font(10, .heavy))
                                 .foregroundStyle(.white)
                                 .frame(width: 17, height: 17)
-                                .background(Circle().fill(t.accent.opacity(0.85)))
+                                .background {
+                                    if t.isPixel { PixelBox(fill: t.accent, border: t.outline, px: 1.5, shadow: false) }
+                                    else { Circle().fill(t.accent.opacity(0.85)) }
+                                }
                             VStack(alignment: .leading, spacing: 2) {
                                 if !labels.isEmpty {
                                     HStack(spacing: 3) {
                                         ForEach(labels, id: \.self) { l in
                                             Text(WordInfo.labelName(l, target: settings.target))
-                                                .font(.system(size: 9, weight: .bold))
+                                                .font(ui.font(9, .bold))
                                                 .padding(.horizontal, 5).padding(.vertical, 1)
                                                 .foregroundStyle(t.accent)
-                                                .background(Capsule().fill(t.accentSoft))
+                                                .themedChip(t, fill: t.accentSoft, stroke: t.isPixel ? t.accent : nil)
                                         }
                                     }
                                 }
                                 // Reader's language first; the German original underneath for learning.
                                 if !gloss.isEmpty {
                                     Text(gloss)
-                                        .font(.system(size: 12.5, weight: .semibold))
+                                        .font(ui.font(12.5, .semibold))
                                         .textSelection(.enabled)
                                         .lineLimit(3)
                                         .fixedSize(horizontal: false, vertical: true)
                                 }
                                 Text(m)
-                                    .font(.system(size: gloss.isEmpty ? 12 : 10.5))
+                                    .font(ui.font(gloss.isEmpty ? 12 : 10.5))
                                     .foregroundStyle(gloss.isEmpty ? t.text : t.subtext)
                                     .textSelection(.enabled)
                                     .lineLimit(gloss.isEmpty ? 3 : 2)
@@ -361,16 +394,15 @@ struct LookupView: View {
                         let exGloss = i < model.exampleGlossList.count ? model.exampleGlossList[i] : ""
                         Button { speaker.toggle(ex) } label: {
                             HStack(alignment: .top, spacing: 6) {
-                                Image(systemName: speaker.speakingText == ex ? "speaker.wave.2.fill" : "play.circle.fill")
-                                    .foregroundStyle(t.accent)
-                                    .font(.system(size: 12))
+                                smallIcon(speaker.speakingText == ex ? "speaker.wave.2.fill" : "play.circle.fill", color: t.accent)
+                                    .padding(.top, t.isPixel ? 4 : 0)
                                 VStack(alignment: .leading, spacing: 1) {
-                                    Text(ex).font(.system(size: 12)).italic()
+                                    Text(ex).font(ui.font(12)).italic(!t.isPixel)
                                         .multilineTextAlignment(.leading)
                                         .fixedSize(horizontal: false, vertical: true)
                                     if !exGloss.isEmpty {
                                         Text(exGloss)
-                                            .font(.system(size: 11))
+                                            .font(ui.font(11))
                                             .foregroundStyle(t.subtext)
                                             .multilineTextAlignment(.leading)
                                             .fixedSize(horizontal: false, vertical: true)
@@ -386,20 +418,50 @@ struct LookupView: View {
             let others = settings.target == .vi ? info.english : info.vietnamese
             if !others.isEmpty {
                 Text((settings.target == .vi ? "🇬🇧 " : "🇻🇳 ") + others.joined(separator: ", "))
-                    .font(.system(size: 11, weight: .medium))
+                    .font(ui.font(11, .medium))
                     .foregroundStyle(t.subtext)
                     .fixedSize(horizontal: false, vertical: true)
             }
         } else {
             Text(model.networkFailed ? "📡 Không có mạng — không tra được từ điển (bản dịch vẫn dùng được nếu đã tải gói Apple)."
                                      : "Không thấy trong Wiktionary 🌷")
-                .font(.system(size: 11)).foregroundStyle(t.subtext)
+                .font(ui.font(11)).foregroundStyle(t.subtext)
                 .fixedSize(horizontal: false, vertical: true)
         }
     }
 
-    private func sectionTitle(_ s: String) -> some View {
-        Text(s).font(.system(size: 11, weight: .heavy)).foregroundStyle(t.accent)
+    /// Section heading. In Pixel the leading emoji becomes a pixel sprite.
+    @ViewBuilder private func sectionTitle(_ s: String) -> some View {
+        if t.isPixel {
+            let parts = s.split(separator: " ", maxSplits: 1)
+            let hasEmoji = parts.first.map { $0.unicodeScalars.first?.properties.isEmojiPresentation == true || $0.unicodeScalars.first?.properties.isEmoji == true && !$0.first!.isLetter } ?? false
+            let text = hasEmoji && parts.count == 2 ? String(parts[1]) : s
+            HStack(spacing: 5) {
+                t.sprite(sectionSprite(text), scale: 1.5)
+                Text(text).font(ui.label(11)).foregroundStyle(t.outline)
+            }
+        } else {
+            Text(s).font(ui.label(11)).foregroundStyle(t.accent)
+        }
+    }
+
+    private func sectionSprite(_ title: String) -> Sprite {
+        let options: [Sprite] = [.heart, .flower, .strawberry, .sparkle]
+        let stable = title.unicodeScalars.reduce(0) { ($0 &* 31 &+ Int($1.value)) & 0xFFFF }
+        return options[stable % options.count]
+    }
+
+    /// SF Symbol normally, pixel sprite in the Pixel theme.
+    @ViewBuilder private func smallIcon(_ symbol: String, color: Color) -> some View {
+        if t.isPixel {
+            switch symbol {
+            case "doc.on.doc": t.sprite(Sprite(rows: ["IIII..", "I..I..", "I.IIII", "I.I..I", "III..I", "..IIII"], outline: false), scale: 2, icon: color)
+            case "play.circle.fill": t.sprite(Sprite(rows: ["I...", "II..", "III.", "IIII", "III.", "II..", "I..."], outline: false), scale: 1.5, icon: color)
+            default: t.sprite(.speaker, scale: 1.5, icon: color)
+            }
+        } else {
+            Image(systemName: symbol).font(ui.font(12, .semibold)).foregroundStyle(color)
+        }
     }
 
     // MARK: Footer
@@ -414,11 +476,10 @@ struct LookupView: View {
                         model.drillDown(w)
                     } label: {
                         Text(w)
-                            .font(.system(size: 12, weight: .semibold))
+                            .font(ui.font(12, .semibold))
                             .padding(.horizontal, 8).padding(.vertical, 4)
                             .foregroundStyle(t.text)
-                            .background(Capsule().fill(t.card))
-                            .overlay(Capsule().strokeBorder(t.border, lineWidth: 1))
+                            .themedChip(t, fill: t.card, stroke: t.isPixel ? t.outline : t.border)
                     }
                     .buttonStyle(.plain)
                 }
@@ -438,20 +499,23 @@ struct LookupView: View {
                 NSPasteboard.general.clearContents()
                 NSPasteboard.general.setString(model.text, forType: .string)
             } label: {
-                Image(systemName: "doc.on.doc").font(.system(size: 11))
+                smallIcon("doc.on.doc", color: t.subtext)
             }
             .buttonStyle(.plain)
             .foregroundStyle(t.subtext)
             .help("Copy")
         }
-        .font(.system(size: 11, weight: .semibold))
+        .font(ui.font(11, .semibold))
     }
 
     private func linkButton(_ title: String, url: URL?) -> some View {
         Button {
             if let url { NSWorkspace.shared.open(url) }
         } label: {
-            HStack(spacing: 2) { Text(title); Image(systemName: "arrow.up.right").font(.system(size: 8, weight: .bold)) }
+            HStack(spacing: 2) {
+                Text(title)
+                if t.isPixel { Text("»") } else { Image(systemName: "arrow.up.right").font(ui.font(8, .bold)) }
+            }
         }
         .buttonStyle(.plain)
         .foregroundStyle(t.subtext)
@@ -486,6 +550,22 @@ struct FlowLayout: Layout {
             v.place(at: CGPoint(x: x, y: y), proposal: ProposedViewSize(s))
             x += s.width + spacing
             rowH = max(rowH, s.height)
+        }
+    }
+}
+
+/// Pixel theme: the reading bunny sits next to the translation bubble.
+struct MascotBeside: ViewModifier {
+    let t: Theme
+    func body(content: Content) -> some View {
+        if t.isPixel {
+            HStack(alignment: .bottom, spacing: 4) {
+                t.sprite(.bunny, scale: 3)
+                    .padding(.bottom, 2)
+                content
+            }
+        } else {
+            content
         }
     }
 }

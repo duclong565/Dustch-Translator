@@ -28,10 +28,11 @@ struct SettingsRootView: View {
     var body: some View {
         VStack(spacing: 0) {
             HStack(spacing: 10) {
-                Text("🌸").font(.system(size: 30))
+                if t.isPixel { t.sprite(.bunny, scale: 3.5) } else { Text("🌸").font(currentUI.font(30)) }
                 VStack(alignment: .leading, spacing: 0) {
-                    Text("Vorleser").font(.system(size: 22, weight: .heavy, design: .rounded))
-                    Text("bôi đen là nghe, là hiểu ✨").font(.system(size: 12, weight: .medium, design: .rounded))
+                    Text(t.isPixel ? "vorleser.exe" : "Vorleser")
+                        .font(t.isPixel ? .custom("VT323", size: 34) : .system(size: 22, weight: .heavy, design: .rounded))
+                    Text("bôi đen là nghe, là hiểu ✨").font(currentUI.font(12, .medium))
                         .foregroundStyle(t.subtext)
                 }
                 Spacer()
@@ -42,11 +43,25 @@ struct SettingsRootView: View {
             HStack(spacing: 6) {
                 ForEach(SettingsTab.allCases) { tab in
                     Button { router.tab = tab } label: {
-                        Text(tab.label)
-                            .font(.system(size: 13, weight: .bold, design: .rounded))
-                            .padding(.horizontal, 14).padding(.vertical, 7)
-                            .foregroundStyle(router.tab == tab ? Color.white : t.accent)
-                            .background(Capsule().fill(router.tab == tab ? t.accent : t.accentSoft))
+                        HStack(spacing: 6) {
+                            if t.isPixel {
+                                t.sprite(tab == .settings ? .flower : (tab == .words ? .heart : .strawberry), scale: 1.5)
+                                Text(String(tab.label.split(separator: " ", maxSplits: 1).last ?? ""))
+                            } else {
+                                Text(tab.label)
+                            }
+                        }
+                            .font(t.isPixel ? .custom("VT323", size: 20) : .system(size: 13, weight: .bold, design: .rounded))
+                            .padding(.horizontal, 14).padding(.vertical, t.isPixel ? 4 : 7)
+                            .foregroundStyle(router.tab == tab ? Color.white : (t.isPixel ? t.outline : t.accent))
+                            .background {
+                                if t.isPixel {
+                                    PixelBox(fill: router.tab == tab ? t.accent : t.accentSoft, border: t.outline, px: 2,
+                                             bevel: true, shadow: router.tab != tab, pressed: router.tab == tab)
+                                } else {
+                                    Capsule().fill(router.tab == tab ? t.accent : t.accentSoft)
+                                }
+                            }
                     }
                     .buttonStyle(.plain)
                 }
@@ -63,11 +78,15 @@ struct SettingsRootView: View {
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .pixelButtons(t)
         }
         .frame(minWidth: 540, minHeight: 620)
-        .background(t.background.ignoresSafeArea())
+        .background {
+            if t.isPixel { CheckerBackground(t: t, cell: 14).ignoresSafeArea() } else { t.background.ignoresSafeArea() }
+        }
         .foregroundStyle(t.text)
-        .fontDesign(.rounded)
+        .fontDesign(t.isPixel ? nil : .rounded)
+        .font(t.isPixel ? .custom("VT323", size: 18) : nil)
         .tint(t.accent)
         .environment(\.colorScheme, t.scheme)
     }
@@ -79,14 +98,34 @@ struct Card<Content: View>: View {
     @ObservedObject private var settings = AppSettings.shared
     var body: some View {
         let t = settings.palette
-        VStack(alignment: .leading, spacing: 10) {
-            Text(title).font(.system(size: 13, weight: .heavy)).foregroundStyle(t.accent)
-            content
+        if t.isPixel {
+            // Each card is a tiny window with its own title bar.
+            VStack(alignment: .leading, spacing: 0) {
+                HStack {
+                    Text(title).font(.custom("VT323", size: 20)).foregroundStyle(t.outline)
+                    Spacer()
+                    t.sprite(.close, scale: 1.5, icon: t.outline.opacity(0.5))
+                }
+                .padding(.horizontal, 10).frame(height: 26)
+                .background(t.titleBar)
+                Rectangle().fill(t.outline).frame(height: 2)
+                VStack(alignment: .leading, spacing: 10) { content }
+                    .padding(12)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+            }
+            .clipShape(PixelRect(px: 2))
+            .padding(2)
+            .background(PixelBox(fill: t.card, border: t.outline, px: 2, shadow: true))
+        } else {
+            VStack(alignment: .leading, spacing: 10) {
+                Text(title).font(currentUI.font(13, .heavy)).foregroundStyle(t.accent)
+                content
+            }
+            .padding(14)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(t.card))
+            .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(t.border, lineWidth: 1))
         }
-        .padding(14)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(t.card))
-        .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(t.border, lineWidth: 1))
     }
 }
 
@@ -117,7 +156,7 @@ struct GeneralSettingsView: View {
                     Toggle("Chỉ tự bật với chữ tiếng Đức (bỏ qua tiếng Việt, tiếng Anh, code)", isOn: $settings.germanOnly)
                     Toggle("Dùng ⌘C dự phòng khi app không cho đọc vùng chọn", isOn: $settings.copyFallback)
                     Text("Phím tắt mọi lúc: **⌃⌥D** tra + đọc · **⌃⌥T** chỉ dịch (không đọc) · **Esc** đóng panel.")
-                        .font(.system(size: 11)).foregroundStyle(t.subtext)
+                        .font(currentUI.font(11)).foregroundStyle(t.subtext)
                 }
                 Card(title: "🔊 Giọng đọc") {
                     Picker("Nguồn", selection: $settings.voiceEngine) {
@@ -132,16 +171,16 @@ struct GeneralSettingsView: View {
                             }
                         }
                         Text("Mẹo: tải giọng **Premium** (vd. Anna/Petra Premium) trong Cài đặt hệ thống → Trợ năng → Nội dung được đọc → Giọng hệ thống → Quản lý giọng → Tiếng Đức. Nghe tự nhiên hơn nhiều 💕")
-                            .font(.system(size: 11)).foregroundStyle(t.subtext)
+                            .font(currentUI.font(11)).foregroundStyle(t.subtext)
                             .fixedSize(horizontal: false, vertical: true)
                     } else {
                         Text("Giọng Google cần mạng; nếu bị chặn sẽ tự chuyển về giọng Apple.")
-                            .font(.system(size: 11)).foregroundStyle(t.subtext)
+                            .font(currentUI.font(11)).foregroundStyle(t.subtext)
                     }
                     HStack {
                         Text("Tốc độ")
                         Slider(value: $settings.rate, in: 0.25...0.6)
-                        Text(speedLabel).font(.system(size: 11, weight: .bold)).frame(width: 64)
+                        Text(speedLabel).font(currentUI.font(11, .bold)).frame(width: 64)
                     }
                     Button("▶︎ Nghe thử") { Speaker.shared.speak("Guten Morgen! Ich hab dich lieb.") }
                 }
@@ -153,7 +192,7 @@ struct GeneralSettingsView: View {
                     .onChange(of: settings.target) { refreshLang() }
                     HStack {
                         Circle().fill(langStatus == .installed ? Color.green : Color.orange).frame(width: 8, height: 8)
-                        Text(langStatusText).font(.system(size: 12))
+                        Text(langStatusText).font(currentUI.font(12))
                         Spacer()
                         if langStatus != .installed {
                             Button("Tải gói Đức → \(settings.target == .vi ? "Việt" : "Anh")") {
@@ -167,13 +206,13 @@ struct GeneralSettingsView: View {
                         }
                     }
                     Text("Dịch offline ngay trên máy bằng Apple Translation. Chưa tải thì tạm dùng Google (cần mạng).")
-                        .font(.system(size: 11)).foregroundStyle(t.subtext)
+                        .font(currentUI.font(11)).foregroundStyle(t.subtext)
                     HStack {
                         Circle().fill(ContextSense.aiAvailable ? Color.green : Color.gray).frame(width: 8, height: 8)
                         Text(ContextSense.aiAvailable
                              ? "Apple Intelligence sẵn sàng — tự chọn đúng nghĩa theo câu ✨"
                              : "Không có Apple Intelligence — chọn nghĩa theo luật ngữ pháp")
-                            .font(.system(size: 12))
+                            .font(currentUI.font(12))
                     }
                 }
                 Card(title: "🎀 Giao diện, khởi động & cập nhật") {
@@ -189,7 +228,7 @@ struct GeneralSettingsView: View {
                             Button("Kiểm tra ngay") { Updater.shared.checkForUpdates() }
                         }
                     }
-                    Text("Phiên bản \(Updater.version)").font(.system(size: 11)).foregroundStyle(t.subtext)
+                    Text("Phiên bản \(Updater.version)").font(currentUI.font(11)).foregroundStyle(t.subtext)
                     Toggle("Mở Vorleser khi đăng nhập máy", isOn: $loginEnabled)
                         .onChange(of: loginEnabled) { _, on in
                             do { if on { try SMAppService.mainApp.register() } else { try SMAppService.mainApp.unregister() } }
@@ -212,10 +251,10 @@ struct GeneralSettingsView: View {
     private var permissionCard: some View {
         Card(title: trusted ? "✅ Đã có quyền Trợ năng" : "🔐 Cần quyền Trợ năng") {
             if trusted {
-                Text("Vorleser đọc được chữ bạn bôi đen ở mọi app. Yay! 🎉").font(.system(size: 12))
+                Text("Vorleser đọc được chữ bạn bôi đen ở mọi app. Yay! 🎉").font(currentUI.font(12))
             } else {
                 Text("Để đọc chữ đang bôi đen trong Chrome, Safari, Notion…, hãy bật **Vorleser** trong Cài đặt hệ thống → Quyền riêng tư & Bảo mật → Trợ năng.")
-                    .font(.system(size: 12))
+                    .font(currentUI.font(12))
                     .fixedSize(horizontal: false, vertical: true)
                 Button("Mở cài đặt Trợ năng") {
                     SelectionReader.promptForTrust()
@@ -284,10 +323,10 @@ struct WordsView: View {
             if vocab.words.isEmpty {
                 Spacer()
                 VStack(spacing: 8) {
-                    Text("🌷").font(.system(size: 44))
-                    Text("Sổ từ còn trống").font(.system(size: 15, weight: .bold))
+                    if t.isPixel { t.sprite(.bunny, scale: 5) } else { Text("🌷").font(currentUI.font(44)) }
+                    Text("Sổ từ còn trống").font(currentUI.font(15, .bold))
                     Text("Bấm 🤍 trên panel tra từ để lưu từ mới vào đây.")
-                        .font(.system(size: 12)).foregroundStyle(t.subtext)
+                        .font(currentUI.font(12)).foregroundStyle(t.subtext)
                 }
                 Spacer()
             } else {
@@ -318,12 +357,12 @@ struct WordRow: View {
             VStack(alignment: .leading, spacing: 2) {
                 HStack(spacing: 5) {
                     if let a = word.article {
-                        Text(a).font(.system(size: 14, weight: .bold)).foregroundStyle(t.articleColor(a))
+                        Text(a).font(currentUI.font(14, .bold)).foregroundStyle(t.articleColor(a))
                     }
-                    Text(word.word).font(.system(size: 15, weight: .heavy))
-                    if let p = word.plural { Text("· Pl. \(p)").font(.system(size: 11)).foregroundStyle(t.subtext) }
+                    Text(word.word).font(currentUI.font(15, .heavy))
+                    if let p = word.plural { Text("· Pl. \(p)").font(currentUI.font(11)).foregroundStyle(t.subtext) }
                 }
-                Text(word.translation).font(.system(size: 12)).foregroundStyle(t.subtext).lineLimit(2)
+                Text(word.translation).font(currentUI.font(12)).foregroundStyle(t.subtext).lineLimit(2)
             }
             Spacer()
             Button { VocabStore.shared.remove(word) } label: {
@@ -333,7 +372,7 @@ struct WordRow: View {
             .help("Xoá")
         }
         .padding(10)
-        .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(t.card))
+        .themedCard(t, fill: t.card)
     }
 }
 
@@ -354,24 +393,28 @@ struct ReviewView: View {
                 Text("Lưu vài từ trước rồi mình cùng ôn nha 🐰").foregroundStyle(t.subtext)
                 Spacer()
             } else if let w = current {
-                Text("Đã ôn: \(streak) 💗").font(.system(size: 12, weight: .bold)).foregroundStyle(t.subtext)
+                Text("Đã ôn: \(streak) 💗").font(currentUI.font(12, .bold)).foregroundStyle(t.subtext)
                 ZStack {
+                    if t.isPixel {
+                        PixelBox(fill: t.card, border: t.outline, px: 3, bevel: true, shadow: true)
+                    } else {
                     RoundedRectangle(cornerRadius: 26, style: .continuous)
                         .fill(t.card)
                         .overlay(RoundedRectangle(cornerRadius: 26, style: .continuous).strokeBorder(t.border, lineWidth: 2))
                         .shadow(color: t.accent.opacity(0.18), radius: 14, y: 6)
+                    }
                     VStack(spacing: 10) {
                         if flipped {
-                            Text(w.translation).font(.system(size: 24, weight: .bold)).multilineTextAlignment(.center)
+                            Text(w.translation).font(currentUI.font(24, .bold)).multilineTextAlignment(.center)
                             if let ipa = w.ipa { Text("[\(ipa)]").foregroundStyle(t.subtext) }
-                            if let ex = w.example { Text(ex).italic().font(.system(size: 12)).foregroundStyle(t.subtext).multilineTextAlignment(.center) }
+                            if let ex = w.example { Text(ex).italic().font(currentUI.font(12)).foregroundStyle(t.subtext).multilineTextAlignment(.center) }
                         } else {
                             if let a = w.article {
-                                Text(a).font(.system(size: 18, weight: .bold)).foregroundStyle(t.articleColor(a)).opacity(0.25)
+                                Text(a).font(currentUI.font(18, .bold)).foregroundStyle(t.articleColor(a)).opacity(0.25)
                             }
-                            Text(w.word).font(.system(size: 34, weight: .heavy))
+                            Text(w.word).font(currentUI.font(34, .heavy))
                             Text(w.article == nil ? "Nghĩa là gì nhỉ?" : "der, die hay das? Nghĩa là gì?")
-                                .font(.system(size: 12)).foregroundStyle(t.subtext)
+                                .font(currentUI.font(12)).foregroundStyle(t.subtext)
                         }
                     }
                     .padding(24)
@@ -383,7 +426,7 @@ struct ReviewView: View {
                     withAnimation(.spring(duration: 0.45)) { flipped.toggle() }
                     if flipped { Speaker.shared.speak(w.display) }
                 }
-                Text("Bấm vào thẻ để lật").font(.system(size: 11)).foregroundStyle(t.subtext)
+                Text("Bấm vào thẻ để lật").font(currentUI.font(11)).foregroundStyle(t.subtext)
                 HStack(spacing: 12) {
                     Button("🔊 Nghe") { Speaker.shared.speak(w.display) }
                     Button("Thẻ tiếp ➜") { next(); streak += 1 }.buttonStyle(.borderedProminent)
@@ -401,3 +444,6 @@ struct ReviewView: View {
         current = pool.randomElement() ?? vocab.words.first
     }
 }
+
+/// Theme-aware fonts for views that already observe AppSettings.
+var currentUI: UIStyle { UIStyle(pixel: AppSettings.shared.palette.isPixel) }

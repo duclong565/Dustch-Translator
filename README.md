@@ -26,6 +26,11 @@
 | <img src="docs/screenshots/context-heisse.png" width="340"> | <img src="docs/screenshots/sentence-chips.png" width="340"> |
 | *`heiße` trong „Ich heiße Anna“ → **heißen** (tên là), không phải **heiß** (nóng)* | *Bôi đen cả câu, rồi bấm vào từ nào thì tra từ đó* |
 
+| Theme Pixel ✦ | Pixel: câu + chip từ |
+|:---:|:---:|
+| <img src="docs/screenshots/pixel-theme.png" width="340"> | <img src="docs/screenshots/pixel-sentence.png" width="340"> |
+| *`heiße.exe`: cửa sổ Win95 dễ thương, thỏ pixel, font VT323* | *Nền caro, dâu, hoa, sao lấp lánh* |
+
 | Động từ tách | Tiếng Anh + theme Hồng đêm |
 |:---:|:---:|
 | <img src="docs/screenshots/separable-verb.png" width="340"> | <img src="docs/screenshots/english-night.png" width="340"> |
@@ -68,7 +73,7 @@ Khi học tiếng Đức, gặp từ không biết đọc thì phải copy, mở
 - 3 chế độ: *bôi đen là hiện ngay*, *hiện 2 nút nhỏ 🔊 / 文A* (giống GG Dịch), hoặc *chỉ dùng phím tắt*.
 - Ở chế độ tự động, app **chỉ bật lên với chữ tiếng Đức**: bôi đen tiếng Việt, tiếng Anh hay code thì không làm phiền.
 - Ghim 📌 panel, lịch sử tra gần đây trên menu bar, tự mở khi đăng nhập máy.
-- Theme **Hồng sữa ☁️** và **Hồng đêm 🌙**.
+- 3 theme: **Hồng sữa ☁️**, **Hồng đêm 🌙** và **Pixel ✦**. Theme Pixel biến panel thành cửa sổ `tên-từ.exe` kiểu Win95 dễ thương: viền pixel bậc thang, nút nổi khối, thanh tiêu đề `[–][□][×]` (nút **–** thu gọn panel chỉ còn từ và bản dịch), bản dịch hiện như bong bóng chat cạnh thỏ pixel, nền ô caro, sao lấp lánh, thanh loading dạng khối, icon menu bar trái tim pixel.
 - Lưu cache từ điển: từ đã tra một lần sau đó mở trong khoảng 0.02 giây, tra được cả khi mất mạng.
 
 ## 🔄 Cập nhật tự động
@@ -175,7 +180,8 @@ Sources/Vorleser/
   Panels.swift           NSPanel nổi không chiếm focus, tự co giãn, nút bubble
   SettingsView.swift     Cài đặt, Sổ từ, Ôn tập (flashcard)
   VocabStore.swift       lưu sổ từ, xuất CSV cho Anki
-  Theme.swift            bảng màu hồng sữa / hồng đêm
+  Theme.swift            bảng màu hồng sữa / hồng đêm / pixel
+  PixelKit.swift         bộ UI pixel: viền bậc thang, nút nổi khối, sprite tự viền, nền caro, khung cửa sổ .exe
   HotKey.swift           phím tắt toàn cục (Carbon)
   Updater.swift          tự cập nhật (Sparkle)
 scripts/
@@ -198,7 +204,8 @@ swift build -c release
 B=.build/release/Vorleser
 
 $B --lookup heiße Bank ging                          # in ra các nghĩa gốc đã parse
-$B --preview out.png heiße --context "Ich heiße Anna" # render panel ra ảnh PNG (thêm `en`, `night` nếu muốn)
+$B --preview out.png heiße --context "Ich heiße Anna" # render panel ra ảnh PNG (thêm `en`, `night`, `pixel` nếu muốn)
+$B --preview-settings out.png pixel card             # render cửa sổ Cài đặt (hoặc `words`)
 $B --is-german "Tôi tên là Anna" "Wie geht es dir?"  # thử bộ lọc ngôn ngữ của chế độ tự động
 $B --demo Haus --switch-lang --check-layout          # mở panel thật và kiểm tra layout
 
@@ -225,6 +232,7 @@ log stream --predicate 'subsystem == "app.vorleser"'  # xem log khi app đang ch
 
 ## Ghi công
 
+- Font pixel: [VT323](https://fonts.google.com/specimen/VT323) và [Tiny5](https://fonts.google.com/specimen/Tiny5), giấy phép [SIL OFL 1.1](Resources/Fonts) (file giấy phép nằm cạnh font).
 - Dữ liệu từ điển: [Wiktionary tiếng Đức](https://de.wiktionary.org), giấy phép [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 - Dịch: Apple Translation / Google Translate. Giọng đọc: AVSpeechSynthesizer / Google.
 

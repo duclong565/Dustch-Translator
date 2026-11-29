@@ -145,6 +145,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     }
 
     private func updateStatusIcon() {
+        if settings.palette.isPixel, !settings.paused, let img = NSImage.pixelHeart(settings.palette) {
+            img.isTemplate = false
+            statusItem.button?.image = img
+            statusItem.button?.toolTip = "vorleser.exe ♥"
+            return
+        }
         let name = settings.paused ? "character.bubble" : "character.bubble.fill"
         let config = NSImage.SymbolConfiguration(pointSize: 15, weight: .semibold)
             .applying(.init(paletteColors: [settings.paused ? .secondaryLabelColor : .vorleserPink]))

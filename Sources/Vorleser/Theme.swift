@@ -14,6 +14,13 @@ struct Theme {
     let die: Color
     let das: Color
     let scheme: ColorScheme
+    var isPixel = false
+    /// Pixel theme only: hard outline, title bar, checkerboard, sparkle tint.
+    var outline: Color = .clear
+    var titleBar: Color = .clear
+    var checkerA: Color = .clear
+    var checkerB: Color = .clear
+    var sparkle: Color = .clear
 
     static let milk = Theme(
         bgTop: Color(hex: 0xFFF6FA),
@@ -45,6 +52,27 @@ struct Theme {
         scheme: .dark
     )
 
+    static let pixel = Theme(
+        bgTop: Color(hex: 0xFFF3F8),
+        bgBottom: Color(hex: 0xFCE4F0),
+        card: Color(hex: 0xFFFBFD),
+        border: Color(hex: 0x8E4A6B),
+        accent: Color(hex: 0xF26CA7),
+        accentSoft: Color(hex: 0xFFD3E6),
+        text: Color(hex: 0x5B2343),
+        subtext: Color(hex: 0x9A6582),
+        der: Color(hex: 0x6C8CFF),
+        die: Color(hex: 0xF26CA7),
+        das: Color(hex: 0x2DB88A),
+        scheme: .light,
+        isPixel: true,
+        outline: Color(hex: 0x6B2F4F),
+        titleBar: Color(hex: 0xF9B4D2),
+        checkerA: Color(hex: 0xFDEAF3),
+        checkerB: Color(hex: 0xF3E6FB),
+        sparkle: Color(hex: 0xC9A7F5)
+    )
+
     var background: LinearGradient {
         LinearGradient(colors: [bgTop, bgBottom], startPoint: .top, endPoint: .bottom)
     }
@@ -73,22 +101,34 @@ extension NSColor {
     static let vorleserPink = NSColor(srgbRed: 1.0, green: 0.36, blue: 0.60, alpha: 1)
 }
 
-/// Small rounded pill used for tags (part of speech, article…)
+/// Small pill used for tags (part of speech, article…).
 struct Pill: View {
     let text: String
     let color: Color
     var filled = false
+    @ObservedObject private var settings = AppSettings.shared
+
     var body: some View {
-        Text(text)
-            .font(.system(size: 11, weight: .bold, design: .rounded))
-            .padding(.horizontal, 8)
-            .padding(.vertical, 3)
-            .foregroundStyle(filled ? Color.white : color)
-            .background(Capsule().fill(filled ? color : color.opacity(0.15)))
+        let t = settings.palette
+        if t.isPixel {
+            Text(text)
+                .font(.custom("VT323", size: 16))
+                .padding(.horizontal, 7)
+                .padding(.vertical, 1)
+                .foregroundStyle(filled ? Color.white : color)
+                .themedChip(t, fill: filled ? color : t.card, stroke: filled ? t.outline : color)
+        } else {
+            Text(text)
+                .font(.system(size: 11, weight: .bold, design: .rounded))
+                .padding(.horizontal, 8)
+                .padding(.vertical, 3)
+                .foregroundStyle(filled ? Color.white : color)
+                .background(Capsule().fill(filled ? color : color.opacity(0.15)))
+        }
     }
 }
 
-/// Round icon button in the pink style.
+/// Icon button: soft circle normally, bevelled pixel button with a sprite icon in the Pixel theme.
 struct CuteIconButton: View {
     let symbol: String
     let help: String
@@ -96,32 +136,59 @@ struct CuteIconButton: View {
     var animate = false
     let action: () -> Void
     @ObservedObject private var settings = AppSettings.shared
+    @State private var down = false
 
     var body: some View {
         let t = settings.palette
-        Button(action: action) {
-            Image(systemName: symbol)
-                .font(.system(size: 13, weight: .semibold))
-                .symbolEffect(.variableColor.iterative, isActive: animate)
-                .frame(width: 28, height: 28)
-                .foregroundStyle(active ? Color.white : t.accent)
-                .background(Circle().fill(active ? t.accent : t.accentSoft))
-                .contentShape(Circle())
+        if t.isPixel {
+            Button(action: action) {
+                Group {
+                    if let sprite = Sprite.icon(for: symbol) {
+                        t.sprite(sprite, scale: 2, icon: active ? .white : t.outline)
+                            .opacity(animate ? 0.75 : 1)
+                    } else {
+                        Image(systemName: symbol).font(.system(size: 12, weight: .bold)).foregroundStyle(t.outline)
+                    }
+                }
+                .frame(width: 28, height: 26)
+                .background(PixelBox(fill: active ? t.accent : t.accentSoft, border: t.outline, px: 2, bevel: true,
+                                     shadow: !down, pressed: down))
+                .offset(y: down ? 1 : 0)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(PressTracking(down: $down))
+            .help(help)
+        } else {
+            Button(action: action) {
+                Image(systemName: symbol)
+                    .font(.system(size: 13, weight: .semibold))
+                    .symbolEffect(.variableColor.iterative, isActive: animate)
+                    .frame(width: 28, height: 28)
+                    .foregroundStyle(active ? Color.white : t.accent)
+                    .background(Circle().fill(active ? t.accent : t.accentSoft))
+                    .contentShape(Circle())
+            }
+            .buttonStyle(.plain)
+            .help(help)
         }
-        .buttonStyle(.plain)
-        .help(help)
     }
 }
 
+/// Loading indicator: bouncing hearts, or a block progress bar in the Pixel theme.
 struct BouncingHearts: View {
     @ObservedObject private var settings = AppSettings.shared
     var body: some View {
-        HStack(spacing: 4) {
-            ForEach(0..<3) { i in
-                Image(systemName: "heart.fill")
-                    .font(.system(size: 9))
-                    .foregroundStyle(settings.palette.accent.opacity(1 - Double(i) * 0.25))
-                    .symbolEffect(.bounce.up.byLayer, options: .repeating.speed(0.8 + Double(i) * 0.2))
+        let t = settings.palette
+        if t.isPixel {
+            PixelProgress(t: t)
+        } else {
+            HStack(spacing: 4) {
+                ForEach(0..<3) { i in
+                    Image(systemName: "heart.fill")
+                        .font(.system(size: 9))
+                        .foregroundStyle(t.accent.opacity(1 - Double(i) * 0.25))
+                        .symbolEffect(.bounce.up.byLayer, options: .repeating.speed(0.8 + Double(i) * 0.2))
+                }
             }
         }
     }
