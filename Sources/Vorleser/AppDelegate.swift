@@ -43,10 +43,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             Speaker.shared.stop()
         }
 
+        vlog.notice("bundle: \(PermissionDoctor.bundleURL.path, privacy: .public) translocated=\(PermissionDoctor.isTranslocated, privacy: .public)")
+        if PermissionDoctor.needsMove {
+            // Running from Downloads / a translocated copy: permissions won't stick. Offer to fix first.
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { PermissionDoctor.offerMoveIfNeeded() }
+        }
+
         if SelectionReader.isTrusted {
             watcher.start()
         } else {
-            SelectionReader.promptForTrust()
+            if !PermissionDoctor.needsMove { SelectionReader.promptForTrust() }
             // Start watching as soon as the permission is granted.
             trustTimer = Timer.scheduledTimer(withTimeInterval: 1.5, repeats: true) { [weak self] timer in
                 guard SelectionReader.isTrusted else { return }
@@ -241,6 +247,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             let warn = NSMenuItem(title: "⚠️ Cấp quyền Trợ năng…", action: #selector(openAX), keyEquivalent: "")
             warn.target = self
             menu.addItem(warn)
+            let fix = NSMenuItem(title: "Đã bật mà vẫn không được? Sửa quyền…", action: #selector(fixAX), keyEquivalent: "")
+            fix.target = self
+            menu.addItem(fix)
         }
         if Updater.shared.isAvailable {
             let upd = NSMenuItem(title: "Kiểm tra cập nhật…", action: #selector(checkUpdates), keyEquivalent: "")
@@ -264,6 +273,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     @objc private func selectLang(_ sender: NSMenuItem) {
         if let raw = sender.representedObject as? String, let l = TargetLang(rawValue: raw) { model.switchTarget(l) }
     }
+
+    @objc private func fixAX() { openSettings(tab: .settings) }
 
     @objc private func checkUpdates() { Updater.shared.checkForUpdates() }
 

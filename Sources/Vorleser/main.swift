@@ -19,6 +19,12 @@ if let i = CommandLine.arguments.firstIndex(of: "--lookup") {
     RunLoop.main.run()
 }
 
+// Debug: `Vorleser --doctor` prints the permission/installation diagnostics.
+if CommandLine.arguments.contains("--doctor") {
+    print(PermissionDoctor.report)
+    exit(0)
+}
+
 // Debug: `Vorleser --is-german "text" …` prints whether auto mode would pop up.
 if let i = CommandLine.arguments.firstIndex(of: "--is-german") {
     for t in CommandLine.arguments[(i + 1)...] { print(SelectionReader.looksGerman(t) ? "DE " : "-- ", t) }

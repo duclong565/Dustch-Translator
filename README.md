@@ -216,7 +216,8 @@ log stream --predicate 'subsystem == "app.vorleser"'  # xem log khi app đang ch
 
 | Triệu chứng | Cách xử lý |
 |---|---|
-| Bôi đen mà không có gì xảy ra | Kiểm tra quyền Trợ năng. Nếu đã bật mà vẫn không chạy: bấm **−** xoá Vorleser khỏi danh sách rồi thêm lại. |
+| Bôi đen mà không có gì xảy ra | Kiểm tra quyền Trợ năng. Nếu đã bật mà vẫn không chạy: vào Cài đặt của app → **🔧 Sửa quyền** (app tự xoá mục quyền cũ rồi xin lại, bạn chỉ cần bật lại công tắc). |
+| Đã bật quyền mà app vẫn báo thiếu (máy mới cài) | Thường do mở app thẳng từ thư mục **Downloads**: macOS chạy một bản sao tạm (*App Translocation*). Vorleser tự phát hiện và đề nghị **chuyển vào Applications rồi mở lại**. Bấm đồng ý là xong. |
 | Phải cấp lại quyền sau mỗi lần build | Chạy `./scripts/setup-signing.sh` một lần. |
 | Không bắt được chữ trong terminal hoặc một vài app | App đó không cho đọc vùng chọn, dùng `⌃⌥D` (sẽ dùng ⌘C dự phòng). |
 | Bản dịch ghi nguồn „Google“ | Tải gói ngôn ngữ Apple trong Cài đặt để dịch offline. |

@@ -134,6 +134,7 @@ struct Card<Content: View>: View {
 struct GeneralSettingsView: View {
     @ObservedObject private var settings = AppSettings.shared
     @State private var trusted = SelectionReader.isTrusted
+    @State private var copied = false
     @State private var langStatus: LanguageAvailability.Status?
     @State private var downloadConfig: TranslationSession.Configuration?
     @State private var loginEnabled = SMAppService.mainApp.status == .enabled
@@ -253,14 +254,39 @@ struct GeneralSettingsView: View {
             if trusted {
                 Text("Vorleser đọc được chữ bạn bôi đen ở mọi app. Yay! 🎉").font(currentUI.font(12))
             } else {
-                Text("Để đọc chữ đang bôi đen trong Chrome, Safari, Notion…, hãy bật **Vorleser** trong Cài đặt hệ thống → Quyền riêng tư & Bảo mật → Trợ năng.")
-                    .font(currentUI.font(12))
-                    .fixedSize(horizontal: false, vertical: true)
-                Button("Mở cài đặt Trợ năng") {
-                    SelectionReader.promptForTrust()
-                    SelectionReader.openAccessibilitySettings()
+                if PermissionDoctor.needsMove {
+                    Text(PermissionDoctor.isTranslocated
+                         ? "⚠️ macOS đang chạy Vorleser từ một **bản sao tạm** (do mở thẳng từ thư mục tải về), nên bật quyền cũng không có tác dụng. Bấm nút dưới để chuyển app vào Applications."
+                         : "⚠️ Vorleser chưa nằm trong **Applications**. Chuyển vào đó để quyền Trợ năng hoạt động ổn định.")
+                        .font(currentUI.font(12))
+                        .fixedSize(horizontal: false, vertical: true)
+                    Button("Chuyển vào Applications và mở lại") { PermissionDoctor.moveToApplications() }
+                        .buttonStyle(.borderedProminent)
+                } else {
+                    Text("Để đọc chữ đang bôi đen trong Chrome, Safari, Notion…, hãy bật **Vorleser** trong Cài đặt hệ thống → Quyền riêng tư & Bảo mật → Trợ năng.")
+                        .font(currentUI.font(12))
+                        .fixedSize(horizontal: false, vertical: true)
+                    HStack {
+                        Button("Mở cài đặt Trợ năng") {
+                            SelectionReader.promptForTrust()
+                            SelectionReader.openAccessibilitySettings()
+                        }
+                        .buttonStyle(.borderedProminent)
+                        Button("Khởi động lại app") { PermissionDoctor.relaunch() }
+                    }
+                    Text("**Đã bật mà vẫn báo thiếu quyền?** Mục quyền cũ không khớp với bản app này. Bấm „Sửa quyền“: Vorleser xoá mục cũ rồi xin lại — bạn chỉ cần bật lại công tắc.")
+                        .font(currentUI.font(11))
+                        .foregroundStyle(t.subtext)
+                        .fixedSize(horizontal: false, vertical: true)
+                    Button("🔧 Sửa quyền") { PermissionDoctor.resetPermission() }
                 }
-                .buttonStyle(.borderedProminent)
+                Button(copied ? "✓ Đã sao chép" : "Sao chép thông tin chẩn đoán") {
+                    NSPasteboard.general.clearContents()
+                    NSPasteboard.general.setString(PermissionDoctor.report, forType: .string)
+                    copied = true
+                }
+                .buttonStyle(.link)
+                .font(currentUI.font(11))
             }
         }
     }
