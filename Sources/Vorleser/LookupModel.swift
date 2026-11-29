@@ -19,12 +19,26 @@ final class LookupModel: ObservableObject {
     /// Which reading fits the sentence, per target language (AI meaning is language-specific).
     @Published private(set) var contextGlosses: [TargetLang: ContextGloss] = [:]
     @Published private(set) var contextLoading = false
+    /// What the word means in this sentence, from a real translator (bracket trick) — shown on the context card.
+    @Published private(set) var contextMeanings: [TargetLang: String] = [:]
+    @Published private var contextMeaningPending = false
+
+    /// One meaning for the context card: in-sentence translation (bracket trick) → AI → dictionary translation.
+    /// The bracket trick fails mostly on auxiliaries (würde, heiße), exactly where the AI's short answer is right.
+    var contextMeaning: String? { contextMeanings[target] ?? contextGloss?.meaning ?? translation?.text }
     /// Translations keyed by "lang|source text" — source is the lemma for words, the text for sentences.
     @Published private(set) var translations: [String: TranslationResult] = [:]
     @Published private(set) var translatingKeys: Set<String> = []
     /// Dictionary meanings glossed into the target language, keyed by "lang|lemma".
     @Published private(set) var glosses: [String: [String]] = [:]
     @Published private(set) var exampleGlosses: [String: [String]] = [:]
+    /// Translated Wiktionary usage labels that aren't in our built-in list.
+    @Published private(set) var labelTranslations: [TargetLang: [String: String]] = [:]
+
+    func labelText(_ l: String) -> String {
+        let known = WordInfo.labelName(l, target: target)
+        return known != l ? known : (labelTranslations[target]?[l] ?? l)
+    }
     @Published var pinned = false
     /// Pixel theme "–" button: show only word + translation.
     @Published var compact = false
@@ -49,14 +63,25 @@ final class LookupModel: ObservableObject {
 
     /// What we translate: the dictionary form for words ("heiße" → "heißen"), the text itself otherwise.
     /// Homonyms (Bank = bench / bank) get their definition attached so the translation picks the right sense.
+    /// The hint in brackets steers the translator and is cut from the result:
+    /// same lemma + same part of speech (Bank/Bank) → definition; otherwise the part of speech
+    /// ("sein (Possessivpronomen)" → "his", "einkaufen (Verb)" → "mua sắm", not "cửa hàng").
     private var translationSource: String {
         guard isWordLike, let info else { return text }
-        let homonym = entries.filter { $0.lemma == info.lemma }.count > 1
-        if homonym, let def = info.meanings.first {
-            let short = def.replacingOccurrences(of: #"^\([^)]*\)\s*"#, with: "", options: .regularExpression)
+        let same = entries.filter { $0.lemma == info.lemma }
+        if same.count > 1, Set(same.map { $0.partOfSpeech ?? "" }).count == 1, let def = info.meanings.first {
+            let short = WordInfo.splitLabels(def).text
             return "\(info.lemma) (\(short.prefix(60)))"
         }
+        if let pos = info.partOfSpeech, entries.count > 1 || pos.contains("Verb") || pos.contains("pronomen") {
+            return "\(info.lemma) (\(pos))"
+        }
         return info.lemma
+    }
+
+    /// Everything shown on the panel has arrived (the panel waits for this, up to ~1 s, so it doesn't jump).
+    var isSettled: Bool {
+        !loadingDict && !translationPending && !contextLoading && !contextMeaningPending && glossingKeys.isEmpty
     }
 
     private var translationPending: Bool { !translatingKeys.filter { $0.hasPrefix(target.rawValue + "|") }.isEmpty }
@@ -111,6 +136,7 @@ final class LookupModel: ObservableObject {
         refreshForSelection()
         askContext()
         checkApplePack()
+        fetchContextMeaning()
     }
 
     /// Pick another reading ("Nghĩa khác").
@@ -131,6 +157,8 @@ final class LookupModel: ObservableObject {
         selected = 0
         contextGlosses = [:]
         contextLoading = false
+        contextMeanings = [:]
+        contextMeaningPending = false
         translations = [:]
         translatingKeys = []
         glosses = [:]
@@ -142,6 +170,7 @@ final class LookupModel: ObservableObject {
 
         translate(t, to: target) // instant feedback; replaced by the lemma translation when known
         checkApplePack()
+        fetchContextMeaning()
 
         guard isWordLike else { return }
         let term = ContextSense.dictionaryTerm(t)
@@ -161,6 +190,14 @@ final class LookupModel: ObservableObject {
                     found.insert(c, at: 0)
                     separable = true
                 }
+            }
+
+            // Rare links (Haus → Hau genitive, haus → hausen imperative) only add noise — unless the
+            // sentence needs them ("Mach … zu" relies on the imperative of machen).
+            func only(_ e: WordInfo, _ s: String) -> Bool { !e.inflectionNotes.isEmpty && e.inflectionNotes.allSatisfy { $0.contains(s) } }
+            if found.count > 1 {
+                let kept = found.filter { e in !(only(e, "Genitiv") || (sentence == nil && only(e, "Imperativ"))) }
+                if !kept.isEmpty { found = kept }
             }
 
             // "das Haus" → keep only neuter readings (drops "der Hau").
@@ -188,6 +225,20 @@ final class LookupModel: ObservableObject {
             }
             self.refreshForSelection()
             self.askContext()
+        })
+    }
+
+    private func fetchContextMeaning() {
+        guard isWordLike, let sentence = context, contextMeanings[target] == nil else { return }
+        let lang = target
+        let t = text
+        let word = ContextSense.dictionaryTerm(t)
+        contextMeaningPending = true
+        tasks.append(Task { [weak self] in
+            let m = await ContextSense.meaningInSentence(word: word, sentence: sentence, target: lang)
+            guard let self, !Task.isCancelled, self.text == t else { return }
+            self.contextMeaningPending = false
+            if let m { self.contextMeanings[lang] = m }
         })
     }
 
@@ -284,14 +335,26 @@ final class LookupModel: ObservableObject {
         // Translate only the definition text; usage labels "(trans., geh.)" are mapped locally.
         let meanings = info.meanings.prefix(4).map { WordInfo.splitLabels($0).text }
         let examples = Array(info.examples.prefix(2))
+        // Usage labels we have no translation for (Architektur, Taxonomie…) ride along in the same request.
+        var unknown: [String] = []
+        for m in info.meanings.prefix(4) {
+            for l in WordInfo.splitLabels(m).labels
+            where WordInfo.showLabel(l) && WordInfo.labelName(l, target: lang) == l && labelTranslations[lang]?[l] == nil && !unknown.contains(l) {
+                unknown.append(l)
+            }
+        }
         glossingKeys.insert(k)
         tasks.append(Task { [weak self] in
-            let gl = await Translator.shared.translateBatch(meanings + examples, to: lang.rawValue)
+            let gl = await Translator.shared.translateBatch(meanings + examples + unknown, to: lang.rawValue)
             guard let self, !Task.isCancelled, self.text == t else { return }
             self.glossingKeys.remove(k)
             guard let gl else { return }
             self.glosses[k] = Array(gl.prefix(meanings.count))
-            self.exampleGlosses[k] = Array(gl.dropFirst(meanings.count))
+            self.exampleGlosses[k] = Array(gl.dropFirst(meanings.count).prefix(examples.count))
+            for (i, l) in unknown.enumerated() where meanings.count + examples.count + i < gl.count {
+                let tr = gl[meanings.count + examples.count + i]
+                if !tr.isEmpty { self.labelTranslations[lang, default: [:]][l] = tr.lowercased() }
+            }
         })
     }
 

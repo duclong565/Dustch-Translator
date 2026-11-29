@@ -38,6 +38,10 @@ final class PanelLayout: ObservableObject {
 final class LookupPanelController {
     private let layout = PanelLayout()
     private var relayoutScheduled = false
+    /// Where to show the panel once the lookup has settled (nil = already shown).
+    private var pendingPoint: NSPoint?
+    private var pendingKeep = false
+    private var revealWork: DispatchWorkItem?
     private var layoutCheck: DispatchWorkItem?
     let model: LookupModel
     private let panel = FloatingPanel()
@@ -68,7 +72,11 @@ final class LookupPanelController {
             self.relayoutScheduled = true
             DispatchQueue.main.async {
                 self.relayoutScheduled = false
-                self.relayout()
+                if self.pendingPoint != nil {
+                    if self.model.isSettled { self.reveal() }
+                } else {
+                    self.relayout()
+                }
             }
         }
         model.objectWillChange.sink { _ in relayout() }.store(in: &cancellables)
@@ -89,7 +97,25 @@ final class LookupPanelController {
         return size
     }
 
+    /// Waits until the lookup has settled (max ~1 s) so the panel appears once, at its final size.
     func show(near point: NSPoint, keepPosition: Bool = false) {
+        pendingPoint = point
+        pendingKeep = keepPosition
+        revealWork?.cancel()
+        if model.isSettled { reveal(); return }
+        let w = DispatchWorkItem { [weak self] in self?.reveal() }
+        revealWork = w
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.0, execute: w)
+    }
+
+    private func reveal() {
+        guard let point = pendingPoint else { return }
+        pendingPoint = nil
+        revealWork?.cancel()
+        present(near: point, keepPosition: pendingKeep)
+    }
+
+    private func present(near point: NSPoint, keepPosition: Bool) {
         panel.hasShadow = !AppSettings.shared.palette.isPixel // Pixel draws its own hard shadow
         if keepPosition, panel.isVisible { relayout(); return } // pinned: stay where the user put it
         let screen = NSScreen.screens.first { $0.frame.contains(point) } ?? NSScreen.main
@@ -116,6 +142,8 @@ final class LookupPanelController {
     }
 
     func hide() {
+        pendingPoint = nil
+        revealWork?.cancel()
         guard panel.isVisible else { return }
         model.pinned = false
         NSAnimationContext.runAnimationGroup({ ctx in

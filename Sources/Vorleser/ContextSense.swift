@@ -104,7 +104,8 @@ enum ContextSense {
     /// "das Haus" → "Haus", "sich freuen" → "freuen": what to look up in the dictionary.
     static func dictionaryTerm(_ t: String) -> String {
         let parts = t.split(separator: " ").map(String.init)
-        let strip: Set<String> = ["der", "die", "das", "den", "dem", "des", "ein", "eine", "einen", "einem", "einer", "eines", "sich"]
+        // "am besten" → "besten" (superlative of gut) as well.
+        let strip: Set<String> = ["der", "die", "das", "den", "dem", "des", "ein", "eine", "einen", "einem", "einer", "eines", "sich", "am"]
         if parts.count >= 2, strip.contains(parts[0].lowercased()) { return parts.dropFirst().joined(separator: " ") }
         return t
     }
@@ -129,6 +130,27 @@ enum ContextSense {
         }
         guard let p = last, separablePrefixes.contains(p) else { return nil }
         return p
+    }
+
+    // MARK: Meaning in this sentence — the bracket trick
+
+    /// Translate the whole sentence with the word wrapped in [brackets]; translators keep the brackets around
+    /// the matching words, so "im [Schloss] der Haustür" → "trong [ổ khóa] của cửa" tells us what it means *here*.
+    /// Returns nil when the brackets get lost or the result doesn't look like a short gloss.
+    static func meaningInSentence(word: String, sentence: String, target: TargetLang) async -> String? {
+        let ns = sentence as NSString
+        let pattern = "(?<![\\p{L}])" + NSRegularExpression.escapedPattern(for: word) + "(?![\\p{L}])"
+        guard let re = try? NSRegularExpression(pattern: pattern, options: [.caseInsensitive]),
+              let m = re.firstMatch(in: sentence, range: NSRange(location: 0, length: ns.length)) else { return nil }
+        let marked = ns.replacingCharacters(in: m.range, with: "[" + ns.substring(with: m.range) + "]")
+        guard let out = await Translator.shared.translate(marked, to: target.rawValue)?.text,
+              let open = out.firstIndex(of: "["), let close = out[open...].firstIndex(of: "]") else { return nil }
+        let gloss = out[out.index(after: open)..<close].trimmingCharacters(in: .whitespaces)
+        guard !gloss.isEmpty, gloss.count <= 40, gloss.split(separator: " ").count <= 5,
+              gloss.rangeOfCharacter(from: .letters) != nil else { return nil }
+        // Untranslated German back is no gloss (English cognates like Bank → bank are fine).
+        if target == .vi, gloss.lowercased() == word.lowercased() { return nil }
+        return gloss.prefix(1).lowercased() + gloss.dropFirst()
     }
 
     // MARK: On-device AI (Apple Intelligence)

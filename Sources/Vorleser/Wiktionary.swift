@@ -250,6 +250,12 @@ enum Wiktionary {
         return out
     }
 
+    /// Leading "(Geologie, veraltet)" of a meaning, as plain text.
+    private static func splitLabelsText(_ m: String) -> String {
+        guard m.hasPrefix("("), let close = m.firstIndex(of: ")") else { return "" }
+        return String(m[..<close])
+    }
+
     /// "Genitiv Singular Maskulinum der starken Flexion des Positivs" → "Genitiv Singular Maskulinum",
     /// "Prädikative und adverbielle Form des Komparativs" → "Komparativ".
     static func simplifyNote(_ n: String) -> String {
@@ -297,11 +303,29 @@ enum Wiktionary {
             if let fp = firstPart, fp.contains("·") { info.hyphenation = fp }
         }
 
-        info.meanings = subsection("Bedeutungen", in: block)
+        // Everyday senses first: sensitive, technical and archaic ones move to the end (heiß, Bank, Morgen).
+        let sensitive = ["sexuell", "geil", "paarungsbereit", "Geschlechtsverkehr", "vulgär", "derb", "obszön"]
+        func learnerPenalty(_ m: String) -> Int {
+            var p = 0
+            if sensitive.contains(where: { m.localizedCaseInsensitiveContains($0) }) { p += 3 }
+            let labels = splitLabelsText(m)
+            if technical.contains(where: { labels.contains($0) }) { p += 2 }
+            return p
+        }
+        let all = subsection("Bedeutungen", in: block)
             .filter { !$0.hasPrefix("::") }
             .map { clean(stripNumber($0)) }
+            // Regional preamble "Deutschland sonst Südafrika (KwaZulu-Natal): …" → just the meaning.
+            .map { $0.replacingOccurrences(of: #"^[^:]{0,60}\b(Deutschland|Österreich|Schweiz|Südafrika|sonst)\b[^:]{0,40}:\s*"#,
+                                            with: "", options: .regularExpression) }
             .filter { !$0.isEmpty }
-            .prefix(5).map { $0 }
+        var ordered = all.enumerated()
+            .sorted { (learnerPenalty($0.element), $0.offset) < (learnerPenalty($1.element), $1.offset) }
+            .map(\.element)
+        // Sensitive senses are dropped entirely when at least two everyday ones remain.
+        let everyday = ordered.filter { learnerPenalty($0) < 3 }
+        if everyday.count >= 2 { ordered = everyday }
+        info.meanings = Array(ordered.prefix(5))
 
         // Prefer examples for meanings [1]/[2] so they match what's shown first.
         let exampleLines = subsection("Beispiele", in: block)
@@ -446,6 +470,10 @@ extension WordInfo {
             "Präposition": "Preposition", "Konjunktion": "Conjunction", "Pronomen": "Pronoun",
             "Personalpronomen": "Personal pronoun", "Artikel": "Article", "Interjektion": "Interjection",
             "Numerale": "Numeral", "Partikel": "Particle", "Modalverb": "Modal verb", "Eigenname": "Proper noun",
+            "Possessivpronomen": "Possessive pronoun", "Subjunktion": "Subordinating conjunction", "Hilfsverb": "Auxiliary verb",
+            "Bestimmter Artikel": "Definite article", "Kardinalzahl": "Number", "Toponym": "Place name", "Abkürzung": "Abbreviation",
+            "Redewendung": "Idiom", "Grußformel": "Greeting", "Reflexivpronomen": "Reflexive pronoun", "Demonstrativpronomen": "Demonstrative",
+            "Relativpronomen": "Relative pronoun", "Interrogativpronomen": "Question word", "Indefinitpronomen": "Indefinite pronoun",
         ]
         return (target == .vi ? vi[pos] : en[pos]) ?? pos
     }
@@ -522,6 +550,7 @@ extension WordInfo {
         let terms: [(String, String, String)] = [
             ("Konjunktiv Präteritum", "giả định II", "subjunctive II"), ("Konjunktiv Präsens", "giả định I", "subjunctive I"),
             ("Maskulinum", "giống đực", "masculine"), ("Femininum", "giống cái", "feminine"),
+            ("der Nebensatzkonjugation", "(mệnh đề phụ)", "(subordinate clause)"),
             ("Konjunktiv II", "giả định II", "subjunctive II"), ("Konjunktiv I", "giả định I", "subjunctive I"),
             ("Partizip II", "phân từ II", "past participle"), ("Partizip I", "phân từ I", "present participle"),
             ("Singular", "số ít", "singular"), ("Plural", "số nhiều", "plural"),

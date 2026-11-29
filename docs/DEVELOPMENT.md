@@ -118,3 +118,10 @@ $B --preview out.png Kuhlschrank                                # gợi ý sửa
 $B --is-german "hello" "xin chào" "Haus" "camelCase"            # bộ lọc của chế độ tự động
 ```
 Các lệnh render (`--preview`, `--lookup`, …) không ghi đè cài đặt của bạn.
+
+## Sự cố khi build
+
+| Triệu chứng | Cách xử lý |
+|---|---|
+| Phải cấp lại quyền sau mỗi lần build | Chạy `./scripts/setup-signing.sh` một lần. |
+| `MAC verification failed` khi chạy setup-signing | Đã sửa: script dùng `/usr/bin/openssl` của macOS thay cho OpenSSL 3 của Homebrew. |

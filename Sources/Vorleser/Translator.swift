@@ -16,6 +16,8 @@ final class Translator {
 
     /// Status is an XPC round-trip; cache it for a minute (the settings screen forces a refresh).
     func appleStatus(from: String = "de", to: String, fresh: Bool = false) async -> LanguageAvailability.Status {
+        // Test hook: behave like a Mac that hasn't downloaded Apple's language packs yet.
+        if ProcessInfo.processInfo.arguments.contains("--no-apple") { return .supported }
         let key = "\(from)>\(to)"
         if !fresh, let (s, at) = lock.withLock({ statusCache[key] }), Date().timeIntervalSince(at) < 60 { return s }
         let s = await LanguageAvailability().status(from: Locale.Language(identifier: from),

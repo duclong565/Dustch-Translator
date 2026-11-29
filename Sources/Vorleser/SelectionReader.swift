@@ -146,6 +146,10 @@ enum SelectionReader {
     static func looksGerman(_ t: String) -> Bool {
         // Code: symbols, camelCase, foo.bar(
         if t.range(of: #"[{}();<>=_$#@\\|]|->|::|\w\.\w+\(|[a-z][A-Z]"#, options: .regularExpression) != nil { return false }
+        // File names (README.md) and ALL-CAPS tags (TODO, NASA)
+        if t.range(of: #"^\S+\.[A-Za-z0-9]{1,5}$"#, options: .regularExpression) != nil { return false }
+        if t.count >= 2, t == t.uppercased(), t.rangeOfCharacter(from: .lowercaseLetters) == nil,
+           t.rangeOfCharacter(from: .letters) != nil, !t.contains(" ") { return false }
         // Letters only Vietnamese uses (ă đ ơ ư + tone marks German never has).
         let vietnamese = "[ăđơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịĩọỏốồổỗộớờởỡợụủũứừửữựỳỵỷỹ]"
         if t.range(of: vietnamese, options: [.regularExpression, .caseInsensitive]) != nil { return false }
@@ -164,7 +168,9 @@ enum SelectionReader {
                 sc.checkSpelling(of: w, startingAt: 0, language: lang, wrap: false, inSpellDocumentWithTag: 0, wordCount: nil).location == NSNotFound
             }
             let englishWords: Set<String> = ["the", "and", "of", "is", "are", "you", "he", "she", "we", "they", "this",
-                                             "that", "with", "for", "i", "my", "your", "hello", "hi", "yes", "no", "ok"]
+                                             "that", "with", "for", "i", "my", "your", "hello", "hi", "yes", "no", "ok",
+                                             "on", "at", "it", "to", "be", "by", "or", "of", "time", "get", "make", "do",
+                                             "go", "good", "new", "please", "thanks", "thank", "what", "how", "why"]
             var german = 0, english = 0
             for w in words {
                 let lw = w.lowercased()

@@ -235,7 +235,7 @@ struct LookupView: View {
                             Image(systemName: "arrow.right").font(ui.font(9, .bold)).foregroundStyle(t.accent)
                             Text(g.lemma).font(ui.font(13, .bold)).foregroundStyle(t.accent)
                         }
-                        if let m = g.meaning {
+                        if let m = model.contextMeaning {
                             Text("· " + m).font(ui.font(13, .semibold))
                                 .fixedSize(horizontal: false, vertical: true)
                         }
@@ -274,8 +274,16 @@ struct LookupView: View {
                                 if let a = e.articles.first { Text(a).foregroundStyle(on ? Color.white : t.articleColor(a)) }
                                 Text(e.lemma).fontWeight(.heavy)
                                 // Same lemma twice (Bank) → tell them apart by plural.
-                                if model.entries.filter({ $0.lemma == e.lemma }).count > 1, let pl = e.plural {
-                                    Text("(Pl. \(pl))").fontWeight(.medium)
+                                let twins = model.entries.filter { $0.lemma == e.lemma }
+                                if twins.count > 1 {
+                                    let plurals = Set(twins.map { $0.plural ?? "" })
+                                    if plurals.count == twins.count, let pl = e.plural {
+                                        Text("(Pl. \(pl))").fontWeight(.medium)
+                                    } else if let m = e.meanings.first {
+                                        // Same plural too (die Leiter = ladder / ladder in a stocking): first words of the meaning.
+                                        Text("(" + WordInfo.splitLabels(m).text.split(separator: " ").prefix(3).joined(separator: " ") + "…)")
+                                            .fontWeight(.medium)
+                                    }
                                 }
                                 if let pos = WordInfo.posLabel(e.partOfSpeech, target: settings.target) {
                                     Text("· " + pos).fontWeight(.medium)
@@ -328,7 +336,12 @@ struct LookupView: View {
                 }
                 .buttonStyle(.plain)
             }
-            if let info = model.info, info.lemma.lowercased() != model.text.lowercased(), model.translation != nil {
+            if model.context != nil, model.isWordLike, model.translation != nil, model.contextMeanings[settings.target] != nil {
+                // The context card above has the meaning *in this sentence*; this box is the word in general.
+                Text(L("Nghĩa chung của từ", "General meaning"))
+                    .font(ui.font(10, .semibold))
+                    .foregroundStyle(t.subtext)
+            } else if let info = model.info, info.lemma.lowercased() != model.text.lowercased(), model.translation != nil {
                 Text(L("Nghĩa từ điển của „\(info.lemma)“", "Dictionary meaning of „\(info.lemma)“"))
                     .font(ui.font(10, .semibold))
                     .foregroundStyle(t.subtext)
@@ -418,10 +431,11 @@ struct LookupView: View {
                                 }
                             VStack(alignment: .leading, spacing: 2) {
                                 if !labels.isEmpty {
-                                    HStack(spacing: 3) {
+                                    FlowLayout(spacing: 3) {
                                         ForEach(labels.filter(WordInfo.showLabel), id: \.self) { l in
-                                            Text(WordInfo.labelName(l, target: settings.target))
+                                            Text(model.labelText(l))
                                                 .font(ui.font(9, .bold))
+                                                .fixedSize()
                                                 .padding(.horizontal, 5).padding(.top, t.isPixel ? 3 : 1).padding(.bottom, 1)
                                                 .foregroundStyle(t.accent)
                                                 .themedChip(t, fill: t.accentSoft, stroke: t.isPixel ? t.accent : nil)

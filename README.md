@@ -133,11 +133,9 @@ Kiến trúc, build, ký app, phát hành cập nhật, sao lưu khoá và các 
 |---|---|
 | Bôi đen mà không có gì xảy ra | Kiểm tra quyền Trợ năng. Nếu đã bật mà vẫn không chạy: vào Cài đặt của app → **🔧 Sửa quyền** (app tự xoá mục quyền cũ rồi xin lại, bạn chỉ cần bật lại công tắc). |
 | Đã bật quyền mà app vẫn báo thiếu (máy mới cài) | Thường do mở app thẳng từ thư mục **Downloads**: macOS chạy một bản sao tạm (*App Translocation*). Vorleser tự phát hiện và đề nghị **chuyển vào Applications rồi mở lại**. Bấm đồng ý là xong. |
-| Phải cấp lại quyền sau mỗi lần build | Chạy `./scripts/setup-signing.sh` một lần. |
 | Không bắt được chữ trong terminal hoặc một vài app | App đó không cho đọc vùng chọn, dùng `⌃⌥D` (sẽ dùng ⌘C dự phòng). |
 | Bản dịch ghi nguồn „Google“ | Tải gói ngôn ngữ Apple trong Cài đặt để dịch offline. |
 | Không có thẻ „🧠 Trong câu này“ | Cần câu xung quanh: bôi đen cả câu rồi bấm vào chip của từ, hoặc dùng app/trình duyệt cho đọc ngữ cảnh. |
-| `MAC verification failed` khi chạy setup-signing | Đã sửa: script dùng `/usr/bin/openssl` của macOS thay cho OpenSSL 3 của Homebrew. |
 
 ## Dự định
 
