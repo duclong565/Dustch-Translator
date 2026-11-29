@@ -1,0 +1,393 @@
+import AVFoundation
+import ServiceManagement
+import SwiftUI
+import Translation
+
+enum SettingsTab: String, CaseIterable, Identifiable {
+    case settings, words, review
+    var id: String { rawValue }
+    var label: String {
+        switch self {
+        case .settings: return "⚙️ Cài đặt"
+        case .words: return "💗 Sổ từ"
+        case .review: return "🃏 Ôn tập"
+        }
+    }
+}
+
+final class SettingsRouter: ObservableObject {
+    static let shared = SettingsRouter()
+    @Published var tab: SettingsTab = .settings
+}
+
+struct SettingsRootView: View {
+    @ObservedObject private var settings = AppSettings.shared
+    @ObservedObject private var router = SettingsRouter.shared
+    private var t: Theme { settings.palette }
+
+    var body: some View {
+        VStack(spacing: 0) {
+            HStack(spacing: 10) {
+                Text("🌸").font(.system(size: 30))
+                VStack(alignment: .leading, spacing: 0) {
+                    Text("Vorleser").font(.system(size: 22, weight: .heavy, design: .rounded))
+                    Text("bôi đen là nghe, là hiểu ✨").font(.system(size: 12, weight: .medium, design: .rounded))
+                        .foregroundStyle(t.subtext)
+                }
+                Spacer()
+            }
+            .padding(.horizontal, 22)
+            .padding(.top, 34)
+
+            HStack(spacing: 6) {
+                ForEach(SettingsTab.allCases) { tab in
+                    Button { router.tab = tab } label: {
+                        Text(tab.label)
+                            .font(.system(size: 13, weight: .bold, design: .rounded))
+                            .padding(.horizontal, 14).padding(.vertical, 7)
+                            .foregroundStyle(router.tab == tab ? Color.white : t.accent)
+                            .background(Capsule().fill(router.tab == tab ? t.accent : t.accentSoft))
+                    }
+                    .buttonStyle(.plain)
+                }
+                Spacer()
+            }
+            .padding(.horizontal, 22)
+            .padding(.vertical, 12)
+
+            Group {
+                switch router.tab {
+                case .settings: GeneralSettingsView()
+                case .words: WordsView()
+                case .review: ReviewView()
+                }
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+        }
+        .frame(minWidth: 540, minHeight: 620)
+        .background(t.background.ignoresSafeArea())
+        .foregroundStyle(t.text)
+        .fontDesign(.rounded)
+        .tint(t.accent)
+        .environment(\.colorScheme, t.scheme)
+    }
+}
+
+struct Card<Content: View>: View {
+    let title: String
+    @ViewBuilder var content: Content
+    @ObservedObject private var settings = AppSettings.shared
+    var body: some View {
+        let t = settings.palette
+        VStack(alignment: .leading, spacing: 10) {
+            Text(title).font(.system(size: 13, weight: .heavy)).foregroundStyle(t.accent)
+            content
+        }
+        .padding(14)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(t.card))
+        .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(t.border, lineWidth: 1))
+    }
+}
+
+// MARK: - General settings
+
+struct GeneralSettingsView: View {
+    @ObservedObject private var settings = AppSettings.shared
+    @State private var trusted = SelectionReader.isTrusted
+    @State private var langStatus: LanguageAvailability.Status?
+    @State private var downloadConfig: TranslationSession.Configuration?
+    @State private var loginEnabled = SMAppService.mainApp.status == .enabled
+    @State private var voices: [AVSpeechSynthesisVoice] = Speaker.germanVoices()
+    private let timer = Timer.publish(every: 2, on: .main, in: .common).autoconnect()
+    private var t: Theme { settings.palette }
+
+    var body: some View {
+        ScrollView {
+            VStack(spacing: 12) {
+                permissionCard
+                Card(title: "🖱️ Khi bôi đen chữ") {
+                    Picker("", selection: $settings.mode) {
+                        ForEach(TriggerMode.allCases) { Text($0.label).tag($0) }
+                    }
+                    .pickerStyle(.radioGroup)
+                    .labelsHidden()
+                    Toggle("Tự đọc to khi panel hiện ra", isOn: $settings.autoSpeak)
+                    Toggle("Chỉ tự bật với chữ tiếng Đức (bỏ qua tiếng Việt, tiếng Anh, code)", isOn: $settings.germanOnly)
+                    Toggle("Dùng ⌘C dự phòng khi app không cho đọc vùng chọn", isOn: $settings.copyFallback)
+                    Text("Phím tắt mọi lúc: **⌃⌥D** tra + đọc · **⌃⌥T** chỉ dịch (không đọc) · **Esc** đóng panel.")
+                        .font(.system(size: 11)).foregroundStyle(t.subtext)
+                }
+                Card(title: "🔊 Giọng đọc") {
+                    Picker("Nguồn", selection: $settings.voiceEngine) {
+                        ForEach(VoiceEngine.allCases) { Text($0.label).tag($0) }
+                    }
+                    .pickerStyle(.segmented)
+                    if settings.voiceEngine == .apple {
+                        Picker("Giọng", selection: $settings.appleVoiceID) {
+                            Text("Tự chọn giọng hay nhất").tag("")
+                            ForEach(voices, id: \.identifier) { v in
+                                Text("\(v.name) · \(v.language) · \(qualityLabel(v.quality))").tag(v.identifier)
+                            }
+                        }
+                        Text("Mẹo: tải giọng **Premium** (vd. Anna/Petra Premium) trong Cài đặt hệ thống → Trợ năng → Nội dung được đọc → Giọng hệ thống → Quản lý giọng → Tiếng Đức. Nghe tự nhiên hơn nhiều 💕")
+                            .font(.system(size: 11)).foregroundStyle(t.subtext)
+                            .fixedSize(horizontal: false, vertical: true)
+                    } else {
+                        Text("Giọng Google cần mạng; nếu bị chặn sẽ tự chuyển về giọng Apple.")
+                            .font(.system(size: 11)).foregroundStyle(t.subtext)
+                    }
+                    HStack {
+                        Text("Tốc độ")
+                        Slider(value: $settings.rate, in: 0.25...0.6)
+                        Text(speedLabel).font(.system(size: 11, weight: .bold)).frame(width: 64)
+                    }
+                    Button("▶︎ Nghe thử") { Speaker.shared.speak("Guten Morgen! Ich hab dich lieb.") }
+                }
+                Card(title: "🌍 Dịch") {
+                    Picker("Dịch sang", selection: $settings.target) {
+                        ForEach(TargetLang.allCases) { Text($0.label).tag($0) }
+                    }
+                    .pickerStyle(.segmented)
+                    .onChange(of: settings.target) { refreshLang() }
+                    HStack {
+                        Circle().fill(langStatus == .installed ? Color.green : Color.orange).frame(width: 8, height: 8)
+                        Text(langStatusText).font(.system(size: 12))
+                        Spacer()
+                        if langStatus != .installed {
+                            Button("Tải gói Đức → \(settings.target == .vi ? "Việt" : "Anh")") {
+                                if downloadConfig == nil {
+                                    downloadConfig = .init(source: Locale.Language(identifier: "de"),
+                                                           target: Locale.Language(identifier: settings.target.rawValue))
+                                } else {
+                                    downloadConfig?.invalidate()
+                                }
+                            }
+                        }
+                    }
+                    Text("Dịch offline ngay trên máy bằng Apple Translation. Chưa tải thì tạm dùng Google (cần mạng).")
+                        .font(.system(size: 11)).foregroundStyle(t.subtext)
+                    HStack {
+                        Circle().fill(ContextSense.aiAvailable ? Color.green : Color.gray).frame(width: 8, height: 8)
+                        Text(ContextSense.aiAvailable
+                             ? "Apple Intelligence sẵn sàng — tự chọn đúng nghĩa theo câu ✨"
+                             : "Không có Apple Intelligence — chọn nghĩa theo luật ngữ pháp")
+                            .font(.system(size: 12))
+                    }
+                }
+                Card(title: "🎀 Giao diện & khởi động") {
+                    Picker("Theme", selection: $settings.theme) {
+                        ForEach(ThemeChoice.allCases) { Text($0.label).tag($0) }
+                    }
+                    .pickerStyle(.segmented)
+                    Toggle("Mở Vorleser khi đăng nhập máy", isOn: $loginEnabled)
+                        .onChange(of: loginEnabled) { _, on in
+                            do { if on { try SMAppService.mainApp.register() } else { try SMAppService.mainApp.unregister() } }
+                            catch { loginEnabled = SMAppService.mainApp.status == .enabled }
+                        }
+                }
+            }
+            .padding(.horizontal, 22)
+            .padding(.bottom, 22)
+        }
+        .scrollIndicators(.hidden)
+        .translationTask(downloadConfig) { session in
+            try? await session.prepareTranslation()
+            await MainActor.run { refreshLang() }
+        }
+        .onAppear { refreshLang(); voices = Speaker.germanVoices() }
+        .onReceive(timer) { _ in trusted = SelectionReader.isTrusted }
+    }
+
+    private var permissionCard: some View {
+        Card(title: trusted ? "✅ Đã có quyền Trợ năng" : "🔐 Cần quyền Trợ năng") {
+            if trusted {
+                Text("Vorleser đọc được chữ bạn bôi đen ở mọi app. Yay! 🎉").font(.system(size: 12))
+            } else {
+                Text("Để đọc chữ đang bôi đen trong Chrome, Safari, Notion…, hãy bật **Vorleser** trong Cài đặt hệ thống → Quyền riêng tư & Bảo mật → Trợ năng.")
+                    .font(.system(size: 12))
+                    .fixedSize(horizontal: false, vertical: true)
+                Button("Mở cài đặt Trợ năng") {
+                    SelectionReader.promptForTrust()
+                    SelectionReader.openAccessibilitySettings()
+                }
+                .buttonStyle(.borderedProminent)
+            }
+        }
+    }
+
+    private var speedLabel: String {
+        switch settings.rate {
+        case ..<0.35: return "chậm 🐢"
+        case ..<0.48: return "vừa 🐰"
+        default: return "nhanh 🐇"
+        }
+    }
+
+    private var langStatusText: String {
+        switch langStatus {
+        case .installed: return "Gói ngôn ngữ đã sẵn sàng (offline)"
+        case .supported: return "Chưa tải gói ngôn ngữ"
+        case .unsupported: return "Cặp ngôn ngữ này Apple chưa hỗ trợ"
+        default: return "Đang kiểm tra…"
+        }
+    }
+
+    private func qualityLabel(_ q: AVSpeechSynthesisVoiceQuality) -> String {
+        switch q {
+        case .premium: return "Premium ✨"
+        case .enhanced: return "Nâng cao"
+        default: return "Thường"
+        }
+    }
+
+    private func refreshLang() {
+        let target = settings.target.rawValue
+        Task {
+            let s = await Translator.shared.appleStatus(to: target, fresh: true)
+            await MainActor.run { langStatus = s }
+        }
+    }
+}
+
+// MARK: - Saved words
+
+struct WordsView: View {
+    @ObservedObject private var vocab = VocabStore.shared
+    @ObservedObject private var settings = AppSettings.shared
+    @State private var query = ""
+    private var t: Theme { settings.palette }
+
+    private var filtered: [SavedWord] {
+        query.isEmpty ? vocab.words : vocab.words.filter {
+            $0.word.localizedCaseInsensitiveContains(query) || $0.translation.localizedCaseInsensitiveContains(query)
+        }
+    }
+
+    var body: some View {
+        VStack(spacing: 10) {
+            HStack {
+                TextField("Tìm trong sổ từ…", text: $query).textFieldStyle(.roundedBorder)
+                Button("Xuất CSV cho Anki") { vocab.exportCSV() }.disabled(vocab.words.isEmpty)
+            }
+            .padding(.horizontal, 22)
+            if vocab.words.isEmpty {
+                Spacer()
+                VStack(spacing: 8) {
+                    Text("🌷").font(.system(size: 44))
+                    Text("Sổ từ còn trống").font(.system(size: 15, weight: .bold))
+                    Text("Bấm 🤍 trên panel tra từ để lưu từ mới vào đây.")
+                        .font(.system(size: 12)).foregroundStyle(t.subtext)
+                }
+                Spacer()
+            } else {
+                ScrollView {
+                    LazyVStack(spacing: 8) {
+                        ForEach(filtered) { w in WordRow(word: w) }
+                    }
+                    .padding(.horizontal, 22)
+                    .padding(.bottom, 22)
+                }
+                .scrollIndicators(.hidden)
+            }
+        }
+    }
+}
+
+struct WordRow: View {
+    let word: SavedWord
+    @ObservedObject private var settings = AppSettings.shared
+    private var t: Theme { settings.palette }
+
+    var body: some View {
+        HStack(spacing: 10) {
+            Button { Speaker.shared.speak(word.display) } label: {
+                Image(systemName: "speaker.wave.2.fill").foregroundStyle(t.accent)
+            }
+            .buttonStyle(.plain)
+            VStack(alignment: .leading, spacing: 2) {
+                HStack(spacing: 5) {
+                    if let a = word.article {
+                        Text(a).font(.system(size: 14, weight: .bold)).foregroundStyle(t.articleColor(a))
+                    }
+                    Text(word.word).font(.system(size: 15, weight: .heavy))
+                    if let p = word.plural { Text("· Pl. \(p)").font(.system(size: 11)).foregroundStyle(t.subtext) }
+                }
+                Text(word.translation).font(.system(size: 12)).foregroundStyle(t.subtext).lineLimit(2)
+            }
+            Spacer()
+            Button { VocabStore.shared.remove(word) } label: {
+                Image(systemName: "trash").foregroundStyle(t.subtext)
+            }
+            .buttonStyle(.plain)
+            .help("Xoá")
+        }
+        .padding(10)
+        .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(t.card))
+    }
+}
+
+// MARK: - Flashcards
+
+struct ReviewView: View {
+    @ObservedObject private var vocab = VocabStore.shared
+    @ObservedObject private var settings = AppSettings.shared
+    @State private var current: SavedWord?
+    @State private var flipped = false
+    @State private var streak = 0
+    private var t: Theme { settings.palette }
+
+    var body: some View {
+        VStack(spacing: 18) {
+            if vocab.words.isEmpty {
+                Spacer()
+                Text("Lưu vài từ trước rồi mình cùng ôn nha 🐰").foregroundStyle(t.subtext)
+                Spacer()
+            } else if let w = current {
+                Text("Đã ôn: \(streak) 💗").font(.system(size: 12, weight: .bold)).foregroundStyle(t.subtext)
+                ZStack {
+                    RoundedRectangle(cornerRadius: 26, style: .continuous)
+                        .fill(t.card)
+                        .overlay(RoundedRectangle(cornerRadius: 26, style: .continuous).strokeBorder(t.border, lineWidth: 2))
+                        .shadow(color: t.accent.opacity(0.18), radius: 14, y: 6)
+                    VStack(spacing: 10) {
+                        if flipped {
+                            Text(w.translation).font(.system(size: 24, weight: .bold)).multilineTextAlignment(.center)
+                            if let ipa = w.ipa { Text("[\(ipa)]").foregroundStyle(t.subtext) }
+                            if let ex = w.example { Text(ex).italic().font(.system(size: 12)).foregroundStyle(t.subtext).multilineTextAlignment(.center) }
+                        } else {
+                            if let a = w.article {
+                                Text(a).font(.system(size: 18, weight: .bold)).foregroundStyle(t.articleColor(a)).opacity(0.25)
+                            }
+                            Text(w.word).font(.system(size: 34, weight: .heavy))
+                            Text(w.article == nil ? "Nghĩa là gì nhỉ?" : "der, die hay das? Nghĩa là gì?")
+                                .font(.system(size: 12)).foregroundStyle(t.subtext)
+                        }
+                    }
+                    .padding(24)
+                    .rotation3DEffect(.degrees(flipped ? 180 : 0), axis: (x: 0, y: 1, z: 0))
+                }
+                .frame(width: 380, height: 240)
+                .rotation3DEffect(.degrees(flipped ? 180 : 0), axis: (x: 0, y: 1, z: 0))
+                .onTapGesture {
+                    withAnimation(.spring(duration: 0.45)) { flipped.toggle() }
+                    if flipped { Speaker.shared.speak(w.display) }
+                }
+                Text("Bấm vào thẻ để lật").font(.system(size: 11)).foregroundStyle(t.subtext)
+                HStack(spacing: 12) {
+                    Button("🔊 Nghe") { Speaker.shared.speak(w.display) }
+                    Button("Thẻ tiếp ➜") { next(); streak += 1 }.buttonStyle(.borderedProminent)
+                }
+                Spacer()
+            }
+        }
+        .padding(.top, 10)
+        .onAppear { if current == nil { next() } }
+    }
+
+    private func next() {
+        flipped = false
+        let pool = vocab.words.filter { $0 != current }
+        current = pool.randomElement() ?? vocab.words.first
+    }
+}

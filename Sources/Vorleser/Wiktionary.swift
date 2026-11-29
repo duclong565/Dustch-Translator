@@ -1,0 +1,485 @@
+import Foundation
+
+/// Everything we pull out of a German Wiktionary entry.
+struct WordInfo: Equatable {
+    var lemma: String
+    var queried: String
+    var inflectionNotes: [String] = [] // e.g. ["1. Person Singular Präsens", …]
+    var inflectionNote: String? { inflectionNotes.first }
+    var partOfSpeech: String?        // German name, e.g. "Substantiv"
+    var genders: [String] = []       // "m", "f", "n"
+    var plural: String?
+    var genitive: String?
+    var ipa: String?
+    var hyphenation: String?
+    var verbForms: String?           // "geht · ging · ist gegangen"
+    var adjectiveForms: String?      // "schöner · am schönsten"
+    var meanings: [String] = []
+    var examples: [String] = []
+    var english: [String] = []
+    var vietnamese: [String] = []
+
+    var articles: [String] {
+        genders.map { ["m": "der", "f": "die", "n": "das"][$0] ?? "" }.filter { !$0.isEmpty }
+    }
+
+    var isInflected: Bool { lemma.lowercased() != queried.lowercased() }
+
+    var wiktionaryURL: URL? {
+        URL(string: "https://de.wiktionary.org/wiki/" + (lemma.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? lemma))
+    }
+}
+
+enum Wiktionary {
+    struct LookupResult {
+        var entries: [WordInfo]
+        var networkFailed: Bool
+    }
+
+    private static let store = WikitextStore()
+
+    /// Every dictionary reading of a word form, e.g. "heiße" → [heißen (Verb), heiß (Adjektiv)],
+    /// "Gehen" → [das Gehen, gehen]. Pages are fetched in parallel and cached on disk.
+    static func lookupAll(_ raw: String) async -> LookupResult {
+        let word = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !word.isEmpty else { return LookupResult(entries: [], networkFailed: false) }
+        if let cached = await store.result(for: word) { return LookupResult(entries: cached, networkFailed: false) }
+
+        var titles = [word]
+        let cap = word.prefix(1).uppercased() + word.dropFirst()
+        let low = word.lowercased()
+        for c in [cap, low] where !titles.contains(c) { titles.append(c) }
+
+        // 1. All spellings in parallel.
+        let pages = await fetchMany(titles)
+        let networkFailed = pages.allSatisfy { if case .failed = $0 { return true }; return false }
+
+        // 2. Collect lemma blocks and inflection links (in page order).
+        enum Job { case lemma(WordInfo); case link(base: String, kind: String, notes: [String], ipa: String?, queried: String) }
+        var jobs: [Job] = []
+        let exactFound: Bool = { if case .page(let t) = pages[0], germanSection(t) != nil { return true }; return false }()
+        for (n, (title, page)) in zip(titles, pages).enumerated() {
+            guard case .page(let text) = page, let section = germanSection(text) else { continue }
+            for block in blocks(of: section).prefix(6) {
+                if isInflected(block) {
+                    // Other spellings only add real entries (gehen for "Gehen"), not obscure inflections
+                    // ("Heiße" → das Heiße) — unless the exact spelling has no page at all.
+                    if n > 0 && exactFound { continue }
+                    let joined = block.joined(separator: "\n")
+                    guard let base = firstMatch(#"\{\{Grundformverweis[^|]*\|([^}|]+)"#, in: joined) else { continue }
+                    jobs.append(.link(base: base, kind: pos(of: block), notes: notes(block),
+                                      ipa: firstMatch(#"\{\{Lautschrift\|([^}|]+)"#, in: joined), queried: title))
+                } else {
+                    jobs.append(.lemma(parse(block, title: title)))
+                }
+            }
+        }
+
+        // 3. Fetch all lemma pages the inflections point to, in parallel.
+        var bases: [String] = []
+        for j in jobs { if case .link(let b, _, _, _, _) = j, !bases.contains(b) { bases.append(b) } }
+        let basePages = Dictionary(uniqueKeysWithValues: zip(bases, await fetchMany(bases)))
+
+        var out: [WordInfo] = []
+        for j in jobs {
+            switch j {
+            case .lemma(let info):
+                out.append(info)
+            case .link(let base, let kind, let notes, let ipa, let queried):
+                guard case .page(let text)? = basePages[base], let baseSection = germanSection(text) else { continue }
+                let lemmaBlocks = blocks(of: baseSection).filter { !isInflected($0) }
+                guard let chosen = lemmaBlocks.first(where: { compatible(kind, pos(of: $0)) }) ?? lemmaBlocks.first else { continue }
+                var info = parse(chosen, title: base)
+                info.queried = queried
+                info.inflectionNotes = notes
+                if info.ipa == nil { info.ipa = ipa }
+                out.append(info)
+            }
+        }
+
+        // 4. Merge duplicates: inflection links to the same lemma, or the same page reached via two spellings.
+        var merged: [WordInfo] = []
+        for e in out {
+            if let i = merged.firstIndex(where: { $0.lemma == e.lemma && $0.partOfSpeech == e.partOfSpeech &&
+                                                  (!e.inflectionNotes.isEmpty || $0.meanings == e.meanings) }) {
+                merged[i].inflectionNotes += e.inflectionNotes.filter { !merged[i].inflectionNotes.contains($0) }
+            } else {
+                merged.append(e)
+            }
+        }
+        let result = Array(merged.prefix(5))
+        if !networkFailed { await store.setResult(result, for: word) }
+        return LookupResult(entries: result, networkFailed: networkFailed && result.isEmpty)
+    }
+
+    /// First reading only (debug CLI).
+    static func lookup(_ raw: String) async -> WordInfo? { await lookupAll(raw).entries.first }
+
+    private static func fetchMany(_ titles: [String]) async -> [WikitextStore.Page] {
+        await withTaskGroup(of: (Int, WikitextStore.Page).self) { group in
+            for (i, t) in titles.enumerated() { group.addTask { (i, await store.page(t)) } }
+            var out = Array(repeating: WikitextStore.Page.missing, count: titles.count)
+            for await (i, p) in group { out[i] = p }
+            return out
+        }
+    }
+
+    // MARK: Parsing
+
+    /// Returns the `== X ({{Sprache|Deutsch}}) ==` section.
+    static func germanSection(_ text: String) -> String? {
+        let lines = text.components(separatedBy: "\n")
+        guard let start = lines.firstIndex(where: { $0.hasPrefix("== ") && $0.contains("{{Sprache|Deutsch}}") }) else { return nil }
+        var out: [String] = []
+        for line in lines[(start + 1)...] {
+            if line.hasPrefix("== ") { break }
+            out.append(line)
+        }
+        return out.joined(separator: "\n")
+    }
+
+    // MARK: Blocks (=== {{Wortart|…}} ===)
+
+    static func blocks(of section: String) -> [[String]] {
+        var blocks: [[String]] = []
+        for line in section.components(separatedBy: "\n") {
+            if line.hasPrefix("=== ") && line.contains("Wortart") { blocks.append([line]) }
+            else if !blocks.isEmpty { blocks[blocks.count - 1].append(line) }
+        }
+        return blocks
+    }
+
+    private static let inflectedKinds = ["Konjugierte Form", "Deklinierte Form", "Komparativ", "Superlativ", "Partizip I", "Partizip II"]
+
+    private static func isInflected(_ b: [String]) -> Bool {
+        b.contains { $0.contains("{{Grundformverweis") } || inflectedKinds.contains { b[0].contains("Wortart|\($0)") }
+    }
+
+    private static func pos(of b: [String]) -> String {
+        firstMatch(#"\{\{Wortart\|([^|}]+)"#, in: b[0]) ?? ""
+    }
+
+    /// Does a lemma block of part-of-speech `pos` fit an inflection of `kind`?
+    private static func compatible(_ kind: String, _ pos: String) -> Bool {
+        let verbs = ["Verb", "Hilfsverb", "Modalverb"]
+        switch kind {
+        case "Konjugierte Form", "Partizip I", "Partizip II": return verbs.contains(pos)
+        case "Komparativ", "Superlativ": return pos == "Adjektiv" || pos == "Adverb"
+        case "Deklinierte Form": return !verbs.contains(pos)
+        default: return true
+        }
+    }
+
+    /// "Grammatische Merkmale", shortened: "1. Person Singular Präsens".
+    private static func notes(_ b: [String]) -> [String] {
+        var out: [String] = []
+        for line in subsection("Grammatische Merkmale", in: b, bullet: "*") {
+            let n = clean(line.replacingOccurrences(of: "*", with: ""))
+                .replacingOccurrences(of: "Indikativ ", with: "")
+                .replacingOccurrences(of: "Aktiv ", with: "")
+                .replacingOccurrences(of: #"\s*des (Verbs|Substantivs|Adjektivs|Pronomens|Artikels|Numerales)\b.*$"#, with: "", options: .regularExpression)
+                .trimmingCharacters(in: .whitespaces)
+            if !n.isEmpty, !out.contains(n) { out.append(n) }
+        }
+        return out
+    }
+
+    /// Parse one lemma block.
+    static func parse(_ block: [String], title: String) -> WordInfo {
+        var info = WordInfo(lemma: title, queried: title)
+        let header = block[0]
+        info.partOfSpeech = firstMatch(#"\{\{Wortart\|([^|}]+)"#, in: header)
+
+        // Genders from header ({{m}}, {{f}}, {{n}})
+        for g in ["m", "f", "n"] where header.contains("{{\(g)}}") { info.genders.append(g) }
+
+        // Overview template (Deutsch Substantiv/Verb/Adjektiv Übersicht)
+        let ov = overview(block)
+        for key in ["Genus", "Genus 1", "Genus 2", "Genus 3"] {
+            if let g = ov[key], ["m", "f", "n"].contains(g), !info.genders.contains(g) { info.genders.append(g) }
+        }
+        info.plural = ov["Nominativ Plural"] ?? ov["Nominativ Plural 1"]
+        if info.plural == "—" || info.plural == "-" { info.plural = nil }
+        info.genitive = ov["Genitiv Singular"] ?? ov["Genitiv Singular 1"]
+
+        if let praet = ov["Präteritum_ich"], let p2 = ov["Partizip II"] {
+            let aux = (ov["Hilfsverb"] ?? ov["Hilfsverb1"] ?? "haben") == "sein" ? "ist" : "hat"
+            let er = ov["Präsens_er, sie, es"]
+            info.verbForms = [er, praet, "\(aux) \(p2)"].compactMap { $0 }.joined(separator: " · ")
+        }
+        if let k = ov["Komparativ"], let s = ov["Superlativ"], k != "—" {
+            info.adjectiveForms = "\(k) · am \(s)"
+        }
+
+        info.ipa = firstMatch(#"\{\{Lautschrift\|([^}|]+)"#, in: block.joined(separator: "\n"))
+        if let h = subsection("Worttrennung", in: block).first {
+            let firstPart = clean(h).components(separatedBy: ",").first?.trimmingCharacters(in: .whitespaces)
+            if let fp = firstPart, fp.contains("·") { info.hyphenation = fp }
+        }
+
+        info.meanings = subsection("Bedeutungen", in: block)
+            .filter { !$0.hasPrefix("::") }
+            .map { clean(stripNumber($0)) }
+            .filter { !$0.isEmpty }
+            .prefix(5).map { $0 }
+
+        info.examples = subsection("Beispiele", in: block)
+            .map { clean(stripNumber($0)) }
+            .filter { !$0.isEmpty && $0.count <= 140 }
+            .sorted { $0.count < $1.count }
+            .prefix(3).map { $0 }
+
+        info.english = translations("en", in: block)
+        info.vietnamese = translations("vi", in: block)
+        return info
+    }
+
+    private static func overview(_ block: [String]) -> [String: String] {
+        guard let start = block.firstIndex(where: { $0.hasPrefix("{{Deutsch ") && $0.contains("Übersicht") }) else { return [:] }
+        var dict: [String: String] = [:]
+        for line in block[(start + 1)...] {
+            if line.hasPrefix("}}") { break }
+            guard line.hasPrefix("|"), let eq = line.firstIndex(of: "=") else { continue }
+            let key = String(line[line.index(after: line.startIndex)..<eq]).trimmingCharacters(in: .whitespaces)
+            let value = clean(String(line[line.index(after: eq)...]))
+            if dict[key] == nil, !value.isEmpty { dict[key] = value }
+        }
+        return dict
+    }
+
+    /// Lines belonging to `{{Name}}` up to the next non-indented line.
+    private static func subsection(_ name: String, in block: [String], bullet: String = ":") -> [String] {
+        guard let i = block.firstIndex(where: { $0.trimmingCharacters(in: .whitespaces) == "{{\(name)}}" }) else { return [] }
+        var out: [String] = []
+        for line in block[(i + 1)...] {
+            if line.trimmingCharacters(in: .whitespaces).isEmpty { if out.isEmpty { continue } else { break } }
+            guard line.hasPrefix(":") || line.hasPrefix("*") else { break }
+            if line.hasPrefix(bullet) { out.append(line) }
+        }
+        return out
+    }
+
+    private static func translations(_ lang: String, in block: [String]) -> [String] {
+        var words: [String] = []
+        for line in block where line.hasPrefix("*{{\(lang)}}:") {
+            for w in allMatches(#"\{\{Ü\|\#(lang)\|([^}|]+)"#, in: line) {
+                let cw = clean(w)
+                if !cw.isEmpty && !words.contains(cw) { words.append(cw) }
+            }
+        }
+        return Array(words.prefix(4))
+    }
+
+    private static func stripNumber(_ line: String) -> String {
+        line.replacingOccurrences(of: #"^:+\s*(\[[^\]]*\])?\s*"#, with: "", options: .regularExpression)
+    }
+
+    /// Turn wikitext into readable plain text.
+    static func clean(_ s: String) -> String {
+        var t = s
+        t = t.replacingOccurrences(of: #"<ref[^>]*/>"#, with: "", options: .regularExpression)
+        t = t.replacingOccurrences(of: #"<ref[^>]*>.*?</ref>"#, with: "", options: .regularExpression)
+        t = t.replacingOccurrences(of: #"<ref[^>]*>.*$"#, with: "", options: .regularExpression)
+        t = t.replacingOccurrences(of: #"<[^>]+>"#, with: "", options: .regularExpression)
+        // {{K|ugs.|…}} → (ugs.)
+        t = replace(#"\{\{K\|([^}]*)\}\}"#, in: t) { groups in
+            let parts = groups[1].split(separator: "|").filter { !$0.contains("=") }
+            return "(" + parts.joined(separator: ", ") + ")"
+        }
+        t = replace(#"\{\{Ü\|[^|}]*\|([^}|]*)[^}]*\}\}"#, in: t) { $0[1] }
+        for _ in 0..<3 {
+            t = t.replacingOccurrences(of: #"\{\{[^{}]*\}\}"#, with: "", options: .regularExpression)
+        }
+        t = t.replacingOccurrences(of: #"\[\[(?:[^\]|]*\|)?([^\]]*)\]\]"#, with: "$1", options: .regularExpression)
+        t = t.replacingOccurrences(of: "'''", with: "")
+        t = t.replacingOccurrences(of: "''", with: "")
+        t = t.replacingOccurrences(of: "&nbsp;", with: " ")
+        t = t.replacingOccurrences(of: #"\s+"#, with: " ", options: .regularExpression)
+        t = t.replacingOccurrences(of: #"\s+([,.;:])"#, with: "$1", options: .regularExpression)
+        t = t.trimmingCharacters(in: CharacterSet.whitespaces.union(CharacterSet(charactersIn: ",;:")))
+        return t
+    }
+
+    // MARK: Regex helpers
+
+    private static func firstMatch(_ pattern: String, in s: String) -> String? {
+        allMatches(pattern, in: s).first?.trimmingCharacters(in: .whitespaces)
+    }
+
+    private static func allMatches(_ pattern: String, in s: String) -> [String] {
+        guard let re = try? NSRegularExpression(pattern: pattern) else { return [] }
+        let ns = s as NSString
+        return re.matches(in: s, range: NSRange(location: 0, length: ns.length)).compactMap { m in
+            m.numberOfRanges > 1 && m.range(at: 1).location != NSNotFound ? ns.substring(with: m.range(at: 1)) : nil
+        }
+    }
+
+    private static func replace(_ pattern: String, in s: String, with transform: ([String]) -> String) -> String {
+        guard let re = try? NSRegularExpression(pattern: pattern) else { return s }
+        let ns = s as NSString
+        var result = ""
+        var last = 0
+        for m in re.matches(in: s, range: NSRange(location: 0, length: ns.length)) {
+            result += ns.substring(with: NSRange(location: last, length: m.range.location - last))
+            let groups = (0..<m.numberOfRanges).map { i -> String in
+                let r = m.range(at: i)
+                return r.location == NSNotFound ? "" : ns.substring(with: r)
+            }
+            result += transform(groups)
+            last = m.range.location + m.range.length
+        }
+        result += ns.substring(from: last)
+        return result
+    }
+}
+
+extension WordInfo {
+    static func posLabel(_ pos: String?, target: TargetLang) -> String? {
+        guard let pos else { return nil }
+        let vi: [String: String] = [
+            "Substantiv": "Danh từ", "Verb": "Động từ", "Adjektiv": "Tính từ", "Adverb": "Trạng từ",
+            "Präposition": "Giới từ", "Konjunktion": "Liên từ", "Subjunktion": "Liên từ phụ",
+            "Personalpronomen": "Đại từ nhân xưng", "Pronomen": "Đại từ", "Possessivpronomen": "Đại từ sở hữu",
+            "Artikel": "Mạo từ", "Bestimmter Artikel": "Mạo từ xác định", "Interjektion": "Thán từ",
+            "Numerale": "Số từ", "Kardinalzahl": "Số đếm", "Partikel": "Tiểu từ", "Hilfsverb": "Trợ động từ",
+            "Modalverb": "Động từ khuyết thiếu", "Eigenname": "Tên riêng", "Toponym": "Địa danh",
+            "Abkürzung": "Viết tắt", "Redewendung": "Thành ngữ", "Grußformel": "Lời chào",
+        ]
+        let en: [String: String] = [
+            "Substantiv": "Noun", "Verb": "Verb", "Adjektiv": "Adjective", "Adverb": "Adverb",
+            "Präposition": "Preposition", "Konjunktion": "Conjunction", "Pronomen": "Pronoun",
+            "Personalpronomen": "Personal pronoun", "Artikel": "Article", "Interjektion": "Interjection",
+            "Numerale": "Numeral", "Partikel": "Particle", "Modalverb": "Modal verb", "Eigenname": "Proper noun",
+        ]
+        return (target == .vi ? vi[pos] : en[pos]) ?? pos
+    }
+}
+
+extension WordInfo {
+    /// "(trans., geh.) jemanden …" → (["trans.", "geh."], "jemanden …")
+    static func splitLabels(_ meaning: String) -> (labels: [String], text: String) {
+        guard meaning.hasPrefix("("), let close = meaning.firstIndex(of: ")") else { return ([], meaning) }
+        let inner = meaning[meaning.index(after: meaning.startIndex)..<close]
+        let rest = meaning[meaning.index(after: close)...].trimmingCharacters(in: .whitespaces)
+        guard !rest.isEmpty else { return ([], meaning) }
+        let labels = inner.split(separator: ",").map { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty }
+        return (labels, rest)
+    }
+
+    /// Wiktionary usage labels in the reader's language.
+    static func labelName(_ l: String, target: TargetLang) -> String {
+        let map: [String: (vi: String, en: String)] = [
+            "trans.": ("ngoại động từ", "transitive"), "transitiv": ("ngoại động từ", "transitive"),
+            "intrans.": ("nội động từ", "intransitive"), "intransitiv": ("nội động từ", "intransitive"),
+            "refl.": ("phản thân", "reflexive"), "reflexiv": ("phản thân", "reflexive"),
+            "ugs.": ("khẩu ngữ", "colloquial"), "umgangssprachlich": ("khẩu ngữ", "colloquial"),
+            "geh.": ("trang trọng", "formal"), "gehoben": ("trang trọng", "formal"),
+            "veraltend": ("ít dùng", "dated"), "veraltet": ("cổ", "obsolete"),
+            "dialektal": ("phương ngữ", "dialect"), "regional": ("vùng miền", "regional"),
+            "salopp": ("suồng sã", "slang"), "derb": ("thô tục", "vulgar"), "vulgär": ("thô tục", "vulgar"),
+            "abwertend": ("miệt thị", "pejorative"), "scherzhaft": ("đùa", "humorous"),
+            "übertragen": ("nghĩa bóng", "figurative"), "figurativ": ("nghĩa bóng", "figurative"),
+            "fachsprachlich": ("chuyên ngành", "technical"), "Finanzwesen": ("tài chính", "finance"),
+            "Recht": ("luật", "law"), "Medizin": ("y học", "medicine"), "Sport": ("thể thao", "sports"),
+            "österr.": ("Áo", "Austria"), "österreichisch": ("Áo", "Austria"),
+            "schweiz.": ("Thụy Sĩ", "Switzerland"), "schweizerisch": ("Thụy Sĩ", "Switzerland"),
+            "süddt.": ("Nam Đức", "S. Germany"), "norddt.": ("Bắc Đức", "N. Germany"),
+            "allgemein": ("chung", "general"), "Plural": ("số nhiều", "plural"), "selten": ("hiếm", "rare"),
+            "unpersönlich": ("vô nhân xưng", "impersonal"), "Hilfsverb": ("trợ động từ", "auxiliary"),
+        ]
+        guard let m = map[l] else { return l }
+        return target == .vi ? m.vi : m.en
+    }
+}
+
+extension WordInfo {
+    /// "1. Person Singular Präsens" → "ngôi 1 số ít · hiện tại" (or English).
+    static func grammarNote(_ note: String, target: TargetLang) -> String {
+        let vi = target == .vi
+        var t = note.replacingOccurrences(of: #"(\d)\. Person"#, with: vi ? "ngôi $1" : "$1st person", options: .regularExpression)
+        if !vi {
+            t = t.replacingOccurrences(of: "1st person", with: "1st person")
+                .replacingOccurrences(of: "2st person", with: "2nd person")
+                .replacingOccurrences(of: "3st person", with: "3rd person")
+        }
+        let terms: [(String, String, String)] = [
+            ("Konjunktiv II", "giả định II", "subjunctive II"), ("Konjunktiv I", "giả định I", "subjunctive I"),
+            ("Partizip II", "phân từ II", "past participle"), ("Partizip I", "phân từ I", "present participle"),
+            ("Singular", "số ít", "singular"), ("Plural", "số nhiều", "plural"),
+            ("Präsens", "hiện tại", "present"), ("Präteritum", "quá khứ", "past"), ("Perfekt", "hoàn thành", "perfect"),
+            ("Imperativ", "mệnh lệnh", "imperative"), ("Infinitiv", "nguyên mẫu", "infinitive"),
+            ("Nominativ", "chủ cách", "nominative"), ("Akkusativ", "đối cách", "accusative"),
+            ("Dativ", "tặng cách", "dative"), ("Genitiv", "sở hữu cách", "genitive"),
+            ("Maskulin", "giống đực", "masculine"), ("Feminin", "giống cái", "feminine"), ("Neutrum", "giống trung", "neuter"),
+            ("aller Genera", "mọi giống", "all genders"), ("Komparativ", "so sánh hơn", "comparative"),
+            ("Superlativ", "so sánh nhất", "superlative"), ("Positiv", "nguyên cấp", "positive"),
+            ("trennbares Verb", "động từ tách", "separable verb"),
+        ]
+        for (de, v, e) in terms { t = t.replacingOccurrences(of: de, with: vi ? v : e) }
+        return t
+    }
+}
+
+/// Wikitext cache: memory + ~/Library/Caches/Vorleser/wiki (14 days), so repeat lookups are instant and work offline.
+actor WikitextStore {
+    enum Page { case page(String), missing, failed }
+
+    private var memory: [String: Page] = [:]
+    private var results: [String: [WordInfo]] = [:]
+    private let dir: URL = {
+        let d = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)[0]
+            .appendingPathComponent("Vorleser/wiki", isDirectory: true)
+        try? FileManager.default.createDirectory(at: d, withIntermediateDirectories: true)
+        return d
+    }()
+    private let ttl: TimeInterval = 14 * 24 * 3600
+
+    func result(for word: String) -> [WordInfo]? { results[word] }
+    func setResult(_ r: [WordInfo], for word: String) {
+        if results.count > 300 { results.removeAll() }
+        results[word] = r
+    }
+
+    func page(_ title: String) async -> Page {
+        if let m = memory[title] { return m }
+        let file = dir.appendingPathComponent(Data(title.utf8).base64EncodedString()
+            .replacingOccurrences(of: "/", with: "_") + ".txt")
+        if let attrs = try? FileManager.default.attributesOfItem(atPath: file.path),
+           let date = attrs[.modificationDate] as? Date, Date().timeIntervalSince(date) < ttl,
+           let text = try? String(contentsOf: file, encoding: .utf8) {
+            let p: Page = text.isEmpty ? .missing : .page(text)
+            memory[title] = p
+            return p
+        }
+        let p = await Self.download(title)
+        switch p {
+        case .page(let text): try? text.write(to: file, atomically: true, encoding: .utf8)
+        case .missing: try? "".write(to: file, atomically: true, encoding: .utf8)
+        case .failed: return p // don't cache network errors
+        }
+        if memory.count > 400 { memory.removeAll() }
+        memory[title] = p
+        return p
+    }
+
+    private static func download(_ title: String) async -> Page {
+        var c = URLComponents(string: "https://de.wiktionary.org/w/api.php")!
+        c.queryItems = [
+            .init(name: "action", value: "parse"),
+            .init(name: "page", value: title),
+            .init(name: "prop", value: "wikitext"),
+            .init(name: "format", value: "json"),
+            .init(name: "formatversion", value: "2"),
+            .init(name: "redirects", value: "1"),
+        ]
+        guard let url = c.url else { return .missing }
+        var req = URLRequest(url: url, timeoutInterval: 8)
+        req.setValue("Vorleser/1.0 (macOS German reading helper)", forHTTPHeaderField: "User-Agent")
+        guard let (data, _) = try? await URLSession.shared.data(for: req) else { return .failed }
+        guard let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any] else { return .failed }
+        guard let parse = json["parse"] as? [String: Any], let wikitext = parse["wikitext"] as? String else {
+            return .missing // {"error": {"code": "missingtitle"}}
+        }
+        return .page(wikitext)
+    }
+}

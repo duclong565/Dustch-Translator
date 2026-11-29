@@ -1,0 +1,64 @@
+import AppKit
+import SwiftUI
+
+// Debug: `Vorleser --lookup Haus ging schön` prints parsed dictionary info and exits.
+if let i = CommandLine.arguments.firstIndex(of: "--lookup") {
+    let words = Array(CommandLine.arguments[(i + 1)...])
+    Task {
+        for w in words {
+            let all = await Wiktionary.lookupAll(w).entries
+            print("=== \(w): \(all.count) reading(s)")
+            for info in all {
+                print("--", info.lemma, info.partOfSpeech ?? "?", info.inflectionNotes.prefix(2), info.meanings.first ?? "")
+            }
+        }
+        exit(0)
+    }
+    RunLoop.main.run()
+}
+
+// Debug: `Vorleser --is-german "text" …` prints whether auto mode would pop up.
+if let i = CommandLine.arguments.firstIndex(of: "--is-german") {
+    for t in CommandLine.arguments[(i + 1)...] { print(SelectionReader.looksGerman(t) ? "DE " : "-- ", t) }
+    exit(0)
+}
+
+// Debug: `Vorleser --preview out.png Haus [night] [en]` renders the lookup panel to a PNG.
+if let i = CommandLine.arguments.firstIndex(of: "--preview") {
+    let args = Array(CommandLine.arguments[(i + 1)...])
+    Task { @MainActor in
+        AppSettings.shared.theme = args.contains("night") ? .night : .milk
+        AppSettings.shared.target = args.contains("en") ? .en : .vi
+        let model = LookupModel()
+        let ctx = CommandLine.arguments.firstIndex(of: "--context").map { CommandLine.arguments[$0 + 1] }
+        model.load(args[1], context: ctx)
+        try? await Task.sleep(for: .seconds(8))
+        let r = ImageRenderer(content: LookupView(model: model, layout: PanelLayout(), onClose: {}))
+        r.scale = 2
+        if let img = r.nsImage, let tiff = img.tiffRepresentation,
+           let png = NSBitmapImageRep(data: tiff)?.representation(using: .png, properties: [:]) {
+            try? png.write(to: URL(fileURLWithPath: args[0]))
+            print("wrote", args[0])
+        }
+        exit(0)
+    }
+    RunLoop.main.run()
+}
+
+let app = NSApplication.shared
+let delegate = MainActor.assumeIsolated { AppDelegate() }
+app.delegate = delegate
+app.setActivationPolicy(.accessory)
+if let i = CommandLine.arguments.firstIndex(of: "--demo"), i + 1 < CommandLine.arguments.count {
+    let text = CommandLine.arguments[i + 1]
+    let ctx = CommandLine.arguments.firstIndex(of: "--context").map { CommandLine.arguments[$0 + 1] }
+    DispatchQueue.main.asyncAfter(deadline: .now() + 1) { MainActor.assumeIsolated { delegate.debugPresent(text, context: ctx) } }
+    if CommandLine.arguments.contains("--switch-lang") { // flip 🇻🇳/🇬🇧 rapidly to stress the panel layout
+        for k in 0..<8 {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 4 + Double(k) * 0.35) {
+                MainActor.assumeIsolated { delegate.debugSwitchLanguage() }
+            }
+        }
+    }
+}
+app.run()

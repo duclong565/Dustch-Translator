@@ -1,0 +1,298 @@
+import AppKit
+import Carbon
+import Combine
+import SwiftUI
+
+@MainActor
+final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
+    private let settings = AppSettings.shared
+    private var statusItem: NSStatusItem!
+    private let model = LookupModel()
+    private lazy var panel = LookupPanelController(model: model)
+    private let bubble = BubbleController()
+    private let watcher = SelectionWatcher()
+    private var hotKey: HotKey?
+    private var translateHotKey: HotKey?
+    private var settingsWindow: NSWindow?
+    private var trustTimer: Timer?
+    private var lastText = ""
+    private var lastTime = Date.distantPast
+    private var cancellables = Set<AnyCancellable>()
+
+    func applicationDidFinishLaunching(_ notification: Notification) {
+        vlog.notice("launch: trusted=\(SelectionReader.isTrusted, privacy: .public) mode=\(self.settings.mode.rawValue, privacy: .public) paused=\(self.settings.paused, privacy: .public)")
+        setupStatusItem()
+
+        hotKey = HotKey(keyCode: kVK_ANSI_D, modifiers: controlKey | optionKey, id: 1) { [weak self] in
+            self?.lookupFromHotkey()
+        }
+        translateHotKey = HotKey(keyCode: kVK_ANSI_T, modifiers: controlKey | optionKey, id: 2) { [weak self] in
+            self?.lookupFromHotkey(speak: false)
+        }
+
+        watcher.onSelectionGesture = { [weak self] p, multi in self?.handleSelectionGesture(at: p, multiClick: multi) }
+        ContextSense.prewarm()
+        watcher.onMouseDown = { [weak self] p in
+            self?.panel.handleOutsideClick(p)
+            self?.bubble.handleOutsideClick(p)
+        }
+        watcher.onEscape = { [weak self] in
+            self?.panel.hide()
+            self?.bubble.hide()
+            Speaker.shared.stop()
+        }
+
+        if SelectionReader.isTrusted {
+            watcher.start()
+        } else {
+            SelectionReader.promptForTrust()
+            // Start watching as soon as the permission is granted.
+            trustTimer = Timer.scheduledTimer(withTimeInterval: 1.5, repeats: true) { [weak self] timer in
+                guard SelectionReader.isTrusted else { return }
+                timer.invalidate()
+                vlog.notice("accessibility granted → starting watcher")
+                Task { @MainActor in self?.watcher.start() }
+            }
+        }
+
+        settings.objectWillChange.sink { [weak self] _ in
+            DispatchQueue.main.async { self?.updateStatusIcon() }
+        }.store(in: &cancellables)
+
+        if !settings.onboarded || !SelectionReader.isTrusted {
+            settings.onboarded = true
+            openSettings(tab: .settings)
+        }
+    }
+
+    // MARK: Selection handling
+
+    private func handleSelectionGesture(at p: NSPoint, multiClick: Bool) {
+        vlog.debug("selection gesture paused=\(self.settings.paused, privacy: .public) mode=\(self.settings.mode.rawValue, privacy: .public)")
+        guard !settings.paused, settings.mode != .hotkeyOnly else { return }
+        SelectionReader.read(allowCopy: settings.copyFallback) { [weak self] raw, around in
+            guard let self else { return }
+            guard let raw, let text = SelectionReader.normalize(raw) else {
+                vlog.notice("auto: no usable selection (raw len=\(raw?.count ?? -1, privacy: .public))")
+                return
+            }
+            // Same text again within a few seconds is usually a stale selection (window drag…),
+            // unless the user deliberately double-clicked it again.
+            if text == self.lastText, !multiClick, Date().timeIntervalSince(self.lastTime) < 5 { return }
+            if self.settings.germanOnly, !SelectionReader.looksGerman(text) {
+                vlog.notice("auto: skipped non-German selection len=\(text.count, privacy: .public)")
+                return
+            }
+            switch self.settings.mode {
+            case .instant:
+                self.present(text, context: around, at: p, speak: self.settings.autoSpeak)
+            case .bubble:
+                self.lastText = text
+                self.lastTime = Date()
+                self.bubble.show(at: p,
+                                 onSpeak: { [weak self] in self?.present(text, context: around, at: p, speak: true) },
+                                 onTranslate: { [weak self] in self?.present(text, context: around, at: p, speak: false) })
+            case .hotkeyOnly:
+                break
+            }
+        }
+    }
+
+    private func lookupFromHotkey(speak: Bool = true) {
+        vlog.notice("hotkey pressed speak=\(speak, privacy: .public) trusted=\(SelectionReader.isTrusted, privacy: .public)")
+        let p = NSEvent.mouseLocation
+        SelectionReader.read(allowCopy: true) { [weak self] raw, around in
+            guard let self else { return }
+            guard let raw, let text = SelectionReader.normalize(raw) else {
+                vlog.notice("hotkey: no usable selection (raw len=\(raw?.count ?? -1, privacy: .public))")
+                NSSound.beep()
+                return
+            }
+            self.present(text, context: around, at: p, speak: speak)
+        }
+    }
+
+    /// Debug hook: `Vorleser --demo "Text"` opens the panel mid-screen after launch.
+    func debugPresent(_ text: String, context: String? = nil) {
+        let f = NSScreen.main?.visibleFrame ?? .zero
+        present(text, context: context, at: NSPoint(x: f.midX - 180, y: f.midY + 200), speak: false)
+    }
+
+    func debugSwitchLanguage() { model.switchTarget(settings.target == .vi ? .en : .vi) }
+
+    private func present(_ text: String, context: String? = nil, at p: NSPoint, speak: Bool) {
+        vlog.notice("present len=\(text.count, privacy: .public) speak=\(speak, privacy: .public) context=\(context?.count ?? -1, privacy: .public)")
+        lastText = text
+        lastTime = Date()
+        bubble.hide()
+        let keepPosition = model.pinned && panel.isVisible
+        if !keepPosition { model.pinned = false }
+        model.start(text, context: context.flatMap { ContextSense.sentence(containing: text, in: $0) })
+        panel.show(near: p, keepPosition: keepPosition)
+        if speak { Speaker.shared.speak(text) }
+        History.add(text)
+    }
+
+    // MARK: Menu bar
+
+    private func setupStatusItem() {
+        statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
+        updateStatusIcon()
+        let menu = NSMenu()
+        menu.delegate = self
+        statusItem.menu = menu
+    }
+
+    private func updateStatusIcon() {
+        let name = settings.paused ? "character.bubble" : "character.bubble.fill"
+        let config = NSImage.SymbolConfiguration(pointSize: 15, weight: .semibold)
+            .applying(.init(paletteColors: [settings.paused ? .secondaryLabelColor : .vorleserPink]))
+        let img = NSImage(systemSymbolName: name, accessibilityDescription: "Vorleser")?.withSymbolConfiguration(config)
+        img?.isTemplate = false
+        statusItem.button?.image = img
+        statusItem.button?.toolTip = "Vorleser — bôi đen để nghe tiếng Đức"
+    }
+
+    func menuNeedsUpdate(_ menu: NSMenu) {
+        menu.removeAllItems()
+
+        let title = NSMenuItem(title: "🌸 Vorleser", action: nil, keyEquivalent: "")
+        title.isEnabled = false
+        menu.addItem(title)
+        menu.addItem(.separator())
+
+        let lookup = NSMenuItem(title: "Tra chữ đang bôi đen", action: #selector(menuLookup), keyEquivalent: "d")
+        lookup.keyEquivalentModifierMask = [.control, .option]
+        lookup.target = self
+        menu.addItem(lookup)
+
+        let translateOnly = NSMenuItem(title: "Chỉ dịch (không đọc)", action: #selector(menuTranslate), keyEquivalent: "t")
+        translateOnly.keyEquivalentModifierMask = [.control, .option]
+        translateOnly.target = self
+        menu.addItem(translateOnly)
+
+        let langItem = NSMenuItem(title: "Dịch sang", action: nil, keyEquivalent: "")
+        let langMenu = NSMenu()
+        for l in TargetLang.allCases {
+            let it = NSMenuItem(title: l.label, action: #selector(selectLang(_:)), keyEquivalent: "")
+            it.representedObject = l.rawValue
+            it.state = settings.target == l ? .on : .off
+            it.target = self
+            langMenu.addItem(it)
+        }
+        langItem.submenu = langMenu
+        menu.addItem(langItem)
+
+        let pause = NSMenuItem(title: "Tạm dừng tự động", action: #selector(togglePause), keyEquivalent: "")
+        pause.state = settings.paused ? .on : .off
+        pause.target = self
+        menu.addItem(pause)
+
+        let modeItem = NSMenuItem(title: "Chế độ", action: nil, keyEquivalent: "")
+        let modeMenu = NSMenu()
+        for m in TriggerMode.allCases {
+            let it = NSMenuItem(title: m.label, action: #selector(selectMode(_:)), keyEquivalent: "")
+            it.representedObject = m.rawValue
+            it.state = settings.mode == m ? .on : .off
+            it.target = self
+            modeMenu.addItem(it)
+        }
+        modeItem.submenu = modeMenu
+        menu.addItem(modeItem)
+
+        let recent = NSMenuItem(title: "Gần đây", action: nil, keyEquivalent: "")
+        let recentMenu = NSMenu()
+        let items = History.items
+        if items.isEmpty {
+            let e = NSMenuItem(title: "Chưa có gì 🌷", action: nil, keyEquivalent: "")
+            e.isEnabled = false
+            recentMenu.addItem(e)
+        } else {
+            for h in items {
+                let shown = h.count > 40 ? String(h.prefix(40)) + "…" : h
+                let it = NSMenuItem(title: shown, action: #selector(openRecent(_:)), keyEquivalent: "")
+                it.representedObject = h
+                it.target = self
+                recentMenu.addItem(it)
+            }
+            recentMenu.addItem(.separator())
+            let clear = NSMenuItem(title: "Xoá lịch sử", action: #selector(clearHistory), keyEquivalent: "")
+            clear.target = self
+            recentMenu.addItem(clear)
+        }
+        recent.submenu = recentMenu
+        menu.addItem(recent)
+
+        menu.addItem(.separator())
+        for (title, tab, key) in [("Sổ từ 💗", SettingsTab.words, "w"), ("Ôn tập 🃏", .review, "r"), ("Cài đặt…", .settings, ",")] {
+            let it = NSMenuItem(title: title, action: #selector(openTab(_:)), keyEquivalent: key)
+            it.representedObject = tab.rawValue
+            it.target = self
+            menu.addItem(it)
+        }
+        if !SelectionReader.isTrusted {
+            let warn = NSMenuItem(title: "⚠️ Cấp quyền Trợ năng…", action: #selector(openAX), keyEquivalent: "")
+            warn.target = self
+            menu.addItem(warn)
+        }
+        menu.addItem(.separator())
+        let quit = NSMenuItem(title: "Thoát", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+        menu.addItem(quit)
+    }
+
+    @objc private func menuLookup() {
+        // Menu click moves focus; give the previous app a moment to come back.
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) { self.lookupFromHotkey() }
+    }
+
+    @objc private func menuTranslate() {
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) { self.lookupFromHotkey(speak: false) }
+    }
+
+    @objc private func selectLang(_ sender: NSMenuItem) {
+        if let raw = sender.representedObject as? String, let l = TargetLang(rawValue: raw) { model.switchTarget(l) }
+    }
+
+    @objc private func togglePause() { settings.paused.toggle() }
+
+    @objc private func selectMode(_ sender: NSMenuItem) {
+        if let raw = sender.representedObject as? String, let m = TriggerMode(rawValue: raw) { settings.mode = m }
+    }
+
+    @objc private func openRecent(_ sender: NSMenuItem) {
+        guard let text = sender.representedObject as? String else { return }
+        let screen = NSScreen.main?.visibleFrame ?? .zero
+        present(text, at: NSPoint(x: screen.maxX - 420, y: screen.maxY - 10), speak: true)
+    }
+
+    @objc private func clearHistory() { History.clear() }
+
+    @objc private func openTab(_ sender: NSMenuItem) {
+        if let raw = sender.representedObject as? String, let tab = SettingsTab(rawValue: raw) { openSettings(tab: tab) }
+    }
+
+    @objc private func openAX() {
+        SelectionReader.promptForTrust()
+        SelectionReader.openAccessibilitySettings()
+    }
+
+    // MARK: Settings window
+
+    private func openSettings(tab: SettingsTab) {
+        SettingsRouter.shared.tab = tab
+        if settingsWindow == nil {
+            let w = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 560, height: 660),
+                             styleMask: [.titled, .closable, .miniaturizable, .resizable, .fullSizeContentView],
+                             backing: .buffered, defer: false)
+            w.titlebarAppearsTransparent = true
+            w.titleVisibility = .hidden
+            w.isMovableByWindowBackground = true
+            w.isReleasedWhenClosed = false
+            w.contentView = NSHostingView(rootView: SettingsRootView())
+            w.center()
+            settingsWindow = w
+        }
+        NSApp.activate()
+        settingsWindow?.makeKeyAndOrderFront(nil)
+    }
+}

@@ -1,0 +1,83 @@
+import Foundation
+import SwiftUI
+
+enum TriggerMode: String, CaseIterable, Identifiable {
+    case instant, bubble, hotkeyOnly
+    var id: String { rawValue }
+    var label: String {
+        switch self {
+        case .instant: return "Bôi đen là đọc + hiện panel"
+        case .bubble: return "Hiện nút nhỏ 🔊 (giống GG Dịch)"
+        case .hotkeyOnly: return "Chỉ khi bấm phím tắt ⌃⌥D"
+        }
+    }
+}
+
+enum VoiceEngine: String, CaseIterable, Identifiable {
+    case apple, google
+    var id: String { rawValue }
+    var label: String {
+        switch self {
+        case .apple: return "Apple (offline)"
+        case .google: return "Google (giống GG Dịch)"
+        }
+    }
+}
+
+enum TargetLang: String, CaseIterable, Identifiable {
+    case vi, en
+    var id: String { rawValue }
+    var label: String { self == .vi ? "Tiếng Việt 🇻🇳" : "English 🇬🇧" }
+}
+
+enum ThemeChoice: String, CaseIterable, Identifiable {
+    case milk, night
+    var id: String { rawValue }
+    var label: String { self == .milk ? "Hồng sữa ☁️" : "Hồng đêm 🌙" }
+}
+
+final class AppSettings: ObservableObject {
+    static let shared = AppSettings()
+    private let d = UserDefaults.standard
+
+    @Published var mode: TriggerMode { didSet { d.set(mode.rawValue, forKey: "mode") } }
+    @Published var autoSpeak: Bool { didSet { d.set(autoSpeak, forKey: "autoSpeak") } }
+    @Published var paused: Bool { didSet { d.set(paused, forKey: "paused") } }
+    @Published var voiceEngine: VoiceEngine { didSet { d.set(voiceEngine.rawValue, forKey: "voiceEngine") } }
+    @Published var appleVoiceID: String { didSet { d.set(appleVoiceID, forKey: "appleVoiceID") } }
+    /// AVSpeechUtterance rate (0...1, default 0.5)
+    @Published var rate: Double { didSet { d.set(rate, forKey: "rate") } }
+    @Published var target: TargetLang { didSet { d.set(target.rawValue, forKey: "target") } }
+    @Published var theme: ThemeChoice { didSet { d.set(theme.rawValue, forKey: "theme") } }
+    @Published var copyFallback: Bool { didSet { d.set(copyFallback, forKey: "copyFallback") } }
+    @Published var onboarded: Bool { didSet { d.set(onboarded, forKey: "onboarded") } }
+    @Published var germanOnly: Bool { didSet { d.set(germanOnly, forKey: "germanOnly") } }
+
+    private init() {
+        mode = TriggerMode(rawValue: d.string(forKey: "mode") ?? "") ?? .instant
+        autoSpeak = d.object(forKey: "autoSpeak") as? Bool ?? true
+        paused = d.bool(forKey: "paused")
+        voiceEngine = VoiceEngine(rawValue: d.string(forKey: "voiceEngine") ?? "") ?? .apple
+        appleVoiceID = d.string(forKey: "appleVoiceID") ?? ""
+        rate = d.object(forKey: "rate") as? Double ?? 0.45
+        target = TargetLang(rawValue: d.string(forKey: "target") ?? "") ?? .vi
+        theme = ThemeChoice(rawValue: d.string(forKey: "theme") ?? "") ?? .milk
+        copyFallback = d.object(forKey: "copyFallback") as? Bool ?? true
+        onboarded = d.bool(forKey: "onboarded")
+        germanOnly = d.object(forKey: "germanOnly") as? Bool ?? true
+    }
+
+    var palette: Theme { theme == .night ? .night : .milk }
+}
+
+/// Recent lookups shown in the menu bar.
+enum History {
+    private static let key = "history"
+    static var items: [String] { UserDefaults.standard.stringArray(forKey: key) ?? [] }
+    static func add(_ text: String) {
+        var list = items.filter { $0 != text }
+        list.insert(text, at: 0)
+        UserDefaults.standard.set(Array(list.prefix(15)), forKey: key)
+    }
+    static func clear() { UserDefaults.standard.removeObject(forKey: key) }
+}
