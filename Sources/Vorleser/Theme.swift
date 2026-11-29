@@ -112,9 +112,10 @@ struct Pill: View {
         let t = settings.palette
         if t.isPixel {
             Text(text)
-                .font(.custom("VT323", size: 16))
+                .font(.custom("VT323", size: 17))
                 .padding(.horizontal, 7)
-                .padding(.vertical, 1)
+                .padding(.top, 3)       // room for Vietnamese diacritics above the cap height
+                .padding(.bottom, 1)
                 .foregroundStyle(filled ? Color.white : color)
                 .themedChip(t, fill: filled ? color : t.card, stroke: filled ? t.outline : color)
         } else {

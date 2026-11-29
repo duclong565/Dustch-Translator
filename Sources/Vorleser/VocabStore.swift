@@ -11,6 +11,11 @@ struct SavedWord: Codable, Identifiable, Equatable {
     var plural: String?
     var example: String?
     var date = Date()
+    /// Leitner box (0 = new/forgotten) and next review date — optional so older word lists still load.
+    var box: Int?
+    var due: Date?
+
+    var isDue: Bool { (due ?? .distantPast) <= Date() }
 
     var display: String { [article, word].compactMap { $0 }.joined(separator: " ") }
 }
@@ -54,7 +59,18 @@ final class VocabStore: ObservableObject {
         if let data = try? JSONEncoder().encode(words) { try? data.write(to: url, options: .atomic) }
     }
 
-    /// CSV that Anki imports directly (Front;Back).
+    /// Flashcard answer: remembered → longer gap (1, 2, 4, 8, 16 days); forgotten → back to today.
+    func rate(_ w: SavedWord, remembered: Bool) {
+        guard let i = words.firstIndex(where: { $0.id == w.id }) else { return }
+        let box = remembered ? min((words[i].box ?? 0) + 1, 5) : 0
+        words[i].box = box
+        words[i].due = remembered ? Calendar.current.date(byAdding: .day, value: 1 << (box - 1), to: Date()) : Date()
+        save()
+    }
+
+    var dueCount: Int { words.filter(\.isDue).count }
+
+    /// CSV that Anki imports directly (header lines tell Anki the separator and that fields contain HTML).
     func exportCSV() {
         let panel = NSSavePanel()
         panel.nameFieldStringValue = "so-tu-tieng-duc.csv"
@@ -62,7 +78,7 @@ final class VocabStore: ObservableObject {
         NSApp.activate()
         guard panel.runModal() == .OK, let dest = panel.url else { return }
         func q(_ s: String) -> String { "\"" + s.replacingOccurrences(of: "\"", with: "\"\"") + "\"" }
-        var lines = ["Front;Back"]
+        var lines = ["#separator:Semicolon", "#html:true", "#columns:Front;Back"]
         for w in words {
             var back = w.translation
             if let p = w.plural { back += "<br>Pl. \(p)" }

@@ -144,13 +144,38 @@ enum SelectionReader {
 
     /// Auto mode only pops up for German-looking text (not Vietnamese chats, English docs or code).
     static func looksGerman(_ t: String) -> Bool {
-        let vietnamese = "[ăâđêôơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹ]"
+        // Code: symbols, camelCase, foo.bar(
+        if t.range(of: #"[{}();<>=_$#@\\|]|->|::|\w\.\w+\(|[a-z][A-Z]"#, options: .regularExpression) != nil { return false }
+        // Letters only Vietnamese uses (ă đ ơ ư + tone marks German never has).
+        let vietnamese = "[ăđơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịĩọỏốồổỗộớờởỡợụủũứừửữựỳỵỷỹ]"
         if t.range(of: vietnamese, options: [.regularExpression, .caseInsensitive]) != nil { return false }
-        if t.range(of: #"[{}();<>=_$#@\\|]|->|::|\w\.\w+\("#, options: .regularExpression) != nil { return false }
-        if t.split(separator: " ").count < 3 { return true } // single words: too short to judge
+
         let r = NLLanguageRecognizer()
+        r.languageConstraints = [.german, .english, .vietnamese, .french, .dutch]
         r.processString(t)
-        return r.dominantLanguage == .german || (r.languageHypotheses(withMaximum: 3)[.german] ?? 0) > 0.35
+        let h = r.languageHypotheses(withMaximum: 5)
+        if (h[.vietnamese] ?? 0) > 0.6 { return false } // "xin chào", "anh"
+
+        let words = t.split(separator: " ").map(String.init)
+        if words.count < 3 {
+            // Too short for language ID — ask the spell checkers: English-only words aren't German.
+            let sc = NSSpellChecker.shared
+            func valid(_ w: String, _ lang: String) -> Bool {
+                sc.checkSpelling(of: w, startingAt: 0, language: lang, wrap: false, inSpellDocumentWithTag: 0, wordCount: nil).location == NSNotFound
+            }
+            let englishWords: Set<String> = ["the", "and", "of", "is", "are", "you", "he", "she", "we", "they", "this",
+                                             "that", "with", "for", "i", "my", "your", "hello", "hi", "yes", "no", "ok"]
+            var german = 0, english = 0
+            for w in words {
+                let lw = w.lowercased()
+                if englishWords.contains(lw) { english += 1; continue }
+                let de = valid(w, "de"), en = valid(w, "en")
+                if de && !en { german += 1 } else if en && !de { english += 1 } else if de && en { german += 1 }
+            }
+            // Unknown words (typos, rare compounds) stay allowed; anything clearly English is skipped.
+            return english == 0 || german > english
+        }
+        return r.dominantLanguage == .german || (h[.german] ?? 0) > 0.35
     }
 
     /// Tidy a raw selection; nil when it doesn't look like readable text.

@@ -28,7 +28,7 @@ struct UIStyle {
 
     func font(_ size: CGFloat, _ weight: Font.Weight = .regular) -> Font {
         guard pixel else { return .system(size: size, weight: weight, design: .rounded) }
-        return .custom("VT323", size: (size * (size >= 18 ? 1.5 : 1.42)).rounded()) // VT323 runs small
+        return .custom("VT323", size: max(15, (size * (size >= 18 ? 1.5 : 1.42)).rounded())) // VT323 runs small; ≥15 keeps diacritics legible
     }
 
     /// Section titles / labels.
@@ -524,9 +524,23 @@ struct PixelPushButtonStyle: ButtonStyle {
     }
 }
 
+/// Soft pink capsule button for the Hồng sữa / Hồng đêm themes (instead of grey system buttons).
+struct SoftButtonStyle: ButtonStyle {
+    let t: Theme
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .font(.system(size: 12.5, weight: .bold, design: .rounded))
+            .foregroundStyle(t.accent)
+            .padding(.horizontal, 14).padding(.vertical, 6)
+            .background(Capsule().fill(t.accentSoft.opacity(configuration.isPressed ? 0.6 : 1)))
+            .scaleEffect(configuration.isPressed ? 0.97 : 1)
+    }
+}
+
 extension View {
+    /// Theme-styled push buttons (pixel bevel or soft pink capsule).
     @ViewBuilder
     func pixelButtons(_ t: Theme) -> some View {
-        if t.isPixel { self.buttonStyle(PixelPushButtonStyle(t: t)) } else { self }
+        if t.isPixel { self.buttonStyle(PixelPushButtonStyle(t: t)) } else { self.buttonStyle(SoftButtonStyle(t: t)) }
     }
 }

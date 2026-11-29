@@ -84,23 +84,19 @@ struct LookupView: View {
                                 .font(ui.font(20, .bold))
                                 .foregroundStyle(t.articleColor(info.articles[0]))
                         }
-                        Text(model.info?.lemma ?? model.text)
+                        let title = displayLemma
+                        Text(title)
                             .font(ui.font(24, .heavy))
                             .textSelection(.enabled)
-                            .lineLimit(2)
-                    }
-                    if let info = model.info, info.isInflected {
-                        Text("“\(info.queried)” = " + (info.inflectionNote.map { WordInfo.grammarNote($0, target: settings.target) }
-                                                          ?? (settings.target == .vi ? "dạng chia của \(info.lemma)" : "form of \(info.lemma)")))
-                            .font(ui.font(11, .medium))
-                            .foregroundStyle(t.subtext)
-                            .lineLimit(2)
+                            // One long compound (Krankenversicherungskarte): shrink to fit instead of cutting mid-word.
+                            .lineLimit(title.contains(" ") ? 2 : 1)
+                            .minimumScaleFactor(0.3)
                     }
                 } else {
                     Text(model.text)
                         .font(ui.font(15, .semibold))
                         .textSelection(.enabled)
-                        .lineLimit(5)
+                        .lineLimit(8)
                 }
             }
             Spacer(minLength: 4)
@@ -114,7 +110,7 @@ struct LookupView: View {
                 CuteIconButton(symbol: "tortoise.fill", help: "Đọc chậm") {
                     speaker.speak(speakText, slow: true)
                 }
-                if model.isWordLike {
+                if model.isWordLike, model.info != nil || model.translation != nil {
                     let saved = vocab.contains(model.info?.lemma ?? model.text)
                     CuteIconButton(symbol: saved ? "heart.fill" : "heart", help: saved ? "Bỏ khỏi sổ từ" : "Lưu vào sổ từ",
                                    active: saved) {
@@ -131,6 +127,33 @@ struct LookupView: View {
         }
     }
 
+    /// "sich freuen" keeps its "sich": reflexive verbs are learnt with it.
+    private var displayLemma: String {
+        let lemma = model.info?.lemma ?? model.text
+        if model.text.lowercased().hasPrefix("sich "), !lemma.lowercased().hasPrefix("sich ") { return "sich " + lemma }
+        return lemma
+    }
+
+    /// "“heiße” = 1st person singular present" — up to two readings ("ngôi 1 / ngôi 3 …").
+    @ViewBuilder private var inflectionLine: some View {
+        if let info = model.info, info.isInflected {
+            let raw = Array(info.inflectionNotes.prefix(2))
+            let notes = raw.map { WordInfo.grammarNote($0, target: settings.target) }
+            let body: String = {
+                if raw.first == "Komparativ" { return L("so sánh hơn của \(info.lemma)", "comparative of \(info.lemma)") }
+                if raw.first == "Superlativ" { return L("so sánh nhất của \(info.lemma)", "superlative of \(info.lemma)") }
+                return notes.isEmpty ? L("dạng chia của \(info.lemma)", "form of \(info.lemma)") : notes.joined(separator: " / ")
+            }()
+            Text("“\(info.queried)” = \(body)")
+                .font(ui.font(11, .medium))
+                .foregroundStyle(t.subtext)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+    }
+
+    /// UI text follows the translation language, so the English mode is English throughout.
+    private func L(_ vi: String, _ en: String) -> String { settings.target == .vi ? vi : en }
+
     /// Say the article with the noun ("das Haus") — that's how you should learn it.
     private var speakableWord: String {
         guard let info = model.info else { return model.text }
@@ -141,13 +164,13 @@ struct LookupView: View {
     @ViewBuilder private var wordFacts: some View {
         if let info = model.info {
             let facts: [String] = [
-                info.ipa.map { "[\($0)]" },
                 info.hyphenation,
                 info.plural.map { "Pl. die \($0)" },
                 info.verbForms,
                 info.adjectiveForms,
             ].compactMap { $0 }
             VStack(alignment: .leading, spacing: 6) {
+                inflectionLine
                 HStack(spacing: 6) {
                     if let pos = WordInfo.posLabel(info.partOfSpeech, target: settings.target) {
                         Pill(text: pos, color: t.accent, filled: true)
@@ -156,16 +179,25 @@ struct LookupView: View {
                         Pill(text: genderName(a), color: t.articleColor(a))
                     }
                 }
-                if !facts.isEmpty {
-                    Text(facts.joined(separator: "  ·  "))
-                        .font(ui.font(12, .medium))
-                        .foregroundStyle(t.subtext)
-                        .textSelection(.enabled)
-                        .fixedSize(horizontal: false, vertical: true)
+                if !facts.isEmpty || info.ipa != nil {
+                    FlowLayout(spacing: 4) {
+                        if let ipa = info.ipa {
+                            // Pixel fonts lack IPA glyphs (ɪ̯, n̩) — always use the system font for pronunciation.
+                            Text("[\(ipa)]").font(.system(size: 12.5, weight: .medium)).foregroundStyle(t.subtext)
+                                .textSelection(.enabled)
+                            if !facts.isEmpty { Text("·").font(ui.font(12)).foregroundStyle(t.subtext.opacity(0.6)) }
+                        }
+                        ForEach(Array(facts.enumerated()), id: \.offset) { i, f in
+                            Text(i < facts.count - 1 ? f + "  ·" : f)
+                                .font(ui.font(12, .medium))
+                                .foregroundStyle(t.subtext)
+                                .textSelection(.enabled)
+                        }
+                    }
                 }
                 if let plural = info.plural {
                     Button { speaker.speak("die \(plural)") } label: {
-                        Label(settings.target == .vi ? "nghe số nhiều" : "hear plural", systemImage: "speaker.wave.1")
+                        Label(L("nghe số nhiều", "hear plural"), systemImage: "speaker.wave.1")
                             .font(ui.font(10, .semibold))
                             .foregroundStyle(t.accent)
                     }
@@ -181,10 +213,10 @@ struct LookupView: View {
         if let sentence = model.context, model.contextLoading || model.contextGloss != nil {
             VStack(alignment: .leading, spacing: 5) {
                 HStack {
-                    sectionTitle("🧠 Trong câu này")
+                    sectionTitle(L("🧠 Trong câu này", "🧠 In this sentence"))
                     Spacer()
                     if let g = model.contextGloss {
-                        Text(g.byAI ? "✨ AI trên máy" : "📐 đoán theo ngữ pháp")
+                        Text(g.byAI ? L("✨ AI trên máy", "✨ on-device AI") : L("📐 đoán theo ngữ pháp", "📐 grammar guess"))
                             .font(ui.font(9, .bold))
                             .foregroundStyle(t.subtext)
                     }
@@ -195,7 +227,7 @@ struct LookupView: View {
                     .lineLimit(3)
                     .fixedSize(horizontal: false, vertical: true)
                 if model.contextLoading && model.contextGloss == nil {
-                    HStack(spacing: 6) { BouncingHearts(); Text("Đang hiểu ngữ cảnh…").font(ui.font(11)).foregroundStyle(t.subtext) }
+                    HStack(spacing: 6) { BouncingHearts(); Text(L("Đang hiểu ngữ cảnh…", "Reading the sentence…")).font(ui.font(11)).foregroundStyle(t.subtext) }
                 } else if let g = model.contextGloss {
                     HStack(alignment: .firstTextBaseline, spacing: 4) {
                         Text(model.text).font(ui.font(13, .bold))
@@ -233,7 +265,7 @@ struct LookupView: View {
     @ViewBuilder private var alternatives: some View {
         if model.entries.count > 1 {
             VStack(alignment: .leading, spacing: 5) {
-                sectionTitle("🔀 „\(model.text)“ có \(model.entries.count) nghĩa gốc — bấm để xem")
+                sectionTitle(L("🔀 „\(model.text)“ có \(model.entries.count) nghĩa gốc — bấm để xem", "🔀 „\(model.text)“ has \(model.entries.count) base forms — tap one"))
                 FlowLayout(spacing: 5) {
                     ForEach(Array(model.entries.enumerated()), id: \.offset) { i, e in
                         let on = i == model.selected
@@ -285,14 +317,25 @@ struct LookupView: View {
                     Text(src).font(ui.font(9, .bold)).foregroundStyle(t.subtext.opacity(0.8))
                 }
             }
+            if model.applePackMissing, model.translation?.source != "Apple" {
+                Button {
+                    SettingsRouter.shared.requestDownload = true
+                    NotificationCenter.default.post(name: .vorleserOpenSettings, object: nil)
+                } label: {
+                    Text(L("⬇︎ Tải gói dịch offline (nhanh, không cần mạng)", "⬇︎ Get the offline pack (faster, works offline)"))
+                        .font(ui.font(10, .semibold))
+                        .foregroundStyle(t.accent)
+                }
+                .buttonStyle(.plain)
+            }
             if let info = model.info, info.lemma.lowercased() != model.text.lowercased(), model.translation != nil {
-                Text("Nghĩa từ điển của „\(info.lemma)“")
+                Text(L("Nghĩa từ điển của „\(info.lemma)“", "Dictionary meaning of „\(info.lemma)“"))
                     .font(ui.font(10, .semibold))
                     .foregroundStyle(t.subtext)
             }
             HStack(alignment: .top, spacing: 6) {
                 if model.translating {
-                    HStack(spacing: 6) { BouncingHearts(); Text("Đang dịch…").font(ui.font(12)).foregroundStyle(t.subtext) }
+                    HStack(spacing: 6) { BouncingHearts(); Text(L("Đang dịch…", "Translating…")).font(ui.font(12)).foregroundStyle(t.subtext) }
                 } else if let tr = model.translation {
                     Text(tr.text)
                         .font(ui.font(16, .semibold))
@@ -307,7 +350,8 @@ struct LookupView: View {
                     .buttonStyle(.plain)
                     .help("Nghe bản dịch")
                 } else {
-                    Text("Chưa dịch được 🥺 — kiểm tra mạng hoặc mở Cài đặt để tải gói ngôn ngữ Apple (offline).")
+                    Text(L("Chưa dịch được 🥺 — kiểm tra mạng, hoặc tải gói dịch offline bên dưới.",
+                           "Couldn't translate 🥺 — check the network, or get the offline pack below."))
                         .font(ui.font(12))
                         .foregroundStyle(t.subtext)
                         .fixedSize(horizontal: false, vertical: true)
@@ -336,8 +380,24 @@ struct LookupView: View {
 
     @ViewBuilder private var dictionarySection: some View {
         if model.loadingDict {
-            HStack(spacing: 6) { BouncingHearts(); Text("Đang tra từ điển…").font(ui.font(12)).foregroundStyle(t.subtext) }
+            HStack(spacing: 6) { BouncingHearts(); Text(L("Đang tra từ điển…", "Looking it up…")).font(ui.font(12)).foregroundStyle(t.subtext) }
         } else if let info = model.info {
+            if !info.compoundParts.isEmpty {
+                VStack(alignment: .leading, spacing: 5) {
+                    sectionTitle(L("🧩 Từ ghép — bấm từng phần để tra", "🧩 Compound — tap a part"))
+                    HStack(spacing: 4) {
+                        ForEach(Array(info.compoundParts.enumerated()), id: \.offset) { i, part in
+                            if i > 0 { Text("+").font(ui.font(13, .bold)).foregroundStyle(t.subtext) }
+                            Button { speaker.speak(part); model.drillDown(part) } label: {
+                                Text(part).font(ui.font(12, .semibold)).padding(.horizontal, 8).padding(.vertical, 4)
+                                    .foregroundStyle(t.text)
+                                    .themedChip(t, fill: t.card, stroke: t.isPixel ? t.outline : t.border)
+                            }
+                            .buttonStyle(.plain)
+                        }
+                    }
+                }
+            }
             if !info.meanings.isEmpty {
                 VStack(alignment: .leading, spacing: 6) {
                     HStack(spacing: 6) {
@@ -359,10 +419,10 @@ struct LookupView: View {
                             VStack(alignment: .leading, spacing: 2) {
                                 if !labels.isEmpty {
                                     HStack(spacing: 3) {
-                                        ForEach(labels, id: \.self) { l in
+                                        ForEach(labels.filter(WordInfo.showLabel), id: \.self) { l in
                                             Text(WordInfo.labelName(l, target: settings.target))
                                                 .font(ui.font(9, .bold))
-                                                .padding(.horizontal, 5).padding(.vertical, 1)
+                                                .padding(.horizontal, 5).padding(.top, t.isPixel ? 3 : 1).padding(.bottom, 1)
                                                 .foregroundStyle(t.accent)
                                                 .themedChip(t, fill: t.accentSoft, stroke: t.isPixel ? t.accent : nil)
                                         }
@@ -423,8 +483,25 @@ struct LookupView: View {
                     .fixedSize(horizontal: false, vertical: true)
             }
         } else {
-            Text(model.networkFailed ? "📡 Không có mạng — không tra được từ điển (bản dịch vẫn dùng được nếu đã tải gói Apple)."
-                                     : "Không thấy trong Wiktionary 🌷")
+            if !model.suggestions.isEmpty {
+                HStack(spacing: 6) {
+                    Text(L("Ý bạn là:", "Did you mean:")).font(ui.font(11, .semibold)).foregroundStyle(t.subtext)
+                    ForEach(model.suggestions, id: \.self) { g in
+                        Button {
+                            speaker.speak(g)
+                            model.drillDown(g)
+                        } label: {
+                            Text(g).font(ui.font(12, .semibold)).padding(.horizontal, 8).padding(.vertical, 3)
+                                .foregroundStyle(t.text)
+                                .themedChip(t, fill: t.card, stroke: t.isPixel ? t.outline : t.border)
+                        }
+                        .buttonStyle(.plain)
+                    }
+                }
+            }
+            Text(model.networkFailed ? L("📡 Không có mạng — không tra được từ điển (bản dịch vẫn dùng được nếu đã tải gói Apple).",
+                                         "📡 Offline — no dictionary (translation still works with the Apple pack).")
+                                     : L("Không thấy trong Wiktionary 🌷", "Not in Wiktionary 🌷"))
                 .font(ui.font(11)).foregroundStyle(t.subtext)
                 .fixedSize(horizontal: false, vertical: true)
         }
@@ -468,7 +545,7 @@ struct LookupView: View {
 
     private var wordChips: some View {
         VStack(alignment: .leading, spacing: 6) {
-            sectionTitle("👆 Bấm một từ để tra")
+            sectionTitle(L("👆 Bấm một từ để tra", "👆 Tap a word to look it up"))
             FlowLayout(spacing: 5) {
                 ForEach(Array(model.sentenceWords.enumerated()), id: \.offset) { _, w in
                     Button {
@@ -493,7 +570,7 @@ struct LookupView: View {
                 linkButton("Wiktionary", url: model.info?.wiktionaryURL ?? URL(string: "https://de.wiktionary.org/wiki/" + enc(model.text)))
                 linkButton("DWDS", url: URL(string: "https://www.dwds.de/wb/" + enc(model.info?.lemma ?? model.text)))
             }
-            linkButton("GG Dịch", url: URL(string: "https://translate.google.com/?sl=de&tl=\(settings.target.rawValue)&op=translate&text=" + enc(model.text)))
+            linkButton(L("GG Dịch", "Google Translate"), url: URL(string: "https://translate.google.com/?sl=de&tl=\(settings.target.rawValue)&op=translate&text=" + enc(model.text)))
             Spacer()
             Button {
                 NSPasteboard.general.clearContents()

@@ -1,3 +1,4 @@
+import AppKit
 import Foundation
 
 @MainActor
@@ -13,6 +14,8 @@ final class LookupModel: ObservableObject {
     @Published private(set) var loadingDict = false
     /// Wiktionary unreachable (offline) — different message from "not found".
     @Published private(set) var networkFailed = false
+    /// "Kuhlschrank" → ["Kühlschrank"] when nothing was found.
+    @Published private(set) var suggestions: [String] = []
     /// Which reading fits the sentence, per target language (AI meaning is language-specific).
     @Published private(set) var contextGlosses: [TargetLang: ContextGloss] = [:]
     @Published private(set) var contextLoading = false
@@ -28,6 +31,8 @@ final class LookupModel: ObservableObject {
     @Published private var backStack: [Frame] = []
 
     private var tasks: [Task<Void, Never>] = []
+    /// A separable verb was found from the clause ("mache … auf") — that reading wins outright.
+    private var separableChosen = false
 
     // MARK: Derived state
 
@@ -54,10 +59,19 @@ final class LookupModel: ObservableObject {
         return info.lemma
     }
 
+    private var translationPending: Bool { !translatingKeys.filter { $0.hasPrefix(target.rawValue + "|") }.isEmpty }
+
     var translation: TranslationResult? {
-        translations[key(target, translationSource)] ?? translations[key(target, text)]
+        if let t = translations[key(target, translationSource)] ?? translations[key(target, text)] { return t }
+        // Translators down (no Apple pack + Google rate-limited): Wiktionary's own translations still help.
+        guard !translationPending, let info else { return nil }
+        let list = target == .vi ? info.vietnamese : info.english
+        return list.isEmpty ? nil : TranslationResult(text: list.prefix(3).joined(separator: ", "), source: "Wiktionary")
     }
-    var translating: Bool { translation == nil && !translatingKeys.filter { $0.hasPrefix(target.rawValue + "|") }.isEmpty }
+    var translating: Bool { translations[key(target, translationSource)] == nil && translations[key(target, text)] == nil && translationPending }
+
+    /// Apple's offline pack for this language isn't downloaded yet (offer it on the panel).
+    @Published private(set) var applePackMissing = false
     /// Keyed per entry index too: homonyms (Bank/Bank) share a lemma but not their meanings.
     private var glossKey: String? { info.map { key(target, "#\(selected)|\($0.lemma)") } }
     var meaningGlosses: [String] { glossKey.flatMap { glosses[$0] } ?? [] }
@@ -68,7 +82,7 @@ final class LookupModel: ObservableObject {
     var sentenceWords: [String] {
         guard !isWordLike else { return [] }
         let words = text.split(whereSeparator: { $0.isWhitespace }).compactMap { SelectionReader.normalize(String($0)) }
-        return words.count <= 30 ? words : []
+        return words.count <= 80 ? words : []
     }
 
     private func key(_ lang: TargetLang, _ s: String) -> String { "\(lang.rawValue)|\(s)" }
@@ -96,6 +110,7 @@ final class LookupModel: ObservableObject {
         objectWillChange.send()
         refreshForSelection()
         askContext()
+        checkApplePack()
     }
 
     /// Pick another reading ("Nghĩa khác").
@@ -122,9 +137,11 @@ final class LookupModel: ObservableObject {
         exampleGlosses = [:]
         glossingKeys = []
         networkFailed = false
+        suggestions = []
         loadingDict = isWordLike
 
         translate(t, to: target) // instant feedback; replaced by the lemma translation when known
+        checkApplePack()
 
         guard isWordLike else { return }
         let term = ContextSense.dictionaryTerm(t)
@@ -152,7 +169,17 @@ final class LookupModel: ObservableObject {
                 if !matching.isEmpty { found = matching }
             }
 
+            // Nothing found: a typo (Kuhlschrank → Kühlschrank) or a compound (Krankenversicherungskarte)?
+            var guesses: [String] = []
+            if found.isEmpty, !result.networkFailed, !term.contains(" ") {
+                guesses = Self.spellingGuesses(term)
+                let isTypo = guesses.first.map { Self.editDistance($0.lowercased(), term.lowercased()) <= 2 } ?? false
+                if !isTypo, let compound = await Wiktionary.splitCompound(term) { found = [compound] }
+            }
+
             guard let self, !Task.isCancelled, self.text == t else { return }
+            self.separableChosen = separable
+            if found.isEmpty { self.suggestions = guesses }
             self.entries = found
             self.networkFailed = result.networkFailed
             self.loadingDict = false
@@ -161,6 +188,15 @@ final class LookupModel: ObservableObject {
             }
             self.refreshForSelection()
             self.askContext()
+        })
+    }
+
+    private func checkApplePack() {
+        let lang = target
+        tasks.append(Task { [weak self] in
+            let status = await Translator.shared.appleStatus(to: lang.rawValue)
+            guard let self, !Task.isCancelled else { return }
+            self.applePackMissing = status == .supported
         })
     }
 
@@ -180,21 +216,35 @@ final class LookupModel: ObservableObject {
             return
         }
         let t = text
-        let candidates = entries
+        let term = ContextSense.dictionaryTerm(t)
+        let all = entries
+        // Grammar's pick goes first: the small model leans towards option 1, so let that bias point the right way.
+        let (best, margin) = separableChosen ? (0, 99) : ContextSense.heuristic(all, word: term, sentence: sentence)
+        let confident = all.count > 1 && margin >= 3
+        let order = [best] + all.indices.filter { $0 != best }
+        let candidates = order.map { all[$0] }
         contextLoading = true
         tasks.append(Task { [weak self] in
-            let g = await ContextSense.ask(word: t, sentence: sentence, candidates: candidates, target: lang)
+            var g = await ContextSense.ask(word: t, sentence: sentence, candidates: candidates, target: lang)
+            var picked = g?.index.map { order.indices.contains($0) ? order[$0] : best }
+            // Clear grammar beats the model: keep our pick and only ask what it means here.
+            if confident, let p = picked, p != best {
+                vlog.notice("context: AI picked \(all[p].lemma, privacy: .public), grammar is sure of \(all[best].lemma, privacy: .public)")
+                let m = await ContextSense.ask(word: t, sentence: sentence, candidates: [all[best]], target: lang)
+                g = ContextGloss(lemma: all[best].lemma, meaning: m?.meaning, byAI: m != nil, index: 0)
+                picked = best
+            }
             guard let self, !Task.isCancelled, self.text == t else { return }
             self.contextLoading = false
-            guard let g else {
+            guard var g else {
                 if let info = self.info, self.entries.count > 1 {
                     self.contextGlosses[lang] = ContextGloss(lemma: info.lemma, meaning: nil, byAI: false)
                 }
                 return
             }
+            g.index = picked
             self.contextGlosses[lang] = g
-            if let i = g.index ?? self.entries.firstIndex(where: { $0.lemma.lowercased() == g.lemma.lowercased() }),
-               self.entries.indices.contains(i), i != self.selected {
+            if let i = picked, self.entries.indices.contains(i), i != self.selected {
                 self.selected = i
                 self.refreshForSelection()
             }
@@ -212,10 +262,15 @@ final class LookupModel: ObservableObject {
             guard let self, !Task.isCancelled, self.text == t else { return }
             self.translatingKeys.remove(k)
             guard let r, !r.text.isEmpty else { return }
+            var text = r.text
+            // Homonym hint "Bank (Sitzgelegenheit…)" → show only "bench", not the translated hint.
+            if wordLike, source.contains(" ("), let open = text.firstIndex(of: "(") {
+                let head = text[..<open].trimmingCharacters(in: .whitespaces)
+                if !head.isEmpty { text = head }
+            }
             // "Căn nhà" → "căn nhà": German nouns are capitalised, the translation shouldn't be.
-            self.translations[k] = wordLike
-                ? TranslationResult(text: r.text.prefix(1).lowercased() + r.text.dropFirst(), source: r.source)
-                : r
+            if wordLike { text = text.prefix(1).lowercased() + text.dropFirst() }
+            self.translations[k] = TranslationResult(text: text, source: r.source)
         })
     }
 
@@ -238,6 +293,30 @@ final class LookupModel: ObservableObject {
             self.glosses[k] = Array(gl.prefix(meanings.count))
             self.exampleGlosses[k] = Array(gl.dropFirst(meanings.count))
         })
+    }
+
+    static func editDistance(_ a: String, _ b: String) -> Int {
+        let a = Array(a), b = Array(b)
+        guard !a.isEmpty else { return b.count }
+        guard !b.isEmpty else { return a.count }
+        var row = Array(0...b.count)
+        for i in 1...a.count {
+            var prev = row[0]
+            row[0] = i
+            for j in 1...b.count {
+                let cur = row[j]
+                row[j] = min(row[j] + 1, row[j - 1] + 1, prev + (a[i - 1] == b[j - 1] ? 0 : 1))
+                prev = cur
+            }
+        }
+        return row[b.count]
+    }
+
+    static func spellingGuesses(_ word: String) -> [String] {
+        let sc = NSSpellChecker.shared
+        let guesses = sc.guesses(forWordRange: NSRange(location: 0, length: (word as NSString).length), in: word,
+                                 language: "de", inSpellDocumentWithTag: 0) ?? []
+        return Array(guesses.filter { $0.lowercased() != word.lowercased() }.prefix(3))
     }
 
     func savedWord() -> SavedWord {

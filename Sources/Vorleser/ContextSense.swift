@@ -55,10 +55,16 @@ enum ContextSense {
 
     /// Index of the best entry using simple grammar clues around the word.
     static func heuristicIndex(_ entries: [WordInfo], word: String, sentence: String) -> Int {
-        guard entries.count > 1 else { return 0 }
+        heuristic(entries, word: word, sentence: sentence).index
+    }
+
+    /// Best entry + how sure we are (margin over the runner-up). Margin ≥ 3 = grammar is clear.
+    static func heuristic(_ entries: [WordInfo], word: String, sentence: String) -> (index: Int, margin: Int) {
+        guard entries.count > 1 else { return (0, 0) }
         let toks = tokens(sentence)
         let w = word.lowercased()
-        guard let i = toks.firstIndex(of: w) else { return 0 }
+        guard let i = toks.firstIndex(of: w) else { return (0, 0) }
+        let endsWithBang = sentence.trimmingCharacters(in: .whitespaces).hasSuffix("!")
         let prev = i > 0 ? toks[i - 1] : nil
         let next = i + 1 < toks.count ? toks[i + 1] : nil
         let sentenceInitial = i == 0
@@ -79,11 +85,18 @@ enum ContextSense {
             }
             // Capitalised in the middle of a sentence → noun.
             if !sentenceInitial, word.first?.isUppercase == true, pos == "Substantiv" { s += 3 }
+            // German main clauses open with the verb in questions and commands: "Gehen wir?", "Mach …!"
+            if sentenceInitial, verbs.contains(pos) {
+                s += 1
+                if endsWithBang || e.inflectionNotes.contains(where: { $0.contains("Imperativ") }) { s += 2 }
+            }
             return s
         }
         let scores = entries.map(score)
         let best = scores.max() ?? 0
-        return scores.firstIndex(of: best) ?? 0
+        let idx = scores.firstIndex(of: best) ?? 0
+        let runnerUp = scores.enumerated().filter { $0.offset != idx }.map(\.element).max() ?? best
+        return (idx, best - runnerUp)
     }
 
     // MARK: Lookup helpers

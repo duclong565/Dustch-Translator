@@ -18,6 +18,12 @@ enum SettingsTab: String, CaseIterable, Identifiable {
 final class SettingsRouter: ObservableObject {
     static let shared = SettingsRouter()
     @Published var tab: SettingsTab = .settings
+    /// Set by the panel's "get the offline pack" button.
+    @Published var requestDownload = false
+}
+
+extension Notification.Name {
+    static let vorleserOpenSettings = Notification.Name("vorleserOpenSettings")
 }
 
 struct SettingsRootView: View {
@@ -245,7 +251,12 @@ struct GeneralSettingsView: View {
             try? await session.prepareTranslation()
             await MainActor.run { refreshLang() }
         }
-        .onAppear { refreshLang(); voices = Speaker.germanVoices() }
+        .onAppear {
+            refreshLang()
+            voices = Speaker.germanVoices()
+            startRequestedDownload()
+        }
+        .onChange(of: SettingsRouter.shared.requestDownload) { startRequestedDownload() }
         .onReceive(timer) { _ in trusted = SelectionReader.isTrusted }
     }
 
@@ -314,6 +325,12 @@ struct GeneralSettingsView: View {
         case .enhanced: return "Nâng cao"
         default: return "Thường"
         }
+    }
+
+    private func startRequestedDownload() {
+        guard SettingsRouter.shared.requestDownload else { return }
+        SettingsRouter.shared.requestDownload = false
+        downloadConfig = .init(source: Locale.Language(identifier: "de"), target: Locale.Language(identifier: settings.target.rawValue))
     }
 
     private func refreshLang() {
@@ -409,35 +426,41 @@ struct ReviewView: View {
     @ObservedObject private var settings = AppSettings.shared
     @State private var current: SavedWord?
     @State private var flipped = false
-    @State private var streak = 0
+    @State private var reviewed = 0
     private var t: Theme { settings.palette }
 
     var body: some View {
-        VStack(spacing: 18) {
+        VStack(spacing: 16) {
             if vocab.words.isEmpty {
                 Spacer()
                 Text("Lưu vài từ trước rồi mình cùng ôn nha 🐰").foregroundStyle(t.subtext)
                 Spacer()
             } else if let w = current {
-                Text("Đã ôn: \(streak) 💗").font(currentUI.font(12, .bold)).foregroundStyle(t.subtext)
+                Text("Đã ôn: \(reviewed) 💗   ·   Đến hạn hôm nay: \(vocab.dueCount)")
+                    .font(currentUI.font(12, .bold)).foregroundStyle(t.subtext)
                 ZStack {
                     if t.isPixel {
                         PixelBox(fill: t.card, border: t.outline, px: 3, bevel: true, shadow: true)
                     } else {
-                    RoundedRectangle(cornerRadius: 26, style: .continuous)
-                        .fill(t.card)
-                        .overlay(RoundedRectangle(cornerRadius: 26, style: .continuous).strokeBorder(t.border, lineWidth: 2))
-                        .shadow(color: t.accent.opacity(0.18), radius: 14, y: 6)
+                        RoundedRectangle(cornerRadius: 26, style: .continuous)
+                            .fill(t.card)
+                            .overlay(RoundedRectangle(cornerRadius: 26, style: .continuous).strokeBorder(t.border, lineWidth: 2))
+                            .shadow(color: t.accent.opacity(0.18), radius: 14, y: 6)
                     }
                     VStack(spacing: 10) {
                         if flipped {
-                            Text(w.translation).font(currentUI.font(24, .bold)).multilineTextAlignment(.center)
-                            if let ipa = w.ipa { Text("[\(ipa)]").foregroundStyle(t.subtext) }
-                            if let ex = w.example { Text(ex).italic().font(currentUI.font(12)).foregroundStyle(t.subtext).multilineTextAlignment(.center) }
-                        } else {
-                            if let a = w.article {
-                                Text(a).font(currentUI.font(18, .bold)).foregroundStyle(t.articleColor(a)).opacity(0.25)
+                            // Back: the article in its colour (that's the part to remember), then the meaning.
+                            HStack(alignment: .firstTextBaseline, spacing: 6) {
+                                if let a = w.article { Text(a).font(currentUI.font(20, .bold)).foregroundStyle(t.articleColor(a)) }
+                                Text(w.word).font(currentUI.font(20, .bold))
                             }
+                            Text(w.translation).font(currentUI.font(24, .bold)).multilineTextAlignment(.center)
+                            if let ipa = w.ipa { Text("[\(ipa)]").font(.system(size: 13)).foregroundStyle(t.subtext) }
+                            if let ex = w.example {
+                                Text(ex).italic(!t.isPixel).font(currentUI.font(12)).foregroundStyle(t.subtext).multilineTextAlignment(.center)
+                            }
+                        } else {
+                            // Front: no article, no hint — guess first.
                             Text(w.word).font(currentUI.font(34, .heavy))
                             Text(w.article == nil ? "Nghĩa là gì nhỉ?" : "der, die hay das? Nghĩa là gì?")
                                 .font(currentUI.font(12)).foregroundStyle(t.subtext)
@@ -448,15 +471,19 @@ struct ReviewView: View {
                 }
                 .frame(width: 380, height: 240)
                 .rotation3DEffect(.degrees(flipped ? 180 : 0), axis: (x: 0, y: 1, z: 0))
-                .onTapGesture {
-                    withAnimation(.spring(duration: 0.45)) { flipped.toggle() }
-                    if flipped { Speaker.shared.speak(w.display) }
-                }
-                Text("Bấm vào thẻ để lật").font(currentUI.font(11)).foregroundStyle(t.subtext)
+                .onTapGesture { flip(w) }
                 HStack(spacing: 12) {
                     Button("🔊 Nghe") { Speaker.shared.speak(w.display) }
-                    Button("Thẻ tiếp ➜") { next(); streak += 1 }.buttonStyle(.borderedProminent)
+                    if flipped {
+                        Button("✗ Chưa nhớ") { rate(w, false) }
+                        Button("✓ Nhớ rồi") { rate(w, true) }.buttonStyle(.borderedProminent)
+                    } else {
+                        Button("Lật thẻ") { flip(w) }.buttonStyle(.borderedProminent)
+                    }
                 }
+                Text(flipped ? "„Nhớ rồi“ → gặp lại sau 1, 2, 4, 8… ngày. „Chưa nhớ“ → ôn lại hôm nay."
+                             : "Bấm vào thẻ để lật")
+                    .font(currentUI.font(11)).foregroundStyle(t.subtext)
                 Spacer()
             }
         }
@@ -464,9 +491,22 @@ struct ReviewView: View {
         .onAppear { if current == nil { next() } }
     }
 
+    private func flip(_ w: SavedWord) {
+        withAnimation(.spring(duration: 0.45)) { flipped.toggle() }
+        if flipped { Speaker.shared.speak(w.display) }
+    }
+
+    private func rate(_ w: SavedWord, _ remembered: Bool) {
+        vocab.rate(w, remembered: remembered)
+        reviewed += 1
+        next()
+    }
+
+    /// Due cards first (spaced repetition), otherwise any card.
     private func next() {
         flipped = false
-        let pool = vocab.words.filter { $0 != current }
+        let due = vocab.words.filter { $0.isDue && $0.id != current?.id }
+        let pool = due.isEmpty ? vocab.words.filter { $0.id != current?.id } : due
         current = pool.randomElement() ?? vocab.words.first
     }
 }

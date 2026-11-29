@@ -2,6 +2,9 @@ import AppKit
 import SwiftUI
 
 PixelFonts.register()
+if CommandLine.arguments.contains(where: { ["--preview", "--preview-settings", "--lookup", "--is-german", "--doctor"].contains($0) }) {
+    AppSettings.persist = false
+}
 
 // Debug: `Vorleser --lookup Haus ging schön` prints parsed dictionary info and exits.
 if let i = CommandLine.arguments.firstIndex(of: "--lookup") {
@@ -27,7 +30,11 @@ if CommandLine.arguments.contains("--doctor") {
 
 // Debug: `Vorleser --is-german "text" …` prints whether auto mode would pop up.
 if let i = CommandLine.arguments.firstIndex(of: "--is-german") {
-    for t in CommandLine.arguments[(i + 1)...] { print(SelectionReader.looksGerman(t) ? "DE " : "-- ", t) }
+    // Same pipeline as auto mode: normalize first (drops URLs, numbers, emoji), then the language check.
+    for t in CommandLine.arguments[(i + 1)...] {
+        let ok = SelectionReader.normalize(t).map(SelectionReader.looksGerman) ?? false
+        print(ok ? "DE " : "-- ", t)
+    }
     exit(0)
 }
 

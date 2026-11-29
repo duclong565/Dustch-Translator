@@ -18,6 +18,9 @@ struct WordInfo: Equatable {
     var examples: [String] = []
     var english: [String] = []
     var vietnamese: [String] = []
+    var isProperNoun = false
+    /// Compound split when the whole word has no entry: ["Krankenversicherung", "Karte"].
+    var compoundParts: [String] = []
 
     var articles: [String] {
         genders.map { ["m": "der", "f": "die", "n": "das"][$0] ?? "" }.filter { !$0.isEmpty }
@@ -63,8 +66,10 @@ enum Wiktionary {
             for block in blocks(of: section).prefix(6) {
                 if isInflected(block) {
                     // Other spellings only add real entries (gehen for "Gehen"), not obscure inflections
-                    // ("Heiße" → das Heiße) — unless the exact spelling has no page at all.
-                    if n > 0 && exactFound { continue }
+                    // ("Heiße" → das Heiße) — unless the exact spelling has no page at all, or this is the
+                    // lowercase spelling of a capitalised word: "Mach" at the start of a sentence is "mach" → machen.
+                    let lowercaseOfCapitalised = title == low && word != low
+                    if n > 0 && exactFound && !lowercaseOfCapitalised { continue }
                     let joined = block.joined(separator: "\n")
                     guard let base = firstMatch(#"\{\{Grundformverweis[^|]*\|([^}|]+)"#, in: joined) else { continue }
                     jobs.append(.link(base: base, kind: pos(of: block), notes: notes(block),
@@ -107,9 +112,69 @@ enum Wiktionary {
                 merged.append(e)
             }
         }
-        let result = Array(merged.prefix(5))
+        let result = Array(rank(merged, word: word).prefix(5))
         if !networkFailed { await store.setResult(result, for: word) }
         return LookupResult(entries: result, networkFailed: networkFailed && result.isEmpty)
+    }
+
+    // MARK: Ranking (no frequency list, so: cheap signals of "rare" vs "what a learner means")
+
+    private static let properNouns: Set<String> = ["Nachname", "Vorname", "Familienname", "Toponym", "Eigenname", "Ortsname"]
+    private static let technical = ["Physik", "Chemie", "Weinbau", "Geologie", "Technik", "Fachsprache", "fachsprachlich",
+                                    "Medizin", "Biologie", "Botanik", "Zoologie", "Bergbau", "Jägersprache", "Seemannssprache",
+                                    "Mathematik", "Astronomie", "Militär", "Heraldik", "Informatik", "Linguistik",
+                                    "veraltet", "selten", "kurz für", "Abkürzung"]
+
+    static func rank(_ entries: [WordInfo], word: String) -> [WordInfo] {
+        func proper(_ e: WordInfo) -> Bool { e.isProperNoun || properNouns.contains(e.partOfSpeech ?? "") }
+        let hasCommon = entries.contains { !proper($0) }
+        let list = hasCommon ? entries.filter { !proper($0) } : entries
+        func score(_ e: WordInfo, _ i: Int) -> Int {
+            var s = -i // page order breaks ties
+            let notes = e.inflectionNotes
+            if !notes.isEmpty, notes.allSatisfy({ $0.contains("Imperativ") }) { s -= 6 } // haus → hausen
+            if !notes.isEmpty, notes.allSatisfy({ $0.hasPrefix("Genitiv") }) { s -= 6 }  // Haus → Hau
+            if notes.contains(where: { $0.contains("Komparativ") || $0.contains("Superlativ") }) { s += 6 } // besser → gut
+            if let m = e.meanings.first, m.hasPrefix("("), let close = m.firstIndex(of: ")"),
+               technical.contains(where: { m[..<close].contains($0) }) { s -= 5 } // Mach (Physik)
+            return s
+        }
+        return list.enumerated().map { ($0.element, score($0.element, $0.offset)) }
+            .sorted { $0.1 > $1.1 }.map(\.0)
+    }
+
+    /// "Krankenversicherungskarte" has no page → find the longest known noun at the end ("Karte")
+    /// and the known word before it ("Krankenversicherung", dropping the linking -s-).
+    static func splitCompound(_ word: String) async -> WordInfo? {
+        guard word.count >= 8, !word.contains(" "), word.first?.isUppercase == true else { return nil }
+        let chars = Array(word)
+        var heads: [String] = []
+        for len in stride(from: chars.count - 3, through: 3, by: -1) {
+            let suf = String(chars[(chars.count - len)...])
+            heads.append(suf.prefix(1).uppercased() + suf.dropFirst())
+        }
+        heads = Array(heads.prefix(26)) // all plausible heads; fetched in parallel, cached on disk afterwards
+        for (h, page) in zip(heads, await fetchMany(heads)) {
+            guard case .page(let text) = page, let sec = germanSection(text),
+                  let block = blocks(of: sec).first(where: { !isInflected($0) && pos(of: $0) == "Substantiv" }) else { continue }
+            let head = parse(block, title: h)
+            let rawPrefix = String(word.dropLast(h.count))
+            // Linking elements: Versicherung·s·karte, Straße·n·bahn, Kind·er·garten
+            var options = [rawPrefix]
+            for fuge in ["s", "es", "n", "en", "er", "e"] where rawPrefix.hasSuffix(fuge) && rawPrefix.count > fuge.count + 2 {
+                options.append(String(rawPrefix.dropLast(fuge.count)))
+            }
+            let prefixPages = await fetchMany(options)
+            let known = zip(options, prefixPages).first { if case .page(let t) = $0.1, germanSection(t) != nil { return true }; return false }?.0
+            var info = WordInfo(lemma: word, queried: word)
+            info.partOfSpeech = "Substantiv"
+            info.genders = head.genders
+            if let pl = head.plural { info.plural = rawPrefix + pl.lowercased() }
+            info.compoundParts = [known ?? rawPrefix, head.lemma]
+            info.meanings = head.meanings.prefix(2).map { "\(head.lemma): \($0)" }
+            return info
+        }
+        return nil
     }
 
     /// First reading only (debug CLI).
@@ -179,9 +244,22 @@ enum Wiktionary {
                 .replacingOccurrences(of: "Aktiv ", with: "")
                 .replacingOccurrences(of: #"\s*des (Verbs|Substantivs|Adjektivs|Pronomens|Artikels|Numerales)\b.*$"#, with: "", options: .regularExpression)
                 .trimmingCharacters(in: .whitespaces)
-            if !n.isEmpty, !out.contains(n) { out.append(n) }
+            let plain = simplifyNote(n)
+            if !plain.isEmpty, !out.contains(plain) { out.append(plain) }
         }
         return out
+    }
+
+    /// "Genitiv Singular Maskulinum der starken Flexion des Positivs" → "Genitiv Singular Maskulinum",
+    /// "Prädikative und adverbielle Form des Komparativs" → "Komparativ".
+    static func simplifyNote(_ n: String) -> String {
+        if n.contains("Komparativ") { return "Komparativ" }
+        if n.contains("Superlativ") { return "Superlativ" }
+        return n
+            .replacingOccurrences(of: #"\s*der (starken|schwachen|gemischten) (Flexion|Deklination).*$"#, with: "", options: .regularExpression)
+            .replacingOccurrences(of: #"\s*des Positivs.*$"#, with: "", options: .regularExpression)
+            .replacingOccurrences(of: #"\s*\([^)]*\)\s*$"#, with: "", options: .regularExpression)
+            .trimmingCharacters(in: .whitespaces)
     }
 
     /// Parse one lemma block.
@@ -189,6 +267,8 @@ enum Wiktionary {
         var info = WordInfo(lemma: title, queried: title)
         let header = block[0]
         info.partOfSpeech = firstMatch(#"\{\{Wortart\|([^|}]+)"#, in: header)
+        // "Substantiv, {{mf}}, {{Wortart|Nachname}}" → a surname, not a noun a learner wants.
+        info.isProperNoun = properNouns.contains { header.contains("Wortart|\($0)") }
 
         // Genders from header ({{m}}, {{f}}, {{n}})
         for g in ["m", "f", "n"] where header.contains("{{\(g)}}") { info.genders.append(g) }
@@ -223,11 +303,15 @@ enum Wiktionary {
             .filter { !$0.isEmpty }
             .prefix(5).map { $0 }
 
-        info.examples = subsection("Beispiele", in: block)
-            .map { clean(stripNumber($0)) }
-            .filter { !$0.isEmpty && $0.count <= 140 }
-            .sorted { $0.count < $1.count }
-            .prefix(3).map { $0 }
+        // Prefer examples for meanings [1]/[2] so they match what's shown first.
+        let exampleLines = subsection("Beispiele", in: block)
+        let early = exampleLines.filter { $0.range(of: #"^:+\s*\[(1|2)[\]a-z,–-]"#, options: .regularExpression) != nil }
+        func tidy(_ lines: [String]) -> [String] {
+            lines.map { clean(stripNumber($0)) }.filter { !$0.isEmpty && $0.count <= 140 }.sorted { $0.count < $1.count }
+        }
+        var ex = tidy(early)
+        for e in tidy(exampleLines) where !ex.contains(e) { ex.append(e) }
+        info.examples = Array(ex.prefix(3))
 
         info.english = translations("en", in: block)
         info.vietnamese = translations("vi", in: block)
@@ -283,14 +367,26 @@ enum Wiktionary {
         t = t.replacingOccurrences(of: #"<[^>]+>"#, with: "", options: .regularExpression)
         // {{K|ugs.|…}} → (ugs.)
         t = replace(#"\{\{K\|([^}]*)\}\}"#, in: t) { groups in
-            let parts = groups[1].split(separator: "|").filter { !$0.contains("=") }
-            return "(" + parts.joined(separator: ", ") + ")"
+            let inner = groups[1].replacingOccurrences(of: #"\[\[(?:[^\]|]*\|)?([^\]]*)\]\]"#, with: "$1", options: .regularExpression)
+            let all = inner.split(separator: "|").map {
+                $0.replacingOccurrences(of: "[[", with: "").replacingOccurrences(of: "]]", with: "")
+            }
+            var parts = all.filter { !$0.contains("=") }
+            // Named params: ft= is free text; Prä=/Kas= mean "+ preposition + case".
+            let named = Dictionary(all.compactMap { p -> (String, String)? in
+                guard let eq = p.firstIndex(of: "=") else { return nil }
+                return (String(p[..<eq]), String(p[p.index(after: eq)...]))
+            }, uniquingKeysWith: { a, _ in a })
+            if let ft = named["ft"], !ft.isEmpty { parts.append(ft) }
+            else if let pr = named["Prä"], let kas = named["Kas"] { parts.append("\(pr) + \(kas)") }
+            return parts.isEmpty ? "" : "(" + parts.joined(separator: ", ") + ")"
         }
         t = replace(#"\{\{Ü\|[^|}]*\|([^}|]*)[^}]*\}\}"#, in: t) { $0[1] }
         for _ in 0..<3 {
             t = t.replacingOccurrences(of: #"\{\{[^{}]*\}\}"#, with: "", options: .regularExpression)
         }
         t = t.replacingOccurrences(of: #"\[\[(?:[^\]|]*\|)?([^\]]*)\]\]"#, with: "$1", options: .regularExpression)
+        t = t.replacingOccurrences(of: "[[", with: "").replacingOccurrences(of: "]]", with: "")
         t = t.replacingOccurrences(of: "'''", with: "")
         t = t.replacingOccurrences(of: "''", with: "")
         t = t.replacingOccurrences(of: "&nbsp;", with: " ")
@@ -386,9 +482,30 @@ extension WordInfo {
             "süddt.": ("Nam Đức", "S. Germany"), "norddt.": ("Bắc Đức", "N. Germany"),
             "allgemein": ("chung", "general"), "Plural": ("số nhiều", "plural"), "selten": ("hiếm", "rare"),
             "unpersönlich": ("vô nhân xưng", "impersonal"), "Hilfsverb": ("trợ động từ", "auxiliary"),
+            "veraltete Bedeutung": ("nghĩa cổ", "archaic"),
+            "Physik": ("vật lý", "physics"), "Chemie": ("hoá học", "chemistry"), "kurz für": ("viết tắt", "short for"),
+            "Weinbau": ("làm rượu vang", "winemaking"), "Geologie": ("địa chất", "geology"), "Technik": ("kỹ thuật", "technology"),
+            "Biologie": ("sinh học", "biology"), "Botanik": ("thực vật", "botany"), "Zoologie": ("động vật", "zoology"),
+            "Mathematik": ("toán", "maths"), "Musik": ("âm nhạc", "music"), "Militär": ("quân sự", "military"),
+            "Religion": ("tôn giáo", "religion"), "Wirtschaft": ("kinh tế", "economics"), "Politik": ("chính trị", "politics"),
+            "Gastronomie": ("ẩm thực", "food"), "Informatik": ("tin học", "computing"), "Seefahrt": ("hàng hải", "nautical"),
+            "Jägersprache": ("thợ săn", "hunting"), "Bergbau": ("khai mỏ", "mining"), "Astronomie": ("thiên văn", "astronomy"),
+            "Kindersprache": ("trẻ em", "child speech"), "Jugendsprache": ("giới trẻ", "youth slang"),
+            "landschaftlich": ("vùng miền", "regional"), "süddeutsch": ("Nam Đức", "S. German"), "norddeutsch": ("Bắc Đức", "N. German"),
+            "Singular": ("số ít", "singular"), "kein Plural": ("không có số nhiều", "no plural"), "meist": ("thường", "usually"),
+            "auch": ("cũng", "also"), "mit Dativ": ("+ Dativ", "+ dative"), "mit Akkusativ": ("+ Akkusativ", "+ accusative"),
+            "sein": ("Perfekt với sein", "perfect with sein"), "haben": ("Perfekt với haben", "perfect with haben"),
+            "Deutschland": ("Đức", "Germany"), "Österreich": ("Áo", "Austria"), "Schweiz": ("Thụy Sĩ", "Switzerland"),
         ]
         guard let m = map[l] else { return l }
         return target == .vi ? m.vi : m.en
+    }
+
+    /// Unknown short abbreviations ("Bedva.") and long junk mean nothing to a learner — hide them.
+    static func showLabel(_ l: String) -> Bool {
+        if labelName(l, target: .vi) != l { return true }
+        if l.hasSuffix(".") && l.count <= 8 { return false }
+        return l.count <= 24
     }
 }
 
@@ -403,6 +520,8 @@ extension WordInfo {
                 .replacingOccurrences(of: "3st person", with: "3rd person")
         }
         let terms: [(String, String, String)] = [
+            ("Konjunktiv Präteritum", "giả định II", "subjunctive II"), ("Konjunktiv Präsens", "giả định I", "subjunctive I"),
+            ("Maskulinum", "giống đực", "masculine"), ("Femininum", "giống cái", "feminine"),
             ("Konjunktiv II", "giả định II", "subjunctive II"), ("Konjunktiv I", "giả định I", "subjunctive I"),
             ("Partizip II", "phân từ II", "past participle"), ("Partizip I", "phân từ I", "present participle"),
             ("Singular", "số ít", "singular"), ("Plural", "số nhiều", "plural"),

@@ -46,18 +46,22 @@ final class AppSettings: ObservableObject {
     static let shared = AppSettings()
     private let d = UserDefaults.standard
 
-    @Published var mode: TriggerMode { didSet { d.set(mode.rawValue, forKey: "mode") } }
-    @Published var autoSpeak: Bool { didSet { d.set(autoSpeak, forKey: "autoSpeak") } }
-    @Published var paused: Bool { didSet { d.set(paused, forKey: "paused") } }
-    @Published var voiceEngine: VoiceEngine { didSet { d.set(voiceEngine.rawValue, forKey: "voiceEngine") } }
-    @Published var appleVoiceID: String { didSet { d.set(appleVoiceID, forKey: "appleVoiceID") } }
+    @Published var mode: TriggerMode { didSet { save(mode.rawValue, forKey: "mode") } }
+    @Published var autoSpeak: Bool { didSet { save(autoSpeak, forKey: "autoSpeak") } }
+    @Published var paused: Bool { didSet { save(paused, forKey: "paused") } }
+    @Published var voiceEngine: VoiceEngine { didSet { save(voiceEngine.rawValue, forKey: "voiceEngine") } }
+    @Published var appleVoiceID: String { didSet { save(appleVoiceID, forKey: "appleVoiceID") } }
     /// AVSpeechUtterance rate (0...1, default 0.5)
-    @Published var rate: Double { didSet { d.set(rate, forKey: "rate") } }
-    @Published var target: TargetLang { didSet { d.set(target.rawValue, forKey: "target") } }
-    @Published var theme: ThemeChoice { didSet { d.set(theme.rawValue, forKey: "theme") } }
-    @Published var copyFallback: Bool { didSet { d.set(copyFallback, forKey: "copyFallback") } }
-    @Published var onboarded: Bool { didSet { d.set(onboarded, forKey: "onboarded") } }
-    @Published var germanOnly: Bool { didSet { d.set(germanOnly, forKey: "germanOnly") } }
+    @Published var rate: Double { didSet { save(rate, forKey: "rate") } }
+    @Published var target: TargetLang { didSet { save(target.rawValue, forKey: "target") } }
+    @Published var theme: ThemeChoice { didSet { save(theme.rawValue, forKey: "theme") } }
+    @Published var copyFallback: Bool { didSet { save(copyFallback, forKey: "copyFallback") } }
+    @Published var onboarded: Bool { didSet { save(onboarded, forKey: "onboarded") } }
+    @Published var germanOnly: Bool { didSet { save(germanOnly, forKey: "germanOnly") } }
+
+    /// Debug renders (--preview …) change the theme/target in memory only.
+    static var persist = true
+    private func save(_ value: Any?, forKey key: String) { if Self.persist { d.set(value, forKey: key) } }
 
     private init() {
         mode = TriggerMode(rawValue: d.string(forKey: "mode") ?? "") ?? .instant
