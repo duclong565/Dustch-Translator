@@ -154,6 +154,33 @@ enum ContextSense {
         return p
     }
 
+    /// The other direction: the user selected the particle itself ("Ich hole dich um acht [ab].").
+    /// Returns the words that may be its verb, most likely first (V2 position, then imperative V1).
+    static func separableVerbCandidates(particle: String, sentence: String) -> [String] {
+        let p = particle.lowercased()
+        guard separablePrefixes.contains(p) else { return [] }
+        let raw = sentence.split(whereSeparator: { $0.isWhitespace }).map(String.init)
+        let strip = CharacterSet.punctuationCharacters.union(.symbols)
+        func clean(_ s: String) -> String { s.trimmingCharacters(in: strip) }
+        func endsClause(_ s: String) -> Bool { s.last.map { ",.;:!?".contains($0) } ?? false }
+        // The particle must close its clause, otherwise it's a preposition ("Ich warte auf dich").
+        guard let i = raw.indices.first(where: { clean(raw[$0]).lowercased() == p && ($0 == raw.count - 1 || endsClause(raw[$0])) })
+        else { return [] }
+        var start = i
+        while start > 0, !endsClause(raw[start - 1]) { start -= 1 }
+        let clause = raw[start..<i].map(clean).filter { !$0.isEmpty }
+        let skip: Set<String> = ["ich", "du", "er", "sie", "es", "wir", "ihr", "man", "und", "aber", "dann", "denn",
+                                 "oder", "der", "die", "das", "den", "dem", "ein", "eine", "einen", "mich", "dich", "uns"]
+        var order: [String] = []
+        for k in [1, 0, 2] where k < clause.count { order.append(clause[k]) }
+        order += clause
+        var seen = Set<String>()
+        return order.filter { w in
+            let l = w.lowercased()
+            return !skip.contains(l) && (w.first?.isLowercase == true || w == clause.first) && seen.insert(l).inserted
+        }.prefix(3).map { $0 }
+    }
+
     // MARK: Meaning in this sentence — the bracket trick
 
     struct MarkedTranslation {
@@ -189,6 +216,38 @@ enum ContextSense {
             && gloss.rangeOfCharacter(from: .letters) != nil
             && !(target == .vi && gloss.lowercased() == word.lowercased())
         return MarkedTranslation(sentence: plain, gloss: ok ? gloss.prefix(1).lowercased() + gloss.dropFirst() : nil)
+    }
+
+    /// When the bracket trick fails: which of the dictionary's own translations of this reading does the
+    /// translated sentence actually use? ("deadline, period, respite" vs "The deadline for … ends" → "deadline").
+    static func meaningInTranslatedSentence(_ entry: WordInfo, sentence: String, target: TargetLang) async -> String? {
+        var cands = (target == .vi ? entry.vietnamese : entry.english).prefix(10).map { $0 }
+        if target == .vi, !entry.english.isEmpty,
+           let out = await Translator.shared.translateBatch(Array(entry.english.prefix(10)), from: "en", to: "vi") {
+            cands += out
+        }
+        let filler: Set<String> = ["to", "sth", "something", "someone", "somebody", "sb", "oneself", "one's", "a", "an", "the"]
+        func tokens(_ s: String) -> [String] {
+            s.lowercased().split(whereSeparator: { !$0.isLetter && $0 != "'" }).map(String.init)
+        }
+        let sent = tokens(sentence)
+        guard !sent.isEmpty else { return nil }
+        var best: (text: String, len: Int)?
+        for raw in cands {
+            let c = LookupModel.cutHint(raw).trimmingCharacters(in: .whitespaces)
+            let words = tokens(c).filter { !filler.contains($0) }
+            guard !words.isEmpty, words.count <= 4, words.joined().count >= 3 else { continue }
+            let hit: Bool
+            if target == .vi {
+                // Vietnamese syllables only mean something together: require the phrase as written.
+                hit = sent.count >= words.count && (0...(sent.count - words.count)).contains { Array(sent[$0..<($0 + words.count)]) == words }
+            } else {
+                // English phrasal verbs split around the object: "pick you up" still uses "pick up".
+                hit = words.allSatisfy(sent.contains)
+            }
+            if hit, words.count > (best?.len ?? 0) { best = (words.joined(separator: " "), words.count) }
+        }
+        return best?.text
     }
 
     /// Words two translations share ("băng ghế" vs "ghế dài" → 1). Used to pick the reading whose

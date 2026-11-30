@@ -426,8 +426,13 @@ struct ReviewView: View {
     @ObservedObject private var settings = AppSettings.shared
     @State private var current: SavedWord?
     @State private var flipped = false
-    @State private var reviewed = 0
+    /// After the due cards are done, the user may keep going just for fun.
+    @State private var extra = false
+    @AppStorage("reviewDay") private var reviewDay = ""
+    @AppStorage("reviewedToday") private var reviewedStore = 0
     private var t: Theme { settings.palette }
+    private var today: String { Date().formatted(.iso8601.year().month().day()) }
+    private var reviewed: Int { reviewDay == today ? reviewedStore : 0 }
 
     var body: some View {
         VStack(spacing: 16) {
@@ -435,8 +440,11 @@ struct ReviewView: View {
                 Spacer()
                 Text("Lưu vài từ trước rồi mình cùng ôn nha 🐰").foregroundStyle(t.subtext)
                 Spacer()
+            } else if current == nil {
+                doneView
             } else if let w = current {
-                Text("Đã ôn: \(reviewed) 💗   ·   Đến hạn hôm nay: \(vocab.dueCount)")
+                Text(extra ? "Ôn thêm cho vui 🌷   ·   Hôm nay đã ôn: \(reviewed)"
+                           : "Hôm nay đã ôn: \(reviewed) 💗   ·   Còn lại: \(vocab.dueCount)")
                     .font(currentUI.font(12, .bold)).foregroundStyle(t.subtext)
                 ZStack {
                     if t.isPixel {
@@ -456,7 +464,11 @@ struct ReviewView: View {
                             }
                             Text(w.translation).font(currentUI.font(24, .bold)).multilineTextAlignment(.center)
                             if let ipa = w.ipa { Text("[\(ipa)]").font(.system(size: 13)).foregroundStyle(t.subtext) }
-                            if let ex = w.example {
+                            if let sentence = w.sentence {
+                                // Where the word was met — the strongest memory cue.
+                                Text("„" + sentence + "“").italic(!t.isPixel).font(currentUI.font(12)).foregroundStyle(t.subtext)
+                                    .multilineTextAlignment(.center).lineLimit(3)
+                            } else if let ex = w.example {
                                 Text(ex).italic(!t.isPixel).font(currentUI.font(12)).foregroundStyle(t.subtext).multilineTextAlignment(.center)
                             }
                         } else {
@@ -491,6 +503,28 @@ struct ReviewView: View {
         .onAppear { if current == nil { next() } }
     }
 
+    /// The session has an end: all due cards done → celebrate and say when the next ones come.
+    private var doneView: some View {
+        VStack(spacing: 12) {
+            Spacer()
+            if t.isPixel {
+                HStack(spacing: 6) { t.sprite(.heart, scale: 3); t.sprite(.sparkle, scale: 3); t.sprite(.heart, scale: 3) }
+            } else {
+                Text("🎉").font(.system(size: 54))
+            }
+            Text("Xong rồi!").font(currentUI.font(26, .heavy)).foregroundStyle(t.accent)
+            Text(reviewed > 0 ? "Hôm nay bạn đã ôn \(reviewed) từ. Giỏi quá 💗" : "Không có từ nào cần ôn lúc này.")
+                .font(currentUI.font(14, .semibold)).foregroundStyle(t.text)
+            if let nextDue = vocab.words.compactMap(\.due).filter({ $0 > Date() }).min() {
+                Text("Lượt ôn tiếp theo: " + nextDue.formatted(.relative(presentation: .named)))
+                    .font(currentUI.font(12)).foregroundStyle(t.subtext)
+            }
+            Button("Ôn thêm cho vui 🌷") { extra = true; next() }
+                .padding(.top, 6)
+            Spacer()
+        }
+    }
+
     private func flip(_ w: SavedWord) {
         withAnimation(.spring(duration: 0.45)) { flipped.toggle() }
         if flipped { Speaker.shared.speak(w.display) }
@@ -498,16 +532,23 @@ struct ReviewView: View {
 
     private func rate(_ w: SavedWord, _ remembered: Bool) {
         vocab.rate(w, remembered: remembered)
-        reviewed += 1
+        if reviewDay != today { reviewDay = today; reviewedStore = 0 }
+        reviewedStore += 1
         next()
     }
 
-    /// Due cards first (spaced repetition), otherwise any card.
+    /// Due cards first (spaced repetition). When none are left the session ends, unless "extra" practice.
     private func next() {
         flipped = false
-        let due = vocab.words.filter { $0.isDue && $0.id != current?.id }
-        let pool = due.isEmpty ? vocab.words.filter { $0.id != current?.id } : due
-        current = pool.randomElement() ?? vocab.words.first
+        let due = vocab.words.filter(\.isDue)
+        if !due.isEmpty {
+            // Avoid showing the same card twice in a row, unless it's the only one left (just forgotten).
+            current = due.filter { $0.id != current?.id }.randomElement() ?? due.first
+        } else if extra {
+            current = vocab.words.filter { $0.id != current?.id }.randomElement() ?? vocab.words.first
+        } else {
+            current = nil
+        }
     }
 }
 

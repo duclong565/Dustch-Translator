@@ -306,6 +306,24 @@ final class BubbleController {
         DispatchQueue.main.asyncAfter(deadline: .now() + 5, execute: w)
     }
 
+    /// A small explanation instead of silence ("not German?", "nothing selected"), with an optional action.
+    func showHint(_ message: String, button: String? = nil, at p: NSPoint, duration: Double = 3.5,
+                  action: (() -> Void)? = nil) {
+        let view = HintView(message: message, button: button, action: { [weak self] in self?.hide(); action?() })
+        let hosting = FirstMouseHostingView(rootView: view)
+        panel.contentView = hosting
+        panel.hasShadow = !AppSettings.shared.palette.isPixel
+        let size = hosting.fittingSize
+        panel.setFrame(NSRect(x: p.x + 8, y: p.y + 6, width: size.width, height: size.height), display: true)
+        panel.alphaValue = 1
+        panel.orderFrontRegardless()
+        panel.invalidateShadow()
+        hideWork?.cancel()
+        let w = DispatchWorkItem { [weak self] in self?.hide() }
+        hideWork = w
+        DispatchQueue.main.asyncAfter(deadline: .now() + duration, execute: w)
+    }
+
     func hide() {
         hideWork?.cancel()
         panel.orderOut(nil)
@@ -314,5 +332,43 @@ final class BubbleController {
     func handleOutsideClick(_ p: NSPoint) {
         guard panel.isVisible, !panel.frame.contains(p) else { return }
         hide()
+    }
+}
+
+struct HintView: View {
+    let message: String
+    let button: String?
+    let action: () -> Void
+    @ObservedObject private var settings = AppSettings.shared
+
+    var body: some View {
+        let t = settings.palette
+        let ui = UIStyle(pixel: t.isPixel)
+        HStack(spacing: 8) {
+            Text(message)
+                .font(ui.font(12, .semibold))
+                .foregroundStyle(t.text)
+                .fixedSize()
+            if let button {
+                Button(action: action) {
+                    Text(button)
+                        .font(ui.font(11, .bold))
+                        .foregroundStyle(Color.white)
+                        .padding(.horizontal, 8).padding(.vertical, 3)
+                        .themedChip(t, fill: t.accent, stroke: t.isPixel ? t.outline : nil)
+                }
+                .buttonStyle(.plain)
+            }
+        }
+        .padding(.horizontal, 10).padding(.vertical, 6)
+        .background {
+            if t.isPixel {
+                PixelBox(fill: t.card, border: t.outline, px: 2, shadow: true)
+            } else {
+                Capsule().fill(t.bgTop.opacity(settings.theme == .night ? 0.95 : 0.97))
+                    .overlay(Capsule().strokeBorder(t.border, lineWidth: 1))
+            }
+        }
+        .padding(4)
     }
 }

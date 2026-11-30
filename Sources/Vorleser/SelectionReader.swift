@@ -183,7 +183,29 @@ enum SelectionReader {
     }
 
     /// Auto mode only pops up for German-looking text (not Vietnamese chats, English docs or code).
+    /// Abbreviations every German letter/form uses — the file-name and ALL-CAPS rules would drop them.
+    private static let germanAbbreviations: Set<String> = [
+        "z.b", "d.h", "u.a", "usw", "bzw", "ca", "ggf", "evtl", "inkl", "zzgl", "nr", "str", "tel", "abs", "gem",
+        "i.d.r", "u.u", "v.a", "z.t", "s.o", "s.u", "o.ä", "u.ä", "bzgl", "lt", "vgl", "mwst", "ust", "e.v", "gmbh",
+        "ag", "aok", "tk", "iban", "bic", "abh", "kita", "hbf", "bhf", "öpnv", "kfz", "lkw", "pkw", "plz", "bafög",
+        "agb", "dsgvo", "eu", "brd", "ard", "zdf", "db", "vhs", "ihk", "hwk", "azubi", "uni", "wg", "dm", "bab",
+    ]
+
+    /// Texts the user looked up with the hotkey after auto mode skipped them — trust them next time.
+    private static let overridesKey = "alwaysGerman"
+    static func rememberAsGerman(_ t: String) {
+        guard t.split(separator: " ").count <= 4 else { return }
+        var list = UserDefaults.standard.stringArray(forKey: overridesKey) ?? []
+        let l = t.lowercased()
+        guard !list.contains(l) else { return }
+        list.append(l)
+        UserDefaults.standard.set(Array(list.suffix(300)), forKey: overridesKey)
+    }
+
     static func looksGerman(_ t: String) -> Bool {
+        let key = t.lowercased().trimmingCharacters(in: CharacterSet(charactersIn: "."))
+        if germanAbbreviations.contains(key) { return true }
+        if (UserDefaults.standard.stringArray(forKey: overridesKey) ?? []).contains(t.lowercased()) { return true }
         // Code: braces, operators, foo.bar( / foo() calls. Plain prose may have ( ) ; — "der Hund (Hunde)".
         if t.range(of: #"[{}<>=$\\|`]|->|::|&&|\w\.\w+\(|\w\(\)|;$"#, options: .regularExpression) != nil { return false }
         // Single tokens: snake_case, camelCase, @handles, #tags

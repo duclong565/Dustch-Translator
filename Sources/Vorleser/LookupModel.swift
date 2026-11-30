@@ -200,6 +200,23 @@ final class LookupModel: ObservableObject {
                 }
             }
 
+            // The particle itself was selected: "Ich hole dich um acht ab" + "ab" → abholen.
+            if !separable, let sentence {
+                let verbPOS = ["Verb", "Hilfsverb", "Modalverb"]
+                for cand in ContextSense.separableVerbCandidates(particle: term, sentence: sentence) {
+                    guard let verb = await Wiktionary.lookupAll(cand).entries.first(where: { verbPOS.contains($0.partOfSpeech ?? "") })
+                    else { continue }
+                    let compound = term.lowercased() + verb.lemma
+                    if var c = await Wiktionary.lookupAll(compound).entries.first(where: { $0.partOfSpeech == "Verb" }) {
+                        c.queried = term
+                        c.inflectionNotes = ["trennbares Verb: \(cand) … \(term)"]
+                        found.insert(c, at: 0)
+                        separable = true
+                    }
+                    break
+                }
+            }
+
             // Rare links (Haus → Hau genitive, haus → hausen imperative) only add noise — unless the
             // sentence needs them ("Mach … zu" relies on the imperative of machen).
             func only(_ e: WordInfo, _ s: String) -> Bool { !e.inflectionNotes.isEmpty && e.inflectionNotes.allSatisfy { $0.contains(s) } }
@@ -261,6 +278,7 @@ final class LookupModel: ObservableObject {
         let term = ContextSense.dictionaryTerm(t)
         let all = entries
         let separable = separableChosen
+        let sel = selected
         let sources = all.map { Self.hintSource(for: $0, among: all) }
         contextLoading = true
         tasks.append(Task { [weak self] in
@@ -309,14 +327,22 @@ final class LookupModel: ObservableObject {
                 how = .sentence
             }
 
+            // No usable bracket gloss: find which dictionary translation the translated sentence uses.
+            var meaning = marked?.gloss
+            if meaning == nil, let st = marked?.sentence, !all.isEmpty {
+                let entry = all[min(pick ?? sel, all.count - 1)]
+                meaning = await ContextSense.meaningInTranslatedSentence(entry, sentence: st, target: lang)
+                if meaning != nil, all.count == 1 { how = .sentence }
+            }
+
             guard let self, !Task.isCancelled, self.text == t else { return }
             self.contextLoading = false
             if let marked { self.sentenceTranslations[lang] = marked.sentence }
-            if let g = marked?.gloss { self.contextMeanings[lang] = g }
+            if let g = meaning { self.contextMeanings[lang] = g }
             if let cands { self.candidateTranslations[lang] = cands }
             if let idiom { self.idioms[lang] = (idiom, idiomMeaning) }
             let lemma = pick.map { all[$0].lemma } ?? self.info?.lemma ?? term
-            self.contextGlosses[lang] = ContextGloss(lemma: lemma, meaning: marked?.gloss, byAI: how == .ai, index: pick, source: how)
+            self.contextGlosses[lang] = ContextGloss(lemma: lemma, meaning: meaning, byAI: how == .ai, index: pick, source: how)
             if let i = pick, self.entries.indices.contains(i), i != self.selected {
                 self.selected = i
                 self.refreshForSelection()
@@ -349,7 +375,7 @@ final class LookupModel: ObservableObject {
     }
 
     /// "bench (seating …)" → "bench"
-    static func cutHint(_ s: String) -> String {
+    nonisolated static func cutHint(_ s: String) -> String {
         guard let open = s.firstIndex(of: "(") else { return s }
         let head = s[..<open].trimmingCharacters(in: .whitespaces)
         return head.isEmpty ? s : head
@@ -438,12 +464,15 @@ final class LookupModel: ObservableObject {
 
     func savedWord() -> SavedWord {
         let lemma = info?.lemma ?? text
+        // The meaning *in this sentence* first: that's what the user just understood.
+        let inSentence = isWordLike ? (contextMeanings[.vi] ?? contextMeaning) : nil
         let vi = translations[key(.vi, lemma)]?.text ?? contextGlosses[.vi]?.meaning
         return SavedWord(word: lemma,
                          article: info?.articles.first,
-                         translation: vi ?? translation?.text ?? info?.english.joined(separator: ", ") ?? "",
+                         translation: inSentence ?? vi ?? translation?.text ?? info?.english.joined(separator: ", ") ?? "",
                          ipa: info?.ipa,
                          plural: info?.plural,
-                         example: info?.examples.first)
+                         example: info?.examples.first,
+                         sentence: isWordLike ? context : nil)
     }
 }

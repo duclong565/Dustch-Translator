@@ -246,17 +246,12 @@ struct LookupView: View {
                 }
                 if model.contextLoading && model.contextGloss == nil {
                     HStack(spacing: 6) { BouncingHearts(); Text(L("Đang hiểu ngữ cảnh…", "Reading the sentence…")).font(ui.font(11)).foregroundStyle(t.subtext) }
-                } else if let g = model.contextGloss {
+                } else if let g = model.contextGloss, g.lemma.lowercased() != model.text.lowercased() {
+                    // The meaning itself is the big answer in the translation box below.
                     HStack(alignment: .firstTextBaseline, spacing: 4) {
                         Text(model.text).font(ui.font(13, .bold))
-                        if g.lemma.lowercased() != model.text.lowercased() {
-                            Image(systemName: "arrow.right").font(ui.font(9, .bold)).foregroundStyle(t.accent)
-                            Text(g.lemma).font(ui.font(13, .bold)).foregroundStyle(t.accent)
-                        }
-                        if let m = model.contextMeaning {
-                            Text("· " + m).font(ui.font(13, .semibold))
-                                .fixedSize(horizontal: false, vertical: true)
-                        }
+                        Image(systemName: "arrow.right").font(ui.font(9, .bold)).foregroundStyle(t.accent)
+                        Text(g.lemma).font(ui.font(13, .bold)).foregroundStyle(t.accent)
                     }
                 }
             }
@@ -337,6 +332,9 @@ struct LookupView: View {
 
     // MARK: Translation
 
+    /// The word's meaning in the selected sentence — the main answer whenever we have one.
+    private var inSentence: String? { model.isWordLike ? model.contextMeaning : nil }
+
     private var translationCard: some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack(spacing: 5) {
@@ -364,8 +362,11 @@ struct LookupView: View {
                 }
                 .buttonStyle(.plain)
             }
-            if model.context != nil, model.isWordLike, model.translation != nil {
-                // The context card above has the meaning *in this sentence*; this box is the word in general.
+            if inSentence != nil {
+                Text(L("Nghĩa trong câu này", "Meaning in this sentence"))
+                    .font(ui.font(10, .semibold))
+                    .foregroundStyle(t.subtext)
+            } else if model.context != nil, model.isWordLike, model.translation != nil {
                 Text(L("Nghĩa chung của từ", "General meaning"))
                     .font(ui.font(10, .semibold))
                     .foregroundStyle(t.subtext)
@@ -377,16 +378,27 @@ struct LookupView: View {
             HStack(alignment: .top, spacing: 6) {
                 if model.translating {
                     HStack(spacing: 6) { BouncingHearts(); Text(L("Đang dịch…", "Translating…")).font(ui.font(12)).foregroundStyle(t.subtext) }
-                } else if let tr = model.translation {
-                    Text(tr.text)
-                        .font(ui.font(16, .semibold))
-                        .textSelection(.enabled)
-                        .fixedSize(horizontal: false, vertical: true)
+                } else if let main = inSentence ?? model.translation?.text {
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text(main)
+                            .font(ui.font(16, .semibold))
+                            .textSelection(.enabled)
+                            .fixedSize(horizontal: false, vertical: true)
+                        // One clear answer on top; the word's general meaning stays as a small footnote.
+                        if inSentence != nil, let general = model.translation?.text,
+                           general.lowercased() != main.lowercased() {
+                            Text(L("Nghĩa chung: ", "In general: ") + general)
+                                .font(ui.font(11))
+                                .foregroundStyle(t.subtext)
+                                .textSelection(.enabled)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
+                    }
                     Spacer(minLength: 0)
                     // Hear the translation too (vi-VN / en-US voice).
                     let lang = settings.target == .vi ? "vi-VN" : "en-US"
-                    Button { speaker.toggle(tr.text, lang: lang) } label: {
-                        smallIcon(speaker.speakingText == tr.text ? "speaker.wave.2.fill" : "speaker.wave.1", color: t.subtext)
+                    Button { speaker.toggle(main, lang: lang) } label: {
+                        smallIcon(speaker.speakingText == main ? "speaker.wave.2.fill" : "speaker.wave.1", color: t.subtext)
                     }
                     .buttonStyle(.plain)
                     .help("Nghe bản dịch")

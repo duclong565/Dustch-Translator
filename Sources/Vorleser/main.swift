@@ -2,7 +2,7 @@ import AppKit
 import SwiftUI
 
 PixelFonts.register()
-if CommandLine.arguments.contains(where: { ["--preview", "--preview-settings", "--lookup", "--is-german", "--doctor", "--probe-ax"].contains($0) }) {
+if CommandLine.arguments.contains(where: { ["--preview", "--preview-settings", "--lookup", "--is-german", "--doctor", "--probe-ax", "--marked"].contains($0) }) {
     AppSettings.persist = false
 }
 
@@ -29,6 +29,22 @@ if CommandLine.arguments.contains("--doctor") {
 }
 
 // Debug: `Vorleser --is-german "text" …` prints whether auto mode would pop up.
+// Debug: `Vorleser --marked Wort "Satz mit Wort." [en]` shows the sentence translation and the bracket gloss.
+if let i = CommandLine.arguments.firstIndex(of: "--marked"), i + 2 < CommandLine.arguments.count {
+    let a = CommandLine.arguments
+    let lang: TargetLang = a.count > i + 3 && a[i + 3] == "en" ? .en : .vi
+    Task {
+        let m = await ContextSense.translateMarked(word: a[i + 1], sentence: a[i + 2], target: lang)
+        print("sentence:", m?.sentence ?? "nil")
+        print("gloss:", m?.gloss ?? "nil")
+        let marked = a[i + 2].replacingOccurrences(of: a[i + 1], with: "[" + a[i + 1] + "]")
+        let raw = await Translator.shared.translate(marked, to: lang.rawValue)
+        print("raw marked:", raw?.text ?? "nil", "via", raw?.source ?? "?")
+        exit(0)
+    }
+    RunLoop.main.run()
+}
+
 // Debug: `Vorleser --probe-ax <pid>` reads that app's selection + surrounding sentence via AX.
 if let i = CommandLine.arguments.firstIndex(of: "--probe-ax"), i + 1 < CommandLine.arguments.count,
    let pid = pid_t(CommandLine.arguments[i + 1]) {

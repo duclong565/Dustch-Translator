@@ -18,6 +18,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private var lastText = ""
     private var lastTime = Date.distantPast
     private var cancellables = Set<AnyCancellable>()
+    /// Last selection auto mode skipped as "not German" — offered in the menu so a skip is never a mystery.
+    private var lastSkipped: (text: String, context: String?, point: NSPoint, at: Date)?
+    private var lastSkipHint = Date.distantPast
+    private var dueTimer: Timer?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         vlog.notice("launch: trusted=\(SelectionReader.isTrusted, privacy: .public) mode=\(self.settings.mode.rawValue, privacy: .public) paused=\(self.settings.paused, privacy: .public)")
@@ -68,6 +72,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         settings.objectWillChange.sink { [weak self] _ in
             DispatchQueue.main.async { self?.updateStatusIcon() }
         }.store(in: &cancellables)
+        // Cards due for review show as a small number next to the menu bar icon.
+        VocabStore.shared.$words.sink { [weak self] _ in
+            DispatchQueue.main.async { self?.updateStatusIcon() }
+        }.store(in: &cancellables)
+        dueTimer = Timer.scheduledTimer(withTimeInterval: 1800, repeats: true) { [weak self] _ in
+            MainActor.assumeIsolated { self?.updateStatusIcon() }
+        }
 
         if !settings.onboarded || !SelectionReader.isTrusted {
             settings.onboarded = true
@@ -91,6 +102,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             if text == self.lastText, !multiClick, Date().timeIntervalSince(self.lastTime) < 5 { return }
             if self.settings.germanOnly, !SelectionReader.looksGerman(text) {
                 vlog.notice("auto: skipped non-German selection len=\(text.count, privacy: .public)")
+                self.noteSkipped(text, context: around, at: p)
                 return
             }
             switch self.settings.mode {
@@ -115,11 +127,55 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             guard let self else { return }
             guard let raw, let text = SelectionReader.normalize(raw) else {
                 vlog.notice("hotkey: no usable selection (raw len=\(raw?.count ?? -1, privacy: .public))")
-                NSSound.beep()
+                // Explain instead of a bare beep.
+                if !SelectionReader.isTrusted {
+                    self.bubble.showHint("🔒 Vorleser chưa có quyền Trợ năng", button: "Sửa", at: p, duration: 6) { [weak self] in
+                        self?.openSettings(tab: .settings)
+                    }
+                } else {
+                    self.bubble.showHint("🙈 Chưa thấy chữ nào được bôi đen", at: p)
+                }
                 return
             }
+            // Looked up right after auto mode skipped it → the filter was wrong; trust this text next time.
+            if let s = self.lastSkipped, s.text == text { SelectionReader.rememberAsGerman(text); self.lastSkipped = nil }
             self.present(text, context: around, at: p, speak: speak)
         }
+    }
+
+    /// Auto mode skipped a selection: blink the menu bar icon, and (sparingly) say so with a "look it up" button.
+    private func noteSkipped(_ text: String, context: String?, at p: NSPoint) {
+        lastSkipped = (text, context, p, Date())
+        blinkStatusIcon()
+        let shown = UserDefaults.standard.integer(forKey: "skipHintsShown")
+        guard shown < 12, Date().timeIntervalSince(lastSkipHint) > 60 else { return }
+        lastSkipHint = Date()
+        UserDefaults.standard.set(shown + 1, forKey: "skipHintsShown")
+        bubble.showHint("🙈 Hình như không phải tiếng Đức", button: "Tra luôn", at: p) { [weak self] in
+            self?.lookUpSkipped()
+        }
+    }
+
+    private func lookUpSkipped() {
+        guard let s = lastSkipped else { return }
+        SelectionReader.rememberAsGerman(s.text)
+        lastSkipped = nil
+        present(s.text, context: s.context, at: s.point, speak: settings.autoSpeak)
+    }
+
+    @objc private func menuLookUpSkipped() { lookUpSkipped() }
+
+    private func blinkStatusIcon() {
+        guard let button = statusItem.button else { return }
+        NSAnimationContext.runAnimationGroup({ ctx in
+            ctx.duration = 0.18
+            button.animator().alphaValue = 0.25
+        }, completionHandler: {
+            NSAnimationContext.runAnimationGroup { ctx in
+                ctx.duration = 0.25
+                button.animator().alphaValue = 1
+            }
+        })
     }
 
     /// Debug hook: `Vorleser --demo "Text"` opens the panel mid-screen after launch.
@@ -154,6 +210,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     }
 
     private func updateStatusIcon() {
+        let due = VocabStore.shared.dueCount
+        statusItem.button?.imagePosition = .imageLeading
+        statusItem.button?.title = due > 0 ? "\(due)" : ""
+        statusItem.button?.font = .monospacedDigitSystemFont(ofSize: 11, weight: .semibold)
         if settings.palette.isPixel, !settings.paused, let img = NSImage.pixelHeart(settings.palette) {
             img.isTemplate = false
             statusItem.button?.image = img
@@ -175,6 +235,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         let title = NSMenuItem(title: "🌸 Vorleser \(Updater.version)", action: nil, keyEquivalent: "")
         title.isEnabled = false
         menu.addItem(title)
+        if let s = lastSkipped, Date().timeIntervalSince(s.at) < 600 {
+            let shown = s.text.count > 28 ? String(s.text.prefix(28)) + "…" : s.text
+            let it = NSMenuItem(title: "🙈 Vừa bỏ qua „\(shown)“ — Tra", action: #selector(menuLookUpSkipped), keyEquivalent: "")
+            it.toolTip = "Bị bỏ qua vì trông không giống tiếng Đức. Bấm để tra; lần sau Vorleser sẽ nhớ."
+            it.target = self
+            menu.addItem(it)
+        }
         menu.addItem(.separator())
 
         let lookup = NSMenuItem(title: "Tra chữ đang bôi đen", action: #selector(menuLookup), keyEquivalent: "d")
@@ -240,7 +307,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         menu.addItem(recent)
 
         menu.addItem(.separator())
-        for (title, tab, key) in [("Sổ từ 💗", SettingsTab.words, "w"), ("Ôn tập 🃏", .review, "r"), ("Cài đặt…", .settings, ",")] {
+        let due = VocabStore.shared.dueCount
+        let reviewTitle = due > 0 ? "Ôn tập 🃏 — \(due) từ đến hạn" : "Ôn tập 🃏"
+        for (title, tab, key) in [("Sổ từ 💗", SettingsTab.words, "w"), (reviewTitle, .review, "r"), ("Cài đặt…", .settings, ",")] {
             let it = NSMenuItem(title: title, action: #selector(openTab(_:)), keyEquivalent: key)
             it.representedObject = tab.rawValue
             it.target = self

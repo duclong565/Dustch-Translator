@@ -10,6 +10,8 @@ struct SavedWord: Codable, Identifiable, Equatable {
     var ipa: String?
     var plural: String?
     var example: String?
+    /// The sentence the word was met in — recall is much better with the original context.
+    var sentence: String?
     var date = Date()
     /// Leitner box (0 = new/forgotten) and next review date — optional so older word lists still load.
     var box: Int?
@@ -83,7 +85,9 @@ final class VocabStore: ObservableObject {
             var back = w.translation
             if let p = w.plural { back += "<br>Pl. \(p)" }
             if let ipa = w.ipa { back += "<br>[\(ipa)]" }
-            if let ex = w.example { back += "<br><i>\(ex)</i>" }
+            if let s = w.sentence {
+                back += "<br><br>„" + s.replacingOccurrences(of: w.word, with: "<b>\(w.word)</b>") + "“"
+            } else if let ex = w.example { back += "<br><i>\(ex)</i>" }
             lines.append(q(w.display) + ";" + q(back))
         }
         try? lines.joined(separator: "\n").write(to: dest, atomically: true, encoding: .utf8)
