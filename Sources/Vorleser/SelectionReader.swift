@@ -41,7 +41,10 @@ enum SelectionReader {
     static func readViaAX() -> (String, String?)? {
         guard let app = NSWorkspace.shared.frontmostApplication,
               app.processIdentifier != ProcessInfo.processInfo.processIdentifier else { return nil }
-        let pid = app.processIdentifier
+        return readViaAX(pid: app.processIdentifier)
+    }
+
+    static func readViaAX(pid: pid_t) -> (String, String?)? {
         let appEl = AXUIElementCreateApplication(pid)
         if !enabledPIDs.contains(pid) {
             // Chromium/Electron only expose their AX tree when asked.
@@ -51,13 +54,43 @@ enum SelectionReader {
         var focused: CFTypeRef?
         guard AXUIElementCopyAttributeValue(appEl, kAXFocusedUIElementAttribute as CFString, &focused) == .success,
               let f = focused, CFGetTypeID(f) == AXUIElementGetTypeID() else { return nil }
-        let el = f as! AXUIElement
+        // Chromium browsers (Dia, Arc, Chrome…) often focus a child group whose selection is empty;
+        // the selection lives on an ancestor, up to the web area.
+        var el = f as! AXUIElement
+        for _ in 0..<16 {
+            if let s = selectedText(el) {
+                // Only words/short phrases need context (to pick the right meaning).
+                let wordLike = s.split(whereSeparator: { $0.isWhitespace }).count <= 3
+                return (s, wordLike ? surroundingText(el, selected: s) : nil)
+            }
+            var parent: CFTypeRef?
+            guard role(el) != "AXWebArea",
+                  AXUIElementCopyAttributeValue(el, kAXParentAttribute as CFString, &parent) == .success,
+                  let parent, CFGetTypeID(parent) == AXUIElementGetTypeID() else { break }
+            el = parent as! AXUIElement
+        }
+        return nil
+    }
+
+    private static func role(_ el: AXUIElement) -> String? {
+        var v: CFTypeRef?
+        return AXUIElementCopyAttributeValue(el, kAXRoleAttribute as CFString, &v) == .success ? v as? String : nil
+    }
+
+    /// kAXSelectedText, or the string of the selected text-marker range (web views).
+    private static func selectedText(_ el: AXUIElement) -> String? {
+        func nonEmpty(_ s: String?) -> String? {
+            guard let s, !s.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return nil }
+            return s
+        }
         var sel: CFTypeRef?
         if AXUIElementCopyAttributeValue(el, kAXSelectedTextAttribute as CFString, &sel) == .success,
-           let s = sel as? String, !s.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-            // Only words/short phrases need context (to pick the right meaning).
-            let wordLike = s.split(whereSeparator: { $0.isWhitespace }).count <= 3
-            return (s, wordLike ? surroundingText(el, selected: s) : nil)
+           let s = nonEmpty(sel as? String) { return s }
+        var mr: CFTypeRef?
+        var out: CFTypeRef?
+        if AXUIElementCopyAttributeValue(el, "AXSelectedTextMarkerRange" as CFString, &mr) == .success, let mr,
+           AXUIElementCopyParameterizedAttributeValue(el, "AXStringForTextMarkerRange" as CFString, mr, &out) == .success {
+            return nonEmpty(out as? String)
         }
         return nil
     }
@@ -71,7 +104,7 @@ enum SelectionReader {
         // 1. WebKit / Chromium: text markers.
         var markerRange: CFTypeRef?
         if AXUIElementCopyAttributeValue(el, "AXSelectedTextMarkerRange" as CFString, &markerRange) == .success,
-           let markerRange, let start = param("AXStartTextMarkerForTextMarkerRange", markerRange) {
+           let markerRange, let start = startMarker(of: markerRange, param) {
             for attr in ["AXSentenceTextMarkerRangeForTextMarker", "AXParagraphTextMarkerRangeForTextMarker", "AXLineTextMarkerRangeForTextMarker"] {
                 if let r = param(attr, start), let str = param("AXStringForTextMarkerRange", r) as? String,
                    str.count > selected.count {
@@ -96,6 +129,13 @@ enum SelectionReader {
         return str
     }
 
+    /// WebKit answers AXStartTextMarkerForTextMarkerRange; Chromium doesn't, but the range can be split directly.
+    private static func startMarker(of range: CFTypeRef, _ param: (String, CFTypeRef) -> CFTypeRef?) -> CFTypeRef? {
+        if let m = param("AXStartTextMarkerForTextMarkerRange", range) { return m }
+        guard CFGetTypeID(range) == AXTextMarkerRangeGetTypeID() else { return nil }
+        return AXTextMarkerRangeCopyStartMarker(range as! AXTextMarkerRange)
+    }
+
     private static func readViaCopy(completion: @escaping (String?) -> Void) {
         let pb = NSPasteboard.general
         let snapshot = pb.pasteboardItems?.map { item in
@@ -111,7 +151,7 @@ enum SelectionReader {
                 let s = pb.string(forType: .string)
                 restore(snapshot, to: pb)
                 completion(s)
-            } else if attempts < 12 {
+            } else if attempts < 25 {
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.03, execute: poll)
             } else {
                 completion(nil)
@@ -144,8 +184,10 @@ enum SelectionReader {
 
     /// Auto mode only pops up for German-looking text (not Vietnamese chats, English docs or code).
     static func looksGerman(_ t: String) -> Bool {
-        // Code: symbols, camelCase, foo.bar(
-        if t.range(of: #"[{}();<>=_$#@\\|]|->|::|\w\.\w+\(|[a-z][A-Z]"#, options: .regularExpression) != nil { return false }
+        // Code: braces, operators, foo.bar( / foo() calls. Plain prose may have ( ) ; — "der Hund (Hunde)".
+        if t.range(of: #"[{}<>=$\\|`]|->|::|&&|\w\.\w+\(|\w\(\)|;$"#, options: .regularExpression) != nil { return false }
+        // Single tokens: snake_case, camelCase, @handles, #tags
+        if !t.contains(" "), t.range(of: #"\w_\w|[a-z][A-Z]|^[@#]"#, options: .regularExpression) != nil { return false }
         // File names (README.md) and ALL-CAPS tags (TODO, NASA)
         if t.range(of: #"^\S+\.[A-Za-z0-9]{1,5}$"#, options: .regularExpression) != nil { return false }
         if t.count >= 2, t == t.uppercased(), t.rangeOfCharacter(from: .lowercaseLetters) == nil,

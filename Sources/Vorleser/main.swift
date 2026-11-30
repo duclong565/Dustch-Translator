@@ -2,7 +2,7 @@ import AppKit
 import SwiftUI
 
 PixelFonts.register()
-if CommandLine.arguments.contains(where: { ["--preview", "--preview-settings", "--lookup", "--is-german", "--doctor"].contains($0) }) {
+if CommandLine.arguments.contains(where: { ["--preview", "--preview-settings", "--lookup", "--is-german", "--doctor", "--probe-ax"].contains($0) }) {
     AppSettings.persist = false
 }
 
@@ -29,6 +29,17 @@ if CommandLine.arguments.contains("--doctor") {
 }
 
 // Debug: `Vorleser --is-german "text" …` prints whether auto mode would pop up.
+// Debug: `Vorleser --probe-ax <pid>` reads that app's selection + surrounding sentence via AX.
+if let i = CommandLine.arguments.firstIndex(of: "--probe-ax"), i + 1 < CommandLine.arguments.count,
+   let pid = pid_t(CommandLine.arguments[i + 1]) {
+    if let (s, ctx) = SelectionReader.readViaAX(pid: pid) {
+        print("selected:", s)
+        print("context:", ctx ?? "nil")
+        print("german:", SelectionReader.normalize(s).map(SelectionReader.looksGerman) ?? false)
+    } else { print("no selection via AX") }
+    exit(0)
+}
+
 if let i = CommandLine.arguments.firstIndex(of: "--is-german") {
     // Same pipeline as auto mode: normalize first (drops URLs, numbers, emoji), then the language check.
     for t in CommandLine.arguments[(i + 1)...] {
