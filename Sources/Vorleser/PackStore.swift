@@ -95,7 +95,7 @@ final class PackStore: ObservableObject {
 
     // MARK: Daily words
 
-    private static var today: String { Date().formatted(.iso8601.year().month().day()) }
+    private static var today: String { VocabStore.dayKey }
 
     static func saved(_ w: PackWord, _ t: PackTopic) -> SavedWord {
         SavedWord(word: w.word, article: w.article, translation: w.meaning_vi, plural: w.plural, example: w.example_de,

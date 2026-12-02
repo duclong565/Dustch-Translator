@@ -104,6 +104,7 @@ if let i = CommandLine.arguments.firstIndex(of: "--preview-settings") {
             let w = NSWindow(contentRect: NSRect(x: -3000, y: 0, width: 560, height: 760), styleMask: [.borderless], backing: .buffered, defer: false)
             let v = NSHostingView(rootView: PacksView(open: "A1/Person & Familie").frame(width: 560, height: 760)
                 .background(AppSettings.shared.palette.bgTop).foregroundStyle(AppSettings.shared.palette.text))
+            w.appearance = NSAppearance(named: AppSettings.shared.palette.scheme == .dark ? .darkAqua : .aqua)
             w.contentView = v
             v.layoutSubtreeIfNeeded()
             RunLoop.main.run(until: Date().addingTimeInterval(0.6))

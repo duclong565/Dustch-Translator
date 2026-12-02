@@ -436,7 +436,7 @@ struct ReviewView: View {
     @AppStorage("reviewDay") private var reviewDay = ""
     @AppStorage("reviewedToday") private var reviewedStore = 0
     private var t: Theme { settings.palette }
-    private var today: String { Date().formatted(.iso8601.year().month().day()) }
+    private var today: String { VocabStore.dayKey }
     private var reviewed: Int { reviewDay == today ? reviewedStore : 0 }
 
     var body: some View {

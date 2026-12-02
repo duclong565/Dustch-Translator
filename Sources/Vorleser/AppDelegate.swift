@@ -75,6 +75,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             DispatchQueue.main.async {
                 guard let self else { return }
                 self.updateStatusIcon()
+                self.syncSettingsAppearance()
                 VocabStore.shared.syncWidgetTheme(self.settings.theme.rawValue)
             }
         }.store(in: &cancellables)
@@ -389,6 +390,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     // MARK: Settings window
 
+    /// System controls (text fields, switches) follow the app's theme, not the Mac's dark mode.
+    private func syncSettingsAppearance() {
+        settingsWindow?.appearance = NSAppearance(named: settings.palette.scheme == .dark ? .darkAqua : .aqua)
+    }
+
     private func openSettings(tab: SettingsTab) {
         SettingsRouter.shared.tab = tab
         if settingsWindow == nil {
@@ -403,6 +409,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             w.center()
             settingsWindow = w
         }
+        syncSettingsAppearance()
         NSApp.activate()
         settingsWindow?.makeKeyAndOrderFront(nil)
     }

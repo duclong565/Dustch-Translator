@@ -46,6 +46,12 @@ final class VocabStore: ObservableObject {
         }
     }
 
+    /// Today as "2026-12-03" in the user's own time zone (the .iso8601 format style would use GMT).
+    static var dayKey: String {
+        let c = Calendar.current.dateComponents([.year, .month, .day], from: Date())
+        return String(format: "%04d-%02d-%02d", c.year ?? 0, c.month ?? 0, c.day ?? 0)
+    }
+
     /// "(sich) ärgern" and "ärgern" are the same entry; das Vertrauen and vertrauen are not.
     static func key(_ word: String) -> String {
         for p in ["(sich) ", "sich "] where word.hasPrefix(p) { return String(word.dropFirst(p.count)) }

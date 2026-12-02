@@ -6,27 +6,35 @@ struct PacksView: View {
     @ObservedObject private var vocab = VocabStore.shared
     @ObservedObject private var settings = AppSettings.shared
     @State var open: String?
+    /// Looking at a level is not the same as learning it.
+    @State private var shown = PackStore.shared.level
     private var t: Theme { settings.palette }
 
     var body: some View {
         VStack(spacing: 10) {
             HStack(spacing: 6) {
                 ForEach(PackStore.levels, id: \.self) { l in
-                    Button { packs.level = l; open = nil } label: {
-                        Text(l).font(currentUI.font(13, .bold))
+                    Button { shown = l; open = nil } label: {
+                        Text(packs.level == l ? l + " ✓" : l).font(currentUI.font(13, .bold))
                             .padding(.horizontal, 12).padding(.vertical, 5)
-                            .foregroundStyle(packs.level == l ? Color.white : t.accent)
-                            .themedChip(t, fill: packs.level == l ? t.accent : (t.isPixel ? t.card : t.accentSoft), stroke: t.isPixel ? t.outline : nil)
+                            .foregroundStyle(shown == l ? Color.white : t.accent)
+                            .themedChip(t, fill: shown == l ? t.accent : (t.isPixel ? t.card : t.accentSoft), stroke: t.isPixel ? t.outline : nil)
                     }
                     .buttonStyle(.plain)
                 }
                 Spacer()
+                if shown == packs.level {
+                    Text("Đang học \(shown)").font(currentUI.font(12, .bold)).foregroundStyle(t.subtext)
+                } else {
+                    Button("Học trình độ \(shown)") { packs.level = shown }
+                        .help("Từ mới mỗi ngày sẽ lấy từ \(shown) thay cho \(packs.level)")
+                }
             }
             .padding(.horizontal, 22)
             DailyCountRow().padding(.horizontal, 22)
             ScrollView {
                 VStack(spacing: 8) {
-                    ForEach(packs.topics(packs.level)) { topic in TopicCard(topic: topic, open: $open) }
+                    ForEach(packs.topics(shown)) { topic in TopicCard(topic: topic, open: $open) }
                 }
                 .padding(.horizontal, 22).padding(.bottom, 22)
             }
