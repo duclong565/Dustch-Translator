@@ -274,7 +274,7 @@ struct GeneralSettingsView: View {
                         .font(currentUI.font(12))
                         .fixedSize(horizontal: false, vertical: true)
                     Button("Chuyển vào Applications và mở lại") { PermissionDoctor.moveToApplications() }
-                        .buttonStyle(.borderedProminent)
+                        .pixelButtons(t, prominent: true)
                 } else {
                     Text("Để đọc chữ đang bôi đen trong Chrome, Safari, Notion…, hãy bật **Vorleser** trong Cài đặt hệ thống → Quyền riêng tư & Bảo mật → Trợ năng.")
                         .font(currentUI.font(12))
@@ -284,7 +284,7 @@ struct GeneralSettingsView: View {
                             SelectionReader.promptForTrust()
                             SelectionReader.openAccessibilitySettings()
                         }
-                        .buttonStyle(.borderedProminent)
+                        .pixelButtons(t, prominent: true)
                         Button("Khởi động lại app") { PermissionDoctor.relaunch() }
                     }
                     Text("**Đã bật mà vẫn báo thiếu quyền?** Mục quyền cũ không khớp với bản app này. Bấm „Sửa quyền“: Vorleser xoá mục cũ rồi xin lại — bạn chỉ cần bật lại công tắc.")
@@ -500,9 +500,9 @@ struct ReviewView: View {
                             Button("🔊 Câu") { Speaker.shared.speak(s) }.help("Nghe câu ví dụ")
                         }
                         Button("✗ Chưa nhớ") { rate(w, false) }
-                        Button("✓ Nhớ rồi") { rate(w, true) }.buttonStyle(.borderedProminent)
+                        Button("✓ Nhớ rồi") { rate(w, true) }.pixelButtons(t, prominent: true)
                     } else {
-                        Button("Lật thẻ") { flip(w) }.buttonStyle(.borderedProminent)
+                        Button("Lật thẻ") { flip(w) }.pixelButtons(t, prominent: true)
                     }
                 }
                 Text(flipped ? "„Nhớ rồi“ → gặp lại sau 1, 2, 4, 8… ngày. „Chưa nhớ“ → ôn lại hôm nay."
