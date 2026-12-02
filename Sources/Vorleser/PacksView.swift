@@ -166,7 +166,14 @@ private struct PackRow: View {
                     Text(word.word).font(currentUI.font(13, .heavy))
                     Text("· " + word.meaning_vi).font(currentUI.font(13)).lineLimit(1)
                 }
-                Text(word.example_de).font(currentUI.font(11)).foregroundStyle(t.subtext)
+                Button { Speaker.shared.speak(word.example_de) } label: {
+                    HStack(alignment: .firstTextBaseline, spacing: 4) {
+                        Text(word.example_de).multilineTextAlignment(.leading)
+                        Image(systemName: "speaker.wave.1").font(.system(size: 9))
+                    }
+                    .font(currentUI.font(11)).foregroundStyle(t.subtext).contentShape(Rectangle())
+                }
+                .buttonStyle(.plain).help("Nghe câu ví dụ")
             }
             Spacer(minLength: 4)
             if saved {

@@ -493,8 +493,12 @@ struct ReviewView: View {
                 .rotation3DEffect(.degrees(flipped ? 180 : 0), axis: (x: 0, y: 1, z: 0))
                 .onTapGesture { flip(w) }
                 HStack(spacing: 12) {
-                    Button("🔊 Nghe") { Speaker.shared.speak(w.display) }
+                    Button(flipped ? "🔊 Từ" : "🔊 Nghe") { Speaker.shared.speak(w.display) }
+                        .help("Nghe từ")
                     if flipped {
+                        if let s = w.sentence ?? w.example {
+                            Button("🔊 Câu") { Speaker.shared.speak(s) }.help("Nghe câu ví dụ")
+                        }
                         Button("✗ Chưa nhớ") { rate(w, false) }
                         Button("✓ Nhớ rồi") { rate(w, true) }.buttonStyle(.borderedProminent)
                     } else {
