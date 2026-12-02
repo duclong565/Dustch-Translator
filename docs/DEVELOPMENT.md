@@ -129,6 +129,8 @@ Các lệnh render (`--preview`, `--lookup`, …) không ghi đè cài đặt c�
 ## Widget và Kho từ
 
 - `Sources/VorleserWidget`: app extension, `scripts/build.sh` đóng gói vào `Contents/PlugIns` và ký với `Resources/Widget/Widget.entitlements`. Widget chỉ đọc `~/Library/Application Support/Vorleser/` (ngoại lệ sandbox chỉ đọc), vì App Group cần team ID.
+- Nút trên widget (`ArticleWidget.swift`) cần `Resources/Widget/Metadata.appintents`. Sửa AppIntent thì chạy lại `./scripts/make-widget-metadata.sh` (cần Xcode.app) rồi commit.
+- Sau khi cập nhật, tiến trình widget cũ còn chạy làm macOS báo „Bundle version did not match“ và không vẽ lại widget; `restartWidgetAfterUpdate()` xử lý việc này. Xem log: `/usr/bin/log show --last 5m --predicate 'process == "chronod" AND eventMessage CONTAINS "Vorleser.Widget"'`
 - `Resources/Packs/*.json`: danh sách từ theo trình độ. `PackStore` chọn từ mới mỗi ngày và ghi `upcoming.json` và `widget-count.txt` để widget luôn đủ từ.
 - Thử nhiều ngày mà không đụng Sổ từ thật: `CFFIXED_USER_HOME=/tmp/x .build/release/Vorleser --packs-days 7`
 - Xem giao diện: `.build/release/Vorleser --preview-settings out.png packs [pixel]`

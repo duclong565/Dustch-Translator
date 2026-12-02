@@ -14,6 +14,7 @@ struct WidgetWord: Codable, Equatable {
     var example: String?
     var box: Int?
     var due: Date?
+    var pluralOnly: Bool?
     /// From the built-in lists, not in the notebook yet.
     var preview: Bool?
 }
@@ -41,13 +42,22 @@ enum WidgetData {
         (try? String(contentsOf: folder.appendingPathComponent("widget-theme.txt"), encoding: .utf8)) ?? "milk"
     }
 
+    private static func upcoming() -> [WidgetWord] {
+        (try? JSONDecoder().decode([WidgetWord].self, from: Data(contentsOf: folder.appendingPathComponent("upcoming.json")))) ?? []
+    }
+
+    /// Nouns to guess: up to 20 from the notebook (the ones waiting longest first), topped up from the lists.
+    static func nouns() -> [WidgetWord] {
+        let mine = words().sorted { ($0.due ?? .distantPast, $0.word) < ($1.due ?? .distantPast, $1.word) }
+        return Array((mine + upcoming()).filter { ["der", "die", "das"].contains($0.article ?? "") && $0.pluralOnly != true }.prefix(20))
+    }
+
     /// The same few words all day (as many as the user learns per day, at least five), the ones waiting for review first.
     /// then words coming up next when the notebook is still short.
     static func today(_ all: [WidgetWord], now: Date) -> [WidgetWord] {
-        let next = (try? JSONDecoder().decode([WidgetWord].self, from: Data(contentsOf: folder.appendingPathComponent("upcoming.json")))) ?? []
         let count = (try? String(contentsOf: folder.appendingPathComponent("widget-count.txt"), encoding: .utf8)).flatMap { Int($0) } ?? 5
         let mine = all.sorted { ($0.due ?? .distantPast) < ($1.due ?? .distantPast) }
-        return Array((mine + next.map { w in var p = w; p.preview = true; return p }).prefix(count))
+        return Array((mine + upcoming().map { w in var p = w; p.preview = true; return p }).prefix(count))
     }
 }
 

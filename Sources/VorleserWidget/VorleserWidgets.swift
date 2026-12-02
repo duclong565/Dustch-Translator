@@ -9,5 +9,8 @@ struct VorleserWidgets: WidgetBundle {
             CTFontManagerRegisterFontsForURL(font as CFURL, .process, nil)
         }
     }
-    var body: some Widget { WordWidget() }
+    var body: some Widget {
+        WordWidget()
+        ArticleWidget()
+    }
 }

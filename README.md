@@ -70,7 +70,7 @@ Khi học tiếng Đức, gặp từ không biết đọc thì phải copy, mở
 ### 💗 Học
 - **Sổ từ**: lưu từ bằng nút 🤍 trên panel.
 - **Kho từ**: 1000 từ A1–C1 theo 50 chủ đề, có nghĩa và câu ví dụ tiếng Việt (do Claude soạn, mạo từ và số nhiều đối chiếu với Wiktionary). Mỗi ngày app tự chuyển từ mới sang Sổ từ (mặc định 5, chọn 2/5/10/20 hoặc tự nhập 1–50); đổi trình độ, chủ đề hoặc tắt trong tab Kho từ.
-- **Widget trên màn hình nền**: bấm chuột phải vào màn hình nền → **Sửa widget** → **Vorleser**. Xoay vòng các từ trong ngày (5 đến 20 từ), đổi từ khoảng nửa giờ một lần.
+- **Widget trên màn hình nền**: bấm chuột phải vào màn hình nền → **Sửa widget** → **Vorleser**. Xoay vòng các từ trong ngày (5 đến 20 từ), đổi từ khoảng nửa giờ một lần. Có hai loại: **Từ lúc này** và **Đoán der/die/das** (bấm đoán ngay trên widget).
 - **Ôn tập** bằng flashcard lật thẻ, có đọc to: nút **Nhớ rồi / Chưa nhớ**, từ nhớ rồi sẽ gặp lại sau 1, 2, 4, 8… ngày (lặp lại ngắt quãng).
 - **Xuất CSV** để nhập vào Anki.
 

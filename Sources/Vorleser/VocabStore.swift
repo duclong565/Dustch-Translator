@@ -68,7 +68,7 @@ final class VocabStore: ObservableObject {
     /// Words coming up next, for the widget to show when the notebook is short, and how many words it rotates through.
     func writePreview(_ list: [SavedWord], count: Int) {
         let file = url.deletingLastPathComponent().appendingPathComponent("upcoming.json")
-        struct Item: Codable { let word: String, article: String?, translation: String, example: String? }
+        struct Item: Codable { let word: String, article: String?, translation: String, example: String?, pluralOnly: Bool? }
         let enc = JSONEncoder()
         enc.outputFormatting = .sortedKeys
         let countFile = file.deletingLastPathComponent().appendingPathComponent("widget-count.txt")
@@ -76,7 +76,7 @@ final class VocabStore: ObservableObject {
             try? "\(count)".write(to: countFile, atomically: true, encoding: .utf8)
             WidgetCenter.shared.reloadAllTimelines()
         }
-        guard let data = try? enc.encode(list.map { Item(word: $0.word, article: $0.article, translation: $0.translation, example: $0.example) }),
+        guard let data = try? enc.encode(list.map { Item(word: $0.word, article: $0.article, translation: $0.translation, example: $0.example, pluralOnly: $0.pluralOnly) }),
               data != (try? Data(contentsOf: file)) else { return }
         try? data.write(to: file, options: .atomic)
         WidgetCenter.shared.reloadAllTimelines()

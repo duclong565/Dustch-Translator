@@ -38,6 +38,8 @@ mkdir -p "$WX/Contents/MacOS" "$WX/Contents/Resources"
 cp Resources/Widget/Info.plist "$WX/Contents/Info.plist"
 cp "$BIN_DIR/VorleserWidget" "$WX/Contents/MacOS/VorleserWidget"
 cp Resources/Fonts/VT323-Regular.ttf "$WX/Contents/Resources/"
+# Describes the widget's buttons; regenerate with scripts/make-widget-metadata.sh
+ditto Resources/Widget/Metadata.appintents "$WX/Contents/Resources/Metadata.appintents"
 for k in CFBundleShortVersionString CFBundleVersion; do
   /usr/libexec/PlistBuddy -c "Set :$k $(/usr/libexec/PlistBuddy -c "Print :$k" Resources/Info.plist)" "$WX/Contents/Info.plist"
 done

@@ -2,6 +2,7 @@ import AppKit
 import Carbon
 import Combine
 import SwiftUI
+import WidgetKit
 
 @MainActor
 final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
@@ -69,6 +70,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             }
         }
 
+        restartWidgetAfterUpdate()
         VocabStore.shared.syncWidgetTheme(settings.theme.rawValue)
         PackStore.shared.refill()
         settings.objectWillChange.sink { [weak self] _ in
@@ -86,6 +88,26 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         if !settings.onboarded || !SelectionReader.isTrusted {
             settings.onboarded = true
             openSettings(tab: .settings)
+        }
+    }
+
+    /// After an update the old widget process keeps running, and macOS then refuses to redraw the widget
+    /// ("Bundle version did not match"). Stop it once per new build; the system starts the new one by itself.
+    private func restartWidgetAfterUpdate() {
+        guard PermissionDoctor.isAppBundle, let exe = Bundle.main.executableURL,
+              let date = (try? FileManager.default.attributesOfItem(atPath: exe.path))?[.modificationDate] as? Date else { return }
+        let build = "\(Updater.version) \(Int(date.timeIntervalSince1970))"
+        guard UserDefaults.standard.string(forKey: "widgetBuild") != build else { return }
+        UserDefaults.standard.set(build, forKey: "widgetBuild")
+        let p = Process()
+        p.executableURL = URL(fileURLWithPath: "/usr/bin/pkill")
+        p.arguments = ["-U", "\(getuid())", "-x", "VorleserWidget"]
+        try? p.run()
+        p.waitUntilExit()
+        vlog.notice("widget: new build, old process stopped=\(p.terminationStatus == 0, privacy: .public)")
+        // Give the system a moment to notice the new bundle before asking for a redraw.
+        for delay in [2.0, 10.0] {
+            DispatchQueue.main.asyncAfter(deadline: .now() + delay) { WidgetCenter.shared.reloadAllTimelines() }
         }
     }
 
