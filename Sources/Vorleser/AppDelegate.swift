@@ -69,8 +69,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             }
         }
 
+        VocabStore.shared.syncWidgetTheme(settings.theme.rawValue)
         settings.objectWillChange.sink { [weak self] _ in
-            DispatchQueue.main.async { self?.updateStatusIcon() }
+            DispatchQueue.main.async {
+                guard let self else { return }
+                self.updateStatusIcon()
+                VocabStore.shared.syncWidgetTheme(self.settings.theme.rawValue)
+            }
         }.store(in: &cancellables)
         // Cards due for review show as a small number next to the menu bar icon.
         VocabStore.shared.$words.sink { [weak self] _ in
@@ -84,6 +89,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             settings.onboarded = true
             openSettings(tab: .settings)
         }
+    }
+
+    /// vorleser://review: the desktop widget was clicked.
+    func application(_ application: NSApplication, open urls: [URL]) {
+        if urls.contains(where: { $0.scheme == "vorleser" }) { openSettings(tab: .review) }
     }
 
     // MARK: Selection handling

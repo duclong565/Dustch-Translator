@@ -30,6 +30,16 @@ ditto Resources/Fonts "$APP/Contents/Resources/Fonts"
 ditto "$BIN_DIR/Sparkle.framework" "$APP/Contents/Frameworks/Sparkle.framework"
 install_name_tool -add_rpath "@executable_path/../Frameworks" "$APP/Contents/MacOS/Vorleser" 2>/dev/null || true
 
+# Desktop widget (app extension), always the same version as the app.
+WX="$APP/Contents/PlugIns/VorleserWidget.appex"
+mkdir -p "$WX/Contents/MacOS" "$WX/Contents/Resources"
+cp Resources/Widget/Info.plist "$WX/Contents/Info.plist"
+cp "$BIN_DIR/VorleserWidget" "$WX/Contents/MacOS/VorleserWidget"
+cp Resources/Fonts/VT323-Regular.ttf "$WX/Contents/Resources/"
+for k in CFBundleShortVersionString CFBundleVersion; do
+  /usr/libexec/PlistBuddy -c "Set :$k $(/usr/libexec/PlistBuddy -c "Print :$k" Resources/Info.plist)" "$WX/Contents/Info.plist"
+done
+
 # Sign with a stable identity (keeps the Accessibility permission across rebuilds), else ad-hoc.
 # Create the identity once with ./scripts/setup-signing.sh
 KC="$HOME/Library/Keychains/vorleser-signing.keychain-db"
@@ -46,6 +56,7 @@ for item in "$SPK/XPCServices/Installer.xpc" "$SPK/XPCServices/Downloader.xpc" "
   [ -e "$item" ] && codesign --force --sign "$IDENTITY" --preserve-metadata=entitlements "$item"
 done
 codesign --force --sign "$IDENTITY" "$APP/Contents/Frameworks/Sparkle.framework"
+codesign --force --sign "$IDENTITY" --entitlements Resources/Widget/Widget.entitlements "$WX"
 codesign --force --sign "$IDENTITY" "$APP"
 codesign --verify --deep --strict "$APP"
 

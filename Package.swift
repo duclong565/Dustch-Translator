@@ -18,7 +18,15 @@ let package = Package(
                 .linkedFramework("Carbon"),
                 .linkedFramework("Translation"),
                 .linkedFramework("ServiceManagement"),
+                .linkedFramework("WidgetKit"),
             ]
-        )
+        ),
+        // Desktop widget: an app extension, bundled into Vorleser.app/Contents/PlugIns by scripts/build.sh.
+        .executableTarget(
+            name: "VorleserWidget",
+            path: "Sources/VorleserWidget",
+            swiftSettings: [.swiftLanguageMode(.v5), .unsafeFlags(["-application-extension"])],
+            linkerSettings: [.unsafeFlags(["-Xlinker", "-e", "-Xlinker", "_NSExtensionMain"])]
+        ),
     ]
 )

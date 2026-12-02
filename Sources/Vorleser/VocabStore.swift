@@ -1,6 +1,7 @@
 import AppKit
 import Foundation
 import UniformTypeIdentifiers
+import WidgetKit
 
 struct SavedWord: Codable, Identifiable, Equatable {
     var id = UUID()
@@ -59,14 +60,25 @@ final class VocabStore: ObservableObject {
 
     private func save() {
         if let data = try? JSONEncoder().encode(words) { try? data.write(to: url, options: .atomic) }
+        WidgetCenter.shared.reloadAllTimelines()
+    }
+
+    /// The widget reads this folder; tell it which theme the app uses.
+    func syncWidgetTheme(_ theme: String) {
+        let file = url.deletingLastPathComponent().appendingPathComponent("widget-theme.txt")
+        guard (try? String(contentsOf: file, encoding: .utf8)) != theme else { return }
+        try? theme.write(to: file, atomically: true, encoding: .utf8)
+        WidgetCenter.shared.reloadAllTimelines()
     }
 
     /// Flashcard answer: remembered → longer gap (1, 2, 4, 8, 16 days); forgotten → back to today.
     func rate(_ w: SavedWord, remembered: Bool) {
         guard let i = words.firstIndex(where: { $0.id == w.id }) else { return }
+        // Extra practice on a card that isn't due yet must not push it further away.
+        if remembered, !words[i].isDue { return }
         let box = remembered ? min((words[i].box ?? 0) + 1, 5) : 0
         words[i].box = box
-        words[i].due = remembered ? Calendar.current.date(byAdding: .day, value: 1 << (box - 1), to: Date()) : Date()
+        words[i].due = remembered ? Calendar.current.date(byAdding: .day, value: 1 << (box - 1), to: Calendar.current.startOfDay(for: Date())) : Date()
         save()
     }
 
