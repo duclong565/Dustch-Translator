@@ -1,0 +1,1637 @@
+[
+ {
+  "level": "C1",
+  "topic": "Wissenschaftssprache",
+  "words": [
+   {
+    "word": "Hypothese",
+    "article": "die",
+    "plural": "Hypothesen",
+    "type": "noun",
+    "meaning_vi": "giả thuyết",
+    "example_de": "Die Hypothese ließ sich experimentell nicht bestätigen.",
+    "example_vi": "Giả thuyết không thể được xác nhận bằng thực nghiệm."
+   },
+   {
+    "word": "Sachverhalt",
+    "article": "der",
+    "plural": "Sachverhalte",
+    "type": "noun",
+    "meaning_vi": "tình tiết, thực trạng sự việc",
+    "example_de": "Der Autor stellt den Sachverhalt stark vereinfacht dar.",
+    "example_vi": "Tác giả trình bày sự việc quá đơn giản hóa."
+   },
+   {
+    "word": "Erhebung",
+    "article": "die",
+    "plural": "Erhebungen",
+    "type": "noun",
+    "meaning_vi": "cuộc điều tra, thu thập số liệu",
+    "example_de": "Die Erhebung umfasst Daten aus zwölf Ländern.",
+    "example_vi": "Cuộc điều tra bao gồm dữ liệu từ mười hai nước."
+   },
+   {
+    "word": "Stichprobe",
+    "article": "die",
+    "plural": "Stichproben",
+    "type": "noun",
+    "meaning_vi": "mẫu (thống kê), kiểm tra ngẫu nhiên",
+    "example_de": "Die Stichprobe war zu klein, um repräsentativ zu sein.",
+    "example_vi": "Mẫu quá nhỏ để mang tính đại diện."
+   },
+   {
+    "word": "Auslegung",
+    "article": "die",
+    "plural": "Auslegungen",
+    "type": "noun",
+    "meaning_vi": "sự diễn giải",
+    "example_de": "Die Auslegung des Textes ist unter Fachleuten umstritten.",
+    "example_vi": "Cách diễn giải văn bản còn gây tranh cãi trong giới chuyên môn."
+   },
+   {
+    "word": "Ansatz",
+    "article": "der",
+    "plural": "Ansätze",
+    "type": "noun",
+    "meaning_vi": "cách tiếp cận",
+    "example_de": "Dieser Ansatz verbindet Soziologie und Ökonomie.",
+    "example_vi": "Cách tiếp cận này kết hợp xã hội học và kinh tế học."
+   },
+   {
+    "word": "Abhandlung",
+    "article": "die",
+    "plural": "Abhandlungen",
+    "type": "noun",
+    "meaning_vi": "chuyên luận",
+    "example_de": "In seiner Abhandlung untersucht er die Ursprünge der Schrift.",
+    "example_vi": "Trong chuyên luận ông nghiên cứu nguồn gốc chữ viết."
+   },
+   {
+    "word": "Befund",
+    "article": "der",
+    "plural": "Befunde",
+    "type": "noun",
+    "meaning_vi": "phát hiện, kết quả (khám, nghiên cứu)",
+    "example_de": "Der Befund widerspricht allen bisherigen Theorien.",
+    "example_vi": "Phát hiện này trái với mọi lý thuyết trước đây."
+   },
+   {
+    "word": "Gesetzmäßigkeit",
+    "article": "die",
+    "plural": "Gesetzmäßigkeiten",
+    "type": "noun",
+    "meaning_vi": "tính quy luật",
+    "example_de": "Hinter dem scheinbaren Zufall steckt eine Gesetzmäßigkeit.",
+    "example_vi": "Đằng sau sự ngẫu nhiên bề ngoài là một quy luật."
+   },
+   {
+    "word": "Phänomen",
+    "article": "das",
+    "plural": "Phänomene",
+    "type": "noun",
+    "meaning_vi": "hiện tượng",
+    "example_de": "Das Phänomen tritt vor allem in Großstädten auf.",
+    "example_vi": "Hiện tượng này chủ yếu xuất hiện ở các thành phố lớn."
+   },
+   {
+    "word": "veranschaulichen",
+    "type": "verb",
+    "meaning_vi": "minh họa",
+    "example_de": "Das Diagramm veranschaulicht den Verlauf der Krankheit.",
+    "example_vi": "Biểu đồ minh họa diễn tiến của bệnh."
+   },
+   {
+    "word": "widerlegen",
+    "type": "verb",
+    "meaning_vi": "bác bỏ",
+    "example_de": "Neue Messungen widerlegen die gängige Lehrmeinung.",
+    "example_vi": "Các phép đo mới bác bỏ quan điểm học thuật phổ biến."
+   },
+   {
+    "word": "ableiten",
+    "type": "verb",
+    "meaning_vi": "suy ra, bắt nguồn",
+    "example_de": "Aus diesem Modell lassen sich Prognosen ableiten.",
+    "example_vi": "Từ mô hình này có thể suy ra các dự báo."
+   },
+   {
+    "word": "erläutern",
+    "type": "verb",
+    "meaning_vi": "giải thích, làm rõ",
+    "example_de": "Im dritten Kapitel erläutert sie ihre Methode.",
+    "example_vi": "Trong chương ba cô ấy giải thích phương pháp."
+   },
+   {
+    "word": "untermauern",
+    "type": "verb",
+    "meaning_vi": "củng cố (lập luận)",
+    "example_de": "Er untermauert seine These mit zahlreichen Quellen.",
+    "example_vi": "Anh ấy củng cố luận điểm bằng nhiều nguồn tài liệu."
+   },
+   {
+    "word": "hervorheben",
+    "type": "verb",
+    "meaning_vi": "làm nổi bật",
+    "example_de": "Ich möchte besonders die Leistung des Teams hervorheben.",
+    "example_vi": "Tôi muốn đặc biệt nhấn mạnh thành tích của cả nhóm."
+   },
+   {
+    "word": "empirisch",
+    "type": "adjective",
+    "meaning_vi": "thực nghiệm",
+    "example_de": "Für diese Annahme fehlen empirische Daten.",
+    "example_vi": "Giả định này thiếu dữ liệu thực nghiệm."
+   },
+   {
+    "word": "aufschlussreich",
+    "type": "adjective",
+    "meaning_vi": "cung cấp nhiều thông tin, đáng chú ý",
+    "example_de": "Der Vergleich der beiden Kurven ist aufschlussreich.",
+    "example_vi": "Việc so sánh hai đường cong cho nhiều thông tin."
+   },
+   {
+    "word": "stichhaltig",
+    "type": "adjective",
+    "meaning_vi": "xác đáng",
+    "example_de": "Er konnte kein stichhaltiges Argument vorbringen.",
+    "example_vi": "Anh ta không đưa ra được lập luận xác đáng nào."
+   },
+   {
+    "word": "schlüssig",
+    "type": "adjective",
+    "meaning_vi": "chặt chẽ, logic",
+    "example_de": "Ihre Argumentation ist in sich schlüssig.",
+    "example_vi": "Lập luận của cô ấy chặt chẽ."
+   }
+  ],
+  "topic_vi": "Ngôn ngữ khoa học"
+ },
+ {
+  "level": "C1",
+  "topic": "Politik & Staat",
+  "words": [
+   {
+    "word": "Gewaltenteilung",
+    "article": "die",
+    "type": "noun",
+    "meaning_vi": "tam quyền phân lập",
+    "example_de": "Die Gewaltenteilung verhindert den Missbrauch von Macht.",
+    "example_vi": "Tam quyền phân lập ngăn chặn lạm dụng quyền lực."
+   },
+   {
+    "word": "Verfassung",
+    "article": "die",
+    "plural": "Verfassungen",
+    "type": "noun",
+    "meaning_vi": "hiến pháp, thể trạng",
+    "example_de": "Die Verfassung garantiert die Meinungsfreiheit.",
+    "example_vi": "Hiến pháp bảo đảm quyền tự do ngôn luận."
+   },
+   {
+    "word": "Abgeordnete",
+    "article": "der",
+    "plural": "Abgeordnete",
+    "type": "noun",
+    "meaning_vi": "nghị sĩ (ein Abgeordneter)",
+    "example_de": "Der Abgeordnete stimmte gegen seine eigene Fraktion.",
+    "example_vi": "Nghị sĩ đã bỏ phiếu chống lại chính nhóm của mình."
+   },
+   {
+    "word": "Opposition",
+    "article": "die",
+    "plural": "Oppositionen",
+    "type": "noun",
+    "meaning_vi": "phe đối lập",
+    "example_de": "Die Opposition warf der Kanzlerin Versagen vor.",
+    "example_vi": "Phe đối lập cáo buộc thủ tướng thất bại."
+   },
+   {
+    "word": "Volksentscheid",
+    "article": "der",
+    "plural": "Volksentscheide",
+    "type": "noun",
+    "meaning_vi": "trưng cầu dân ý",
+    "example_de": "Der Volksentscheid scheiterte an der geringen Beteiligung.",
+    "example_vi": "Cuộc trưng cầu dân ý thất bại do ít người tham gia."
+   },
+   {
+    "word": "Bündnis",
+    "article": "das",
+    "plural": "Bündnisse",
+    "type": "noun",
+    "meaning_vi": "liên minh",
+    "example_de": "Die drei Staaten schlossen ein militärisches Bündnis.",
+    "example_vi": "Ba nước đã lập một liên minh quân sự."
+   },
+   {
+    "word": "Amtsinhaber",
+    "article": "der",
+    "plural": "Amtsinhaber",
+    "type": "noun",
+    "meaning_vi": "người đương nhiệm",
+    "example_de": "Der Amtsinhaber verlor überraschend die Stichwahl.",
+    "example_vi": "Người đương nhiệm bất ngờ thua vòng bầu cử quyết định."
+   },
+   {
+    "word": "Souveränität",
+    "article": "die",
+    "plural": "Souveränitäten",
+    "type": "noun",
+    "meaning_vi": "chủ quyền",
+    "example_de": "Das Land pocht auf seine Souveränität.",
+    "example_vi": "Đất nước nhất mực đòi tôn trọng chủ quyền của mình."
+   },
+   {
+    "word": "Beschluss",
+    "article": "der",
+    "plural": "Beschlüsse",
+    "type": "noun",
+    "meaning_vi": "nghị quyết, quyết định",
+    "example_de": "Der Beschluss wurde einstimmig gefasst.",
+    "example_vi": "Nghị quyết được thông qua với sự nhất trí."
+   },
+   {
+    "word": "Befugnis",
+    "article": "die",
+    "plural": "Befugnisse",
+    "type": "noun",
+    "meaning_vi": "thẩm quyền",
+    "example_de": "Damit hat der Minister seine Befugnisse überschritten.",
+    "example_vi": "Như vậy bộ trưởng đã vượt quá thẩm quyền."
+   },
+   {
+    "word": "verabschieden",
+    "type": "verb",
+    "meaning_vi": "thông qua (luật), chia tay",
+    "example_de": "Das Parlament verabschiedete das Gesetz nach langer Debatte.",
+    "example_vi": "Quốc hội thông qua đạo luật sau cuộc tranh luận dài."
+   },
+   {
+    "word": "regieren",
+    "type": "verb",
+    "meaning_vi": "cai trị, cầm quyền",
+    "example_de": "Das Bündnis regiert nur mit knapper Mehrheit.",
+    "example_vi": "Liên minh cầm quyền chỉ với đa số sít sao."
+   },
+   {
+    "word": "einräumen",
+    "type": "verb",
+    "meaning_vi": "thừa nhận, dành cho",
+    "example_de": "Die Ministerin räumte Fehler bei der Planung ein.",
+    "example_vi": "Bộ trưởng thừa nhận sai sót trong quy hoạch."
+   },
+   {
+    "word": "durchsetzen",
+    "type": "verb",
+    "meaning_vi": "thực thi, áp đặt",
+    "example_de": "Der Präsident konnte seine Reform nicht durchsetzen.",
+    "example_vi": "Tổng thống không thực hiện được cải cách của mình."
+   },
+   {
+    "word": "abschaffen",
+    "type": "verb",
+    "meaning_vi": "bãi bỏ",
+    "example_de": "Viele Länder haben die Todesstrafe abgeschafft.",
+    "example_vi": "Nhiều nước đã bãi bỏ án tử hình."
+   },
+   {
+    "word": "anprangern",
+    "type": "verb",
+    "meaning_vi": "lên án công khai",
+    "example_de": "Aktivisten prangern die Zustände in den Lagern an.",
+    "example_vi": "Các nhà hoạt động lên án tình trạng trong các trại."
+   },
+   {
+    "word": "umstritten",
+    "type": "adjective",
+    "meaning_vi": "gây tranh cãi",
+    "example_de": "Das umstrittene Bauprojekt wurde gestoppt.",
+    "example_vi": "Dự án xây dựng gây tranh cãi đã bị dừng."
+   },
+   {
+    "word": "mehrheitlich",
+    "type": "adjective",
+    "meaning_vi": "theo đa số",
+    "example_de": "Der Vorschlag wurde mehrheitlich angenommen.",
+    "example_vi": "Đề xuất được thông qua theo đa số."
+   },
+   {
+    "word": "überparteilich",
+    "type": "adjective",
+    "meaning_vi": "phi đảng phái",
+    "example_de": "Eine überparteiliche Kommission soll den Fall prüfen.",
+    "example_vi": "Một ủy ban phi đảng phái sẽ xem xét vụ việc."
+   },
+   {
+    "word": "weitreichend",
+    "type": "adjective",
+    "meaning_vi": "sâu rộng",
+    "example_de": "Die Entscheidung hat weitreichende Konsequenzen.",
+    "example_vi": "Quyết định này có hệ quả sâu rộng."
+   }
+  ],
+  "topic_vi": "Chính trị & nhà nước"
+ },
+ {
+  "level": "C1",
+  "topic": "Wirtschaft & Globalisierung",
+  "words": [
+   {
+    "word": "Globalisierung",
+    "article": "die",
+    "type": "noun",
+    "meaning_vi": "toàn cầu hóa",
+    "example_de": "Die Globalisierung hat Lieferketten verletzlicher gemacht.",
+    "example_vi": "Toàn cầu hóa khiến chuỗi cung ứng dễ tổn thương hơn."
+   },
+   {
+    "word": "Konjunktur",
+    "article": "die",
+    "plural": "Konjunkturen",
+    "type": "noun",
+    "meaning_vi": "tình hình kinh tế, chu kỳ kinh tế",
+    "example_de": "Niedrige Zinsen sollen die Konjunktur ankurbeln.",
+    "example_vi": "Lãi suất thấp nhằm thúc đẩy nền kinh tế."
+   },
+   {
+    "word": "Rezession",
+    "article": "die",
+    "plural": "Rezessionen",
+    "type": "noun",
+    "meaning_vi": "suy thoái kinh tế",
+    "example_de": "Experten warnen vor einer Rezession.",
+    "example_vi": "Chuyên gia cảnh báo về một cuộc suy thoái."
+   },
+   {
+    "word": "Haushalt",
+    "article": "der",
+    "plural": "Haushalte",
+    "type": "noun",
+    "meaning_vi": "ngân sách, hộ gia đình",
+    "example_de": "Der Haushalt für das kommende Jahr ist noch nicht beschlossen.",
+    "example_vi": "Ngân sách năm tới vẫn chưa được thông qua."
+   },
+   {
+    "word": "Insolvenz",
+    "article": "die",
+    "plural": "Insolvenzen",
+    "type": "noun",
+    "meaning_vi": "vỡ nợ, phá sản",
+    "example_de": "Der Händler musste Insolvenz anmelden.",
+    "example_vi": "Nhà bán lẻ phải nộp đơn phá sản."
+   },
+   {
+    "word": "Subvention",
+    "article": "die",
+    "plural": "Subventionen",
+    "type": "noun",
+    "meaning_vi": "trợ cấp",
+    "example_de": "Ohne Subventionen wäre der Anbau unrentabel.",
+    "example_vi": "Không có trợ cấp thì việc trồng trọt không sinh lời."
+   },
+   {
+    "word": "Standort",
+    "article": "der",
+    "plural": "Standorte",
+    "type": "noun",
+    "meaning_vi": "địa điểm (kinh doanh)",
+    "example_de": "Der Konzern schließt seinen Standort in Bochum.",
+    "example_vi": "Tập đoàn đóng cửa cơ sở ở Bochum."
+   },
+   {
+    "word": "Wertschöpfung",
+    "article": "die",
+    "plural": "Wertschöpfungen",
+    "type": "noun",
+    "meaning_vi": "giá trị gia tăng, tạo ra giá trị",
+    "example_de": "Ein Großteil der Wertschöpfung findet im Ausland statt.",
+    "example_vi": "Phần lớn giá trị được tạo ra ở nước ngoài."
+   },
+   {
+    "word": "Wachstum",
+    "article": "das",
+    "type": "noun",
+    "meaning_vi": "sự tăng trưởng",
+    "example_de": "Unbegrenztes Wachstum ist auf einem endlichen Planeten kaum möglich.",
+    "example_vi": "Tăng trưởng vô hạn khó khả thi trên một hành tinh hữu hạn."
+   },
+   {
+    "word": "Verflechtung",
+    "article": "die",
+    "plural": "Verflechtungen",
+    "type": "noun",
+    "meaning_vi": "sự đan xen, gắn kết",
+    "example_de": "Die Verflechtung der Märkte birgt auch Risiken.",
+    "example_vi": "Sự đan xen giữa các thị trường cũng chứa rủi ro."
+   },
+   {
+    "word": "Engpass",
+    "article": "der",
+    "plural": "Engpässe",
+    "type": "noun",
+    "meaning_vi": "nút thắt, tình trạng thiếu hụt",
+    "example_de": "Bei Medikamenten kam es wiederholt zu einem Engpass.",
+    "example_vi": "Tình trạng thiếu thuốc đã nhiều lần xảy ra."
+   },
+   {
+    "word": "auslagern",
+    "type": "verb",
+    "meaning_vi": "thuê ngoài, chuyển ra ngoài",
+    "example_de": "Viele Firmen lagern ihre Buchhaltung aus.",
+    "example_vi": "Nhiều công ty thuê ngoài việc kế toán."
+   },
+   {
+    "word": "erwirtschaften",
+    "type": "verb",
+    "meaning_vi": "tạo ra (lợi nhuận)",
+    "example_de": "Die Tochterfirma erwirtschaftet die Hälfte des Gewinns.",
+    "example_vi": "Công ty con tạo ra một nửa lợi nhuận."
+   },
+   {
+    "word": "ankurbeln",
+    "type": "verb",
+    "meaning_vi": "thúc đẩy, kích thích",
+    "example_de": "Steuersenkungen sollen den Konsum ankurbeln.",
+    "example_vi": "Giảm thuế nhằm kích thích tiêu dùng."
+   },
+   {
+    "word": "stagnieren",
+    "type": "verb",
+    "meaning_vi": "trì trệ",
+    "example_de": "Seit zwei Jahren stagnieren die Löhne.",
+    "example_vi": "Tiền lương trì trệ từ hai năm nay."
+   },
+   {
+    "word": "schrumpfen",
+    "type": "verb",
+    "meaning_vi": "co lại, thu hẹp",
+    "example_de": "Die Branche schrumpft zum dritten Mal in Folge.",
+    "example_vi": "Ngành này thu hẹp lần thứ ba liên tiếp."
+   },
+   {
+    "word": "ausbeuten",
+    "type": "verb",
+    "meaning_vi": "bóc lột, khai thác",
+    "example_de": "Manche Fabriken beuten ihre Arbeiterinnen aus.",
+    "example_vi": "Một số nhà máy bóc lột nữ công nhân."
+   },
+   {
+    "word": "krisenfest",
+    "type": "adjective",
+    "meaning_vi": "chống chịu được khủng hoảng",
+    "example_de": "Der Gesundheitssektor gilt als krisenfest.",
+    "example_vi": "Ngành y tế được coi là vững vàng trước khủng hoảng."
+   },
+   {
+    "word": "wettbewerbsfähig",
+    "type": "adjective",
+    "meaning_vi": "có sức cạnh tranh",
+    "example_de": "Um wettbewerbsfähig zu bleiben, muss die Firma investieren.",
+    "example_vi": "Để duy trì sức cạnh tranh, công ty phải đầu tư."
+   },
+   {
+    "word": "lukrativ",
+    "type": "adjective",
+    "meaning_vi": "béo bở, sinh lời cao",
+    "example_de": "Sie schlug ein lukratives Angebot aus.",
+    "example_vi": "Cô ấy đã từ chối một lời đề nghị béo bở."
+   }
+  ],
+  "topic_vi": "Kinh tế & toàn cầu hóa"
+ },
+ {
+  "level": "C1",
+  "topic": "Gesellschaftlicher Wandel",
+  "words": [
+   {
+    "word": "Ungleichheit",
+    "article": "die",
+    "plural": "Ungleichheiten",
+    "type": "noun",
+    "meaning_vi": "sự bất bình đẳng",
+    "example_de": "Die soziale Ungleichheit hat weiter zugenommen.",
+    "example_vi": "Bất bình đẳng xã hội tiếp tục gia tăng."
+   },
+   {
+    "word": "Gleichberechtigung",
+    "article": "die",
+    "type": "noun",
+    "meaning_vi": "bình đẳng về quyền",
+    "example_de": "Von echter Gleichberechtigung sind wir noch weit entfernt.",
+    "example_vi": "Chúng ta còn xa mới đạt bình đẳng thực sự."
+   },
+   {
+    "word": "Alterung",
+    "article": "die",
+    "plural": "Alterungen",
+    "type": "noun",
+    "meaning_vi": "sự già hóa",
+    "example_de": "Die Alterung der Bevölkerung belastet die Rentenkassen.",
+    "example_vi": "Già hóa dân số gây gánh nặng cho quỹ hưu trí."
+   },
+   {
+    "word": "Zusammenhalt",
+    "article": "der",
+    "type": "noun",
+    "meaning_vi": "sự gắn kết",
+    "example_de": "In Krisenzeiten zeigt sich der Zusammenhalt einer Gemeinschaft.",
+    "example_vi": "Trong khủng hoảng sự gắn kết của cộng đồng được thể hiện."
+   },
+   {
+    "word": "Teilhabe",
+    "article": "die",
+    "type": "noun",
+    "meaning_vi": "sự tham gia, hòa nhập",
+    "example_de": "Das Programm fördert die Teilhabe von Menschen mit Behinderung.",
+    "example_vi": "Chương trình thúc đẩy sự tham gia của người khuyết tật."
+   },
+   {
+    "word": "Ausgrenzung",
+    "article": "die",
+    "plural": "Ausgrenzungen",
+    "type": "noun",
+    "meaning_vi": "sự loại trừ, cô lập",
+    "example_de": "Armut führt häufig zu sozialer Ausgrenzung.",
+    "example_vi": "Nghèo đói thường dẫn đến bị xã hội gạt ra ngoài."
+   },
+   {
+    "word": "Wohlstand",
+    "article": "der",
+    "type": "noun",
+    "meaning_vi": "sự thịnh vượng",
+    "example_de": "Der Wohlstand ist ungleich verteilt.",
+    "example_vi": "Sự thịnh vượng được phân bổ không đều."
+   },
+   {
+    "word": "Kluft",
+    "article": "die",
+    "plural": "Klüfte",
+    "type": "noun",
+    "meaning_vi": "khoảng cách, hố sâu",
+    "example_de": "Die Kluft zwischen Arm und Reich wird tiefer.",
+    "example_vi": "Hố sâu giàu nghèo ngày càng lớn."
+   },
+   {
+    "word": "Milieu",
+    "article": "das",
+    "plural": "Milieus",
+    "type": "noun",
+    "meaning_vi": "môi trường xã hội",
+    "example_de": "Er stammt aus einem bildungsfernen Milieu.",
+    "example_vi": "Anh ấy xuất thân từ môi trường ít điều kiện học hành."
+   },
+   {
+    "word": "Umbruch",
+    "article": "der",
+    "plural": "Umbrüche",
+    "type": "noun",
+    "meaning_vi": "bước chuyển biến lớn",
+    "example_de": "Die Gesellschaft befindet sich in einem tiefen Umbruch.",
+    "example_vi": "Xã hội đang trong một bước chuyển biến sâu sắc."
+   },
+   {
+    "word": "Errungenschaft",
+    "article": "die",
+    "plural": "Errungenschaften",
+    "type": "noun",
+    "meaning_vi": "thành tựu",
+    "example_de": "Das Frauenwahlrecht war eine hart erkämpfte Errungenschaft.",
+    "example_vi": "Quyền bầu cử của phụ nữ là thành tựu phải đấu tranh gian khổ."
+   },
+   {
+    "word": "vereinsamen",
+    "type": "verb",
+    "meaning_vi": "trở nên cô độc",
+    "example_de": "Ohne soziale Kontakte vereinsamen viele alte Menschen.",
+    "example_vi": "Thiếu giao tiếp xã hội, nhiều người già trở nên cô độc."
+   },
+   {
+    "word": "überwinden",
+    "type": "verb",
+    "meaning_vi": "vượt qua, khắc phục",
+    "example_de": "Alte Rollenbilder sind schwer zu überwinden.",
+    "example_vi": "Những khuôn mẫu vai trò cũ khó khắc phục."
+   },
+   {
+    "word": "prägen",
+    "type": "verb",
+    "meaning_vi": "định hình, in dấu",
+    "example_de": "Die Erfahrungen der Kindheit prägen uns ein Leben lang.",
+    "example_vi": "Trải nghiệm tuổi thơ định hình ta suốt đời."
+   },
+   {
+    "word": "hinterfragen",
+    "type": "verb",
+    "meaning_vi": "đặt nghi vấn, xem xét lại",
+    "example_de": "Junge Leute hinterfragen traditionelle Lebensmodelle.",
+    "example_vi": "Giới trẻ xem xét lại các lối sống truyền thống."
+   },
+   {
+    "word": "einhergehen",
+    "type": "verb",
+    "meaning_vi": "đi kèm với",
+    "example_de": "Mit dem Wandel gehen neue Unsicherheiten einher.",
+    "example_vi": "Đi kèm với sự thay đổi là những bất ổn mới."
+   },
+   {
+    "word": "sich auseinandersetzen",
+    "type": "verb",
+    "meaning_vi": "suy ngẫm, đối mặt với",
+    "example_de": "Wir müssen uns mit unserer Geschichte auseinandersetzen.",
+    "example_vi": "Chúng ta phải nhìn thẳng vào lịch sử của mình."
+   },
+   {
+    "word": "benachteiligt",
+    "type": "adjective",
+    "meaning_vi": "chịu thiệt thòi",
+    "example_de": "Der Verein fördert benachteiligte Jugendliche.",
+    "example_vi": "Hội hỗ trợ thanh thiếu niên chịu thiệt thòi."
+   },
+   {
+    "word": "allgegenwärtig",
+    "type": "adjective",
+    "meaning_vi": "có mặt khắp nơi",
+    "example_de": "Smartphones sind heute allgegenwärtig.",
+    "example_vi": "Ngày nay điện thoại thông minh có mặt khắp nơi."
+   },
+   {
+    "word": "tiefgreifend",
+    "type": "adjective",
+    "meaning_vi": "sâu sắc",
+    "example_de": "Die Reform führte zu tiefgreifenden Veränderungen.",
+    "example_vi": "Cải cách dẫn đến những thay đổi sâu sắc."
+   }
+  ],
+  "topic_vi": "Biến đổi xã hội"
+ },
+ {
+  "level": "C1",
+  "topic": "Rhetorik & Argumentation",
+  "words": [
+   {
+    "word": "Prämisse",
+    "article": "die",
+    "plural": "Prämissen",
+    "type": "noun",
+    "meaning_vi": "tiền đề",
+    "example_de": "Wer die Prämisse ablehnt, kann dem Schluss nicht folgen.",
+    "example_vi": "Ai bác bỏ tiền đề thì không thể đồng ý với kết luận."
+   },
+   {
+    "word": "Trugschluss",
+    "article": "der",
+    "plural": "Trugschlüsse",
+    "type": "noun",
+    "meaning_vi": "ngụy biện, kết luận sai lầm",
+    "example_de": "Es wäre ein Trugschluss, Geld mit Glück gleichzusetzen.",
+    "example_vi": "Sẽ là sai lầm nếu đánh đồng tiền với hạnh phúc."
+   },
+   {
+    "word": "Andeutung",
+    "article": "die",
+    "plural": "Andeutungen",
+    "type": "noun",
+    "meaning_vi": "lời ám chỉ",
+    "example_de": "Sie machte nur eine vage Andeutung.",
+    "example_vi": "Cô ấy chỉ đưa ra lời ám chỉ mơ hồ."
+   },
+   {
+    "word": "Vorwand",
+    "article": "der",
+    "plural": "Vorwände",
+    "type": "noun",
+    "meaning_vi": "cái cớ",
+    "example_de": "Unter dem Vorwand, krank zu sein, blieb er zu Hause.",
+    "example_vi": "Viện cớ bị ốm, anh ta ở nhà."
+   },
+   {
+    "word": "Überzeugungskraft",
+    "article": "die",
+    "type": "noun",
+    "meaning_vi": "sức thuyết phục",
+    "example_de": "Seiner Rede fehlte es an Überzeugungskraft.",
+    "example_vi": "Bài phát biểu của ông thiếu sức thuyết phục."
+   },
+   {
+    "word": "Plädoyer",
+    "article": "das",
+    "plural": "Plädoyers",
+    "type": "noun",
+    "meaning_vi": "bài biện hộ, lời kêu gọi ủng hộ",
+    "example_de": "Das Buch ist ein Plädoyer für mehr Langsamkeit.",
+    "example_vi": "Cuốn sách là lời kêu gọi sống chậm hơn."
+   },
+   {
+    "word": "Gegenüberstellung",
+    "article": "die",
+    "plural": "Gegenüberstellungen",
+    "type": "noun",
+    "meaning_vi": "sự đối chiếu",
+    "example_de": "Eine Gegenüberstellung beider Modelle zeigt klare Unterschiede.",
+    "example_vi": "Đối chiếu hai mô hình cho thấy khác biệt rõ ràng."
+   },
+   {
+    "word": "Beleg",
+    "article": "der",
+    "plural": "Belege",
+    "type": "noun",
+    "meaning_vi": "bằng chứng, chứng từ",
+    "example_de": "Für seine Aussage blieb er jeden Beleg schuldig.",
+    "example_vi": "Ông ta không đưa ra được bằng chứng nào cho phát biểu của mình."
+   },
+   {
+    "word": "einwenden",
+    "type": "verb",
+    "meaning_vi": "phản biện",
+    "example_de": "Dagegen lässt sich einwenden, dass die Daten veraltet sind.",
+    "example_vi": "Có thể phản biện rằng dữ liệu đã lỗi thời."
+   },
+   {
+    "word": "abwägen",
+    "type": "verb",
+    "meaning_vi": "cân nhắc",
+    "example_de": "Man muss Nutzen und Risiken sorgfältig abwägen.",
+    "example_vi": "Phải cân nhắc kỹ lợi ích và rủi ro."
+   },
+   {
+    "word": "entkräften",
+    "type": "verb",
+    "meaning_vi": "vô hiệu hóa (lập luận)",
+    "example_de": "Die Anwältin konnte alle Vorwürfe entkräften.",
+    "example_vi": "Nữ luật sư đã bác được mọi cáo buộc."
+   },
+   {
+    "word": "unterstellen",
+    "type": "verb",
+    "meaning_vi": "gán cho, quy cho",
+    "example_de": "Er unterstellte mir böse Absichten.",
+    "example_vi": "Anh ta quy cho tôi ý đồ xấu."
+   },
+   {
+    "word": "verharmlosen",
+    "type": "verb",
+    "meaning_vi": "xem nhẹ, giảm nhẹ",
+    "example_de": "Man sollte die Gefahr nicht verharmlosen.",
+    "example_vi": "Không nên xem nhẹ mối nguy hiểm."
+   },
+   {
+    "word": "sich zuspitzen",
+    "type": "verb",
+    "meaning_vi": "trở nên gay gắt",
+    "example_de": "Der Konflikt spitzt sich immer weiter zu.",
+    "example_vi": "Xung đột ngày càng gay gắt."
+   },
+   {
+    "word": "darlegen",
+    "type": "verb",
+    "meaning_vi": "trình bày, giải trình",
+    "example_de": "Bitte legen Sie Ihre Gründe ausführlich dar.",
+    "example_vi": "Xin trình bày chi tiết lý do của ông/bà."
+   },
+   {
+    "word": "gleichwohl",
+    "type": "adverb",
+    "meaning_vi": "tuy vậy",
+    "example_de": "Der Einwand ist berechtigt, gleichwohl überzeugt er mich nicht.",
+    "example_vi": "Phản biện có lý, tuy vậy nó không thuyết phục tôi."
+   },
+   {
+    "word": "nichtsdestotrotz",
+    "type": "adverb",
+    "meaning_vi": "dù vậy",
+    "example_de": "Die Kritik war hart, nichtsdestotrotz machte sie weiter.",
+    "example_vi": "Lời phê bình gay gắt, dù vậy cô ấy vẫn tiếp tục."
+   },
+   {
+    "word": "demzufolge",
+    "type": "adverb",
+    "meaning_vi": "theo đó, do vậy",
+    "example_de": "Die Nachfrage sinkt, demzufolge fallen die Preise.",
+    "example_vi": "Nhu cầu giảm, do vậy giá hạ."
+   },
+   {
+    "word": "ungeachtet",
+    "type": "preposition",
+    "meaning_vi": "bất chấp",
+    "example_de": "Ungeachtet aller Warnungen stieg er auf den Gipfel.",
+    "example_vi": "Bất chấp mọi cảnh báo, anh ấy leo lên đỉnh."
+   },
+   {
+    "word": "einleuchtend",
+    "type": "adjective",
+    "meaning_vi": "dễ hiểu, hợp lý",
+    "example_de": "Ihre Erklärung klingt einleuchtend.",
+    "example_vi": "Lời giải thích của cô ấy nghe hợp lý."
+   }
+  ],
+  "topic_vi": "Hùng biện & lập luận"
+ },
+ {
+  "level": "C1",
+  "topic": "Recht & Verwaltung",
+  "words": [
+   {
+    "word": "Verordnung",
+    "article": "die",
+    "plural": "Verordnungen",
+    "type": "noun",
+    "meaning_vi": "nghị định, quy định",
+    "example_de": "Die Verordnung tritt am 1. Juli in Kraft.",
+    "example_vi": "Nghị định có hiệu lực từ ngày 1 tháng Bảy."
+   },
+   {
+    "word": "Haftung",
+    "article": "die",
+    "plural": "Haftungen",
+    "type": "noun",
+    "meaning_vi": "trách nhiệm pháp lý",
+    "example_de": "Für Garderobe übernehmen wir keine Haftung.",
+    "example_vi": "Chúng tôi không chịu trách nhiệm về đồ gửi."
+   },
+   {
+    "word": "Anspruch",
+    "article": "der",
+    "plural": "Ansprüche",
+    "type": "noun",
+    "meaning_vi": "quyền đòi hỏi, yêu cầu",
+    "example_de": "Sie hat Anspruch auf eine Entschädigung.",
+    "example_vi": "Cô ấy có quyền được bồi thường."
+   },
+   {
+    "word": "Entschädigung",
+    "article": "die",
+    "plural": "Entschädigungen",
+    "type": "noun",
+    "meaning_vi": "sự bồi thường",
+    "example_de": "Die Fluggesellschaft zahlte eine hohe Entschädigung.",
+    "example_vi": "Hãng hàng không đã trả khoản bồi thường lớn."
+   },
+   {
+    "word": "Bescheid",
+    "article": "der",
+    "plural": "Bescheide",
+    "type": "noun",
+    "meaning_vi": "thông báo, quyết định hành chính",
+    "example_de": "Gegen den Bescheid können Sie innerhalb eines Monats vorgehen.",
+    "example_vi": "Ông/bà có thể khiếu nại quyết định trong vòng một tháng."
+   },
+   {
+    "word": "Berufung",
+    "article": "die",
+    "plural": "Berufungen",
+    "type": "noun",
+    "meaning_vi": "kháng cáo, sự bổ nhiệm",
+    "example_de": "Der Verteidiger legte sofort Berufung ein.",
+    "example_vi": "Luật sư bào chữa lập tức kháng cáo."
+   },
+   {
+    "word": "Klausel",
+    "article": "die",
+    "plural": "Klauseln",
+    "type": "noun",
+    "meaning_vi": "điều khoản",
+    "example_de": "Diese Klausel im Vertrag ist unwirksam.",
+    "example_vi": "Điều khoản này trong hợp đồng không có hiệu lực."
+   },
+   {
+    "word": "Vollmacht",
+    "article": "die",
+    "plural": "Vollmachten",
+    "type": "noun",
+    "meaning_vi": "giấy ủy quyền",
+    "example_de": "Ohne Vollmacht darf ich das Paket nicht herausgeben.",
+    "example_vi": "Không có giấy ủy quyền tôi không được giao bưu kiện."
+   },
+   {
+    "word": "Vergehen",
+    "article": "das",
+    "plural": "Vergehen",
+    "type": "noun",
+    "meaning_vi": "hành vi vi phạm",
+    "example_de": "Schwarzfahren ist kein harmloses Vergehen.",
+    "example_vi": "Đi tàu lậu vé không phải vi phạm vô hại."
+   },
+   {
+    "word": "Bürokratie",
+    "article": "die",
+    "plural": "Bürokratien",
+    "type": "noun",
+    "meaning_vi": "bộ máy quan liêu",
+    "example_de": "Unternehmer klagen über die ausufernde Bürokratie.",
+    "example_vi": "Doanh nhân than phiền về bộ máy quan liêu phình to."
+   },
+   {
+    "word": "Auflage",
+    "article": "die",
+    "plural": "Auflagen",
+    "type": "noun",
+    "meaning_vi": "điều kiện bắt buộc, số lượng ấn bản",
+    "example_de": "Die Genehmigung ist an strenge Auflagen geknüpft.",
+    "example_vi": "Giấy phép gắn với những điều kiện nghiêm ngặt."
+   },
+   {
+    "word": "verjähren",
+    "type": "verb",
+    "meaning_vi": "hết thời hiệu",
+    "example_de": "Mord verjährt in Deutschland nicht.",
+    "example_vi": "Ở Đức tội giết người không hết thời hiệu."
+   },
+   {
+    "word": "verstoßen",
+    "type": "verb",
+    "meaning_vi": "vi phạm",
+    "example_de": "Wer gegen die Regeln verstößt, wird ausgeschlossen.",
+    "example_vi": "Ai vi phạm quy tắc sẽ bị loại."
+   },
+   {
+    "word": "haften",
+    "type": "verb",
+    "meaning_vi": "chịu trách nhiệm, bám dính",
+    "example_de": "Eltern haften für ihre Kinder.",
+    "example_vi": "Cha mẹ chịu trách nhiệm về con cái."
+   },
+   {
+    "word": "genehmigen",
+    "type": "verb",
+    "meaning_vi": "phê duyệt",
+    "example_de": "Das Bauamt hat den Antrag genehmigt.",
+    "example_vi": "Sở xây dựng đã phê duyệt đơn."
+   },
+   {
+    "word": "erlassen",
+    "type": "verb",
+    "meaning_vi": "ban hành, miễn cho",
+    "example_de": "Die Stadt erließ ein nächtliches Alkoholverbot.",
+    "example_vi": "Thành phố ban hành lệnh cấm rượu ban đêm."
+   },
+   {
+    "word": "anfechten",
+    "type": "verb",
+    "meaning_vi": "kháng nghị, phản đối hiệu lực",
+    "example_de": "Die Erben wollen das Testament anfechten.",
+    "example_vi": "Những người thừa kế muốn phản đối di chúc."
+   },
+   {
+    "word": "rechtskräftig",
+    "type": "adjective",
+    "meaning_vi": "có hiệu lực pháp lý",
+    "example_de": "Das Urteil ist noch nicht rechtskräftig.",
+    "example_vi": "Phán quyết chưa có hiệu lực pháp lý."
+   },
+   {
+    "word": "fristgerecht",
+    "type": "adjective",
+    "meaning_vi": "đúng hạn",
+    "example_de": "Die Kündigung ging fristgerecht ein.",
+    "example_vi": "Đơn chấm dứt hợp đồng đã đến đúng hạn."
+   },
+   {
+    "word": "befristet",
+    "type": "adjective",
+    "meaning_vi": "có thời hạn",
+    "example_de": "Ihr Arbeitsvertrag ist auf zwei Jahre befristet.",
+    "example_vi": "Hợp đồng lao động của cô ấy có thời hạn hai năm."
+   }
+  ],
+  "topic_vi": "Pháp luật & hành chính"
+ },
+ {
+  "level": "C1",
+  "topic": "Medizin & Ethik",
+  "words": [
+   {
+    "word": "Ethik",
+    "article": "die",
+    "plural": "Ethiken",
+    "type": "noun",
+    "meaning_vi": "đạo đức học",
+    "example_de": "Die Ethik in der Medizin stellt uns vor schwierige Fragen.",
+    "example_vi": "Đạo đức y học đặt ra cho ta những câu hỏi khó."
+   },
+   {
+    "word": "Diagnose",
+    "article": "die",
+    "plural": "Diagnosen",
+    "type": "noun",
+    "meaning_vi": "chẩn đoán",
+    "example_de": "Die Diagnose traf die Familie völlig unvorbereitet.",
+    "example_vi": "Chẩn đoán khiến gia đình hoàn toàn bất ngờ."
+   },
+   {
+    "word": "Nebenwirkung",
+    "article": "die",
+    "plural": "Nebenwirkungen",
+    "type": "noun",
+    "meaning_vi": "tác dụng phụ",
+    "example_de": "Als Nebenwirkung kann Übelkeit auftreten.",
+    "example_vi": "Buồn nôn có thể xuất hiện như một tác dụng phụ."
+   },
+   {
+    "word": "Vorbeugung",
+    "article": "die",
+    "plural": "Vorbeugungen",
+    "type": "noun",
+    "meaning_vi": "sự phòng ngừa",
+    "example_de": "Zur Vorbeugung empfiehlt die Ärztin regelmäßigen Sport.",
+    "example_vi": "Để phòng ngừa, bác sĩ khuyên tập thể thao đều đặn."
+   },
+   {
+    "word": "Seuche",
+    "article": "die",
+    "plural": "Seuchen",
+    "type": "noun",
+    "meaning_vi": "dịch bệnh",
+    "example_de": "Die Seuche breitete sich entlang der Handelswege aus.",
+    "example_vi": "Dịch bệnh lan theo các tuyến thương mại."
+   },
+   {
+    "word": "Immunsystem",
+    "article": "das",
+    "plural": "Immunsysteme",
+    "type": "noun",
+    "meaning_vi": "hệ miễn dịch",
+    "example_de": "Schlafmangel schwächt das Immunsystem.",
+    "example_vi": "Thiếu ngủ làm suy yếu hệ miễn dịch."
+   },
+   {
+    "word": "Eingriff",
+    "article": "der",
+    "plural": "Eingriffe",
+    "type": "noun",
+    "meaning_vi": "ca can thiệp, sự can thiệp",
+    "example_de": "Der Eingriff erfolgt unter örtlicher Betäubung.",
+    "example_vi": "Ca can thiệp được thực hiện dưới gây tê cục bộ."
+   },
+   {
+    "word": "Sterbehilfe",
+    "article": "die",
+    "type": "noun",
+    "meaning_vi": "trợ tử",
+    "example_de": "Über Sterbehilfe wird seit Jahrzehnten gestritten.",
+    "example_vi": "Trợ tử đã được tranh cãi hàng thập kỷ."
+   },
+   {
+    "word": "Würde",
+    "article": "die",
+    "plural": "Würden",
+    "type": "noun",
+    "meaning_vi": "phẩm giá",
+    "example_de": "Die Würde des Menschen ist unantastbar.",
+    "example_vi": "Phẩm giá con người là bất khả xâm phạm."
+   },
+   {
+    "word": "Dilemma",
+    "article": "das",
+    "plural": "Dilemmas",
+    "type": "noun",
+    "meaning_vi": "tình thế tiến thoái lưỡng nan",
+    "example_de": "Die Ärzte standen vor einem moralischen Dilemma.",
+    "example_vi": "Các bác sĩ đứng trước tình thế khó xử về đạo đức."
+   },
+   {
+    "word": "Gewissen",
+    "article": "das",
+    "plural": "Gewissen",
+    "type": "noun",
+    "meaning_vi": "lương tâm",
+    "example_de": "Das kann ich mit meinem Gewissen nicht vereinbaren.",
+    "example_vi": "Tôi không thể làm điều trái lương tâm."
+   },
+   {
+    "word": "Früherkennung",
+    "article": "die",
+    "type": "noun",
+    "meaning_vi": "phát hiện sớm",
+    "example_de": "Dank der Früherkennung sind die Heilungschancen gut.",
+    "example_vi": "Nhờ phát hiện sớm, cơ hội chữa khỏi là tốt."
+   },
+   {
+    "word": "lindern",
+    "type": "verb",
+    "meaning_vi": "làm dịu",
+    "example_de": "Die Salbe lindert den Juckreiz.",
+    "example_vi": "Thuốc mỡ làm dịu cơn ngứa."
+   },
+   {
+    "word": "verabreichen",
+    "type": "verb",
+    "meaning_vi": "cho dùng (thuốc)",
+    "example_de": "Die Pflegekraft verabreicht das Mittel alle vier Stunden.",
+    "example_vi": "Điều dưỡng cho dùng thuốc bốn tiếng một lần."
+   },
+   {
+    "word": "genesen",
+    "type": "verb",
+    "meaning_vi": "bình phục",
+    "example_de": "Er ist nach langer Krankheit genesen.",
+    "example_vi": "Anh ấy đã bình phục sau thời gian dài bị bệnh."
+   },
+   {
+    "word": "verantworten",
+    "type": "verb",
+    "meaning_vi": "chịu trách nhiệm về",
+    "example_de": "Diese Entscheidung kann ich nicht verantworten.",
+    "example_vi": "Tôi không thể chịu trách nhiệm về quyết định này."
+   },
+   {
+    "word": "chronisch",
+    "type": "adjective",
+    "meaning_vi": "mãn tính",
+    "example_de": "Sie leidet an chronischen Kopfschmerzen.",
+    "example_vi": "Cô ấy bị đau đầu mãn tính."
+   },
+   {
+    "word": "ansteckend",
+    "type": "adjective",
+    "meaning_vi": "lây nhiễm",
+    "example_de": "Die Krankheit ist hoch ansteckend.",
+    "example_vi": "Căn bệnh rất dễ lây."
+   },
+   {
+    "word": "unheilbar",
+    "type": "adjective",
+    "meaning_vi": "không thể chữa khỏi",
+    "example_de": "Früher galt diese Infektion als unheilbar.",
+    "example_vi": "Trước đây bệnh nhiễm trùng này được coi là không thể chữa."
+   },
+   {
+    "word": "fragwürdig",
+    "type": "adjective",
+    "meaning_vi": "đáng ngờ",
+    "example_de": "Die Methoden der Klinik sind äußerst fragwürdig.",
+    "example_vi": "Các phương pháp của phòng khám vô cùng đáng ngờ."
+   }
+  ],
+  "topic_vi": "Y học & đạo đức"
+ },
+ {
+  "level": "C1",
+  "topic": "Sprache & Literatur",
+  "words": [
+   {
+    "word": "Redewendung",
+    "article": "die",
+    "plural": "Redewendungen",
+    "type": "noun",
+    "meaning_vi": "thành ngữ",
+    "example_de": "Diese Redewendung lässt sich kaum wörtlich übersetzen.",
+    "example_vi": "Thành ngữ này khó dịch từng chữ."
+   },
+   {
+    "word": "Wortschatz",
+    "article": "der",
+    "plural": "Wortschätze",
+    "type": "noun",
+    "meaning_vi": "vốn từ vựng",
+    "example_de": "Durch das Lesen erweitert man seinen Wortschatz.",
+    "example_vi": "Đọc sách giúp mở rộng vốn từ."
+   },
+   {
+    "word": "Mundart",
+    "article": "die",
+    "plural": "Mundarten",
+    "type": "noun",
+    "meaning_vi": "phương ngữ",
+    "example_de": "Im Dorf wird noch die alte Mundart gesprochen.",
+    "example_vi": "Trong làng vẫn nói phương ngữ cổ."
+   },
+   {
+    "word": "Metapher",
+    "article": "die",
+    "plural": "Metaphern",
+    "type": "noun",
+    "meaning_vi": "phép ẩn dụ",
+    "example_de": "Das Meer dient im Gedicht als Metapher für Freiheit.",
+    "example_vi": "Biển trong bài thơ là ẩn dụ cho tự do."
+   },
+   {
+    "word": "Erzähler",
+    "article": "der",
+    "plural": "Erzähler",
+    "type": "noun",
+    "meaning_vi": "người kể chuyện",
+    "example_de": "Der Erzähler weiß mehr als die Figuren.",
+    "example_vi": "Người kể chuyện biết nhiều hơn các nhân vật."
+   },
+   {
+    "word": "Lyrik",
+    "article": "die",
+    "type": "noun",
+    "meaning_vi": "thơ trữ tình",
+    "example_de": "Ihre Lyrik ist von der Natur inspiriert.",
+    "example_vi": "Thơ của bà lấy cảm hứng từ thiên nhiên."
+   },
+   {
+    "word": "Gattung",
+    "article": "die",
+    "plural": "Gattungen",
+    "type": "noun",
+    "meaning_vi": "thể loại, chi (sinh học)",
+    "example_de": "Die Novelle ist eine eigenständige literarische Gattung.",
+    "example_vi": "Truyện vừa là một thể loại văn học độc lập."
+   },
+   {
+    "word": "Entwurf",
+    "article": "der",
+    "plural": "Entwürfe",
+    "type": "noun",
+    "meaning_vi": "bản nháp, bản phác thảo",
+    "example_de": "Der erste Entwurf des Kapitels war viel länger.",
+    "example_vi": "Bản nháp đầu của chương dài hơn nhiều."
+   },
+   {
+    "word": "Überlieferung",
+    "article": "die",
+    "plural": "Überlieferungen",
+    "type": "noun",
+    "meaning_vi": "sự lưu truyền, truyền thuyết",
+    "example_de": "Nach der Überlieferung gründete ein Mönch die Stadt.",
+    "example_vi": "Theo truyền thuyết, một tu sĩ đã lập nên thành phố."
+   },
+   {
+    "word": "Mehrdeutigkeit",
+    "article": "die",
+    "plural": "Mehrdeutigkeiten",
+    "type": "noun",
+    "meaning_vi": "tính đa nghĩa",
+    "example_de": "Die Mehrdeutigkeit des Schlusses ist beabsichtigt.",
+    "example_vi": "Tính đa nghĩa của đoạn kết là có chủ ý."
+   },
+   {
+    "word": "Sprachgebrauch",
+    "article": "der",
+    "plural": "Sprachgebräuche",
+    "type": "noun",
+    "meaning_vi": "cách dùng ngôn ngữ",
+    "example_de": "Im heutigen Sprachgebrauch ist das Wort veraltet.",
+    "example_vi": "Trong cách dùng ngôn ngữ ngày nay từ này đã lỗi thời."
+   },
+   {
+    "word": "verfassen",
+    "type": "verb",
+    "meaning_vi": "soạn thảo, sáng tác",
+    "example_de": "Sie verfasste ihre Memoiren im hohen Alter.",
+    "example_vi": "Bà viết hồi ký khi tuổi đã cao."
+   },
+   {
+    "word": "umschreiben",
+    "type": "verb",
+    "meaning_vi": "diễn đạt cách khác",
+    "example_de": "Wenn mir ein Wort fehlt, umschreibe ich es.",
+    "example_vi": "Khi thiếu từ, tôi diễn đạt cách khác."
+   },
+   {
+    "word": "anspielen",
+    "type": "verb",
+    "meaning_vi": "ám chỉ",
+    "example_de": "Mit dem Titel spielt der Autor auf Goethe an.",
+    "example_vi": "Với nhan đề, tác giả ám chỉ Goethe."
+   },
+   {
+    "word": "schildern",
+    "type": "verb",
+    "meaning_vi": "mô tả, kể lại",
+    "example_de": "Der Roman schildert den Alltag einer Bergbaufamilie.",
+    "example_vi": "Tiểu thuyết mô tả đời thường của một gia đình thợ mỏ."
+   },
+   {
+    "word": "verkörpern",
+    "type": "verb",
+    "meaning_vi": "hiện thân, đóng vai",
+    "example_de": "Die Hauptfigur verkörpert den Geist ihrer Zeit.",
+    "example_vi": "Nhân vật chính là hiện thân của tinh thần thời đại."
+   },
+   {
+    "word": "bildhaft",
+    "type": "adjective",
+    "meaning_vi": "giàu hình ảnh",
+    "example_de": "Seine bildhafte Sprache fesselt die Leser.",
+    "example_vi": "Ngôn ngữ giàu hình ảnh của ông cuốn hút độc giả."
+   },
+   {
+    "word": "prägnant",
+    "type": "adjective",
+    "meaning_vi": "súc tích",
+    "example_de": "Fassen Sie den Text prägnant zusammen.",
+    "example_vi": "Hãy tóm tắt văn bản một cách súc tích."
+   },
+   {
+    "word": "geläufig",
+    "type": "adjective",
+    "meaning_vi": "quen thuộc, thông dụng",
+    "example_de": "Dieser Ausdruck ist mir nicht geläufig.",
+    "example_vi": "Cách diễn đạt này không quen thuộc với tôi."
+   },
+   {
+    "word": "abwertend",
+    "type": "adjective",
+    "meaning_vi": "mang tính miệt thị",
+    "example_de": "Das Wort wird heute meist abwertend gebraucht.",
+    "example_vi": "Ngày nay từ này thường được dùng với nghĩa miệt thị."
+   }
+  ],
+  "topic_vi": "Ngôn ngữ & văn học"
+ },
+ {
+  "level": "C1",
+  "topic": "Charakter & Verhalten",
+  "words": [
+   {
+    "word": "Zurückhaltung",
+    "article": "die",
+    "type": "noun",
+    "meaning_vi": "sự dè dặt, kín đáo",
+    "example_de": "Auf die Pläne reagierte die Presse mit Zurückhaltung.",
+    "example_vi": "Báo chí phản ứng dè dặt với kế hoạch."
+   },
+   {
+    "word": "Rücksichtslosigkeit",
+    "article": "die",
+    "plural": "Rücksichtslosigkeiten",
+    "type": "noun",
+    "meaning_vi": "sự thiếu quan tâm đến người khác",
+    "example_de": "Seine Rücksichtslosigkeit im Verkehr ist erschreckend.",
+    "example_vi": "Sự bất cần của anh ta khi tham gia giao thông thật đáng sợ."
+   },
+   {
+    "word": "Hochmut",
+    "article": "der",
+    "type": "noun",
+    "meaning_vi": "sự kiêu ngạo",
+    "example_de": "Hochmut kommt vor dem Fall.",
+    "example_vi": "Kiêu ngạo đi trước, vấp ngã theo sau."
+   },
+   {
+    "word": "Einfühlungsvermögen",
+    "article": "das",
+    "type": "noun",
+    "meaning_vi": "khả năng đồng cảm",
+    "example_de": "In der Pflege ist Einfühlungsvermögen unverzichtbar.",
+    "example_vi": "Trong nghề điều dưỡng, khả năng đồng cảm là không thể thiếu."
+   },
+   {
+    "word": "Willkür",
+    "article": "die",
+    "type": "noun",
+    "meaning_vi": "sự tùy tiện, độc đoán",
+    "example_de": "Die Gefangenen waren der Willkür der Wärter ausgeliefert.",
+    "example_vi": "Tù nhân phải chịu sự độc đoán của cai ngục."
+   },
+   {
+    "word": "Gleichgültigkeit",
+    "article": "die",
+    "type": "noun",
+    "meaning_vi": "sự thờ ơ",
+    "example_de": "Ihre Gleichgültigkeit verletzte ihn mehr als jeder Streit.",
+    "example_vi": "Sự thờ ơ của cô ấy làm anh tổn thương hơn mọi cuộc cãi vã."
+   },
+   {
+    "word": "Bescheidenheit",
+    "article": "die",
+    "type": "noun",
+    "meaning_vi": "sự khiêm tốn",
+    "example_de": "Trotz des Ruhms hat sie ihre Bescheidenheit bewahrt.",
+    "example_vi": "Dù nổi tiếng, cô ấy vẫn giữ được sự khiêm tốn."
+   },
+   {
+    "word": "zögern",
+    "type": "verb",
+    "meaning_vi": "do dự",
+    "example_de": "Zögern Sie nicht, mich anzurufen.",
+    "example_vi": "Đừng ngần ngại gọi cho tôi."
+   },
+   {
+    "word": "prahlen",
+    "type": "verb",
+    "meaning_vi": "khoe khoang",
+    "example_de": "Er prahlt ständig mit seinen Erfolgen.",
+    "example_vi": "Anh ta liên tục khoe khoang thành công."
+   },
+   {
+    "word": "nachgeben",
+    "type": "verb",
+    "meaning_vi": "nhượng bộ",
+    "example_de": "Nach langem Streit gab sie schließlich nach.",
+    "example_vi": "Sau cuộc cãi vã dài, cuối cùng cô ấy nhượng bộ."
+   },
+   {
+    "word": "heucheln",
+    "type": "verb",
+    "meaning_vi": "giả vờ",
+    "example_de": "Sie heuchelte Interesse an seinem Vortrag.",
+    "example_vi": "Cô ấy giả vờ quan tâm đến bài nói của anh ta."
+   },
+   {
+    "word": "missachten",
+    "type": "verb",
+    "meaning_vi": "coi thường, không tuân thủ",
+    "example_de": "Der Fahrer missachtete die rote Ampel.",
+    "example_vi": "Tài xế đã vượt đèn đỏ."
+   },
+   {
+    "word": "aufgeschlossen",
+    "type": "adjective",
+    "meaning_vi": "cởi mở",
+    "example_de": "Das Team ist jung und aufgeschlossen für Neues.",
+    "example_vi": "Nhóm trẻ trung và cởi mở với cái mới."
+   },
+   {
+    "word": "umsichtig",
+    "type": "adjective",
+    "meaning_vi": "thận trọng, chu đáo",
+    "example_de": "Dank ihres umsichtigen Handelns wurde niemand verletzt.",
+    "example_vi": "Nhờ cách xử lý chu đáo của cô ấy, không ai bị thương."
+   },
+   {
+    "word": "unbeirrt",
+    "type": "adjective",
+    "meaning_vi": "kiên định, không nao núng",
+    "example_de": "Unbeirrt von der Kritik verfolgte er seinen Weg.",
+    "example_vi": "Không nao núng trước chỉ trích, anh ấy theo đuổi con đường của mình."
+   },
+   {
+    "word": "heimtückisch",
+    "type": "adjective",
+    "meaning_vi": "nham hiểm",
+    "example_de": "Es war ein heimtückischer Angriff von hinten.",
+    "example_vi": "Đó là cú tấn công nham hiểm từ phía sau."
+   },
+   {
+    "word": "leichtfertig",
+    "type": "adjective",
+    "meaning_vi": "khinh suất",
+    "example_de": "Er setzte sein Vermögen leichtfertig aufs Spiel.",
+    "example_vi": "Anh ta khinh suất đem tài sản ra mạo hiểm."
+   },
+   {
+    "word": "gewissenhaft",
+    "type": "adjective",
+    "meaning_vi": "tận tâm, cẩn thận",
+    "example_de": "Sie erledigt jede Aufgabe gewissenhaft.",
+    "example_vi": "Cô ấy hoàn thành mọi nhiệm vụ một cách tận tâm."
+   },
+   {
+    "word": "überheblich",
+    "type": "adjective",
+    "meaning_vi": "ngạo mạn",
+    "example_de": "Sein überheblicher Ton stößt viele ab.",
+    "example_vi": "Giọng ngạo mạn của anh ta khiến nhiều người khó chịu."
+   },
+   {
+    "word": "unermüdlich",
+    "type": "adjective",
+    "meaning_vi": "không mệt mỏi",
+    "example_de": "Unermüdlich kämpfte sie für die Rechte der Arbeiter.",
+    "example_vi": "Bà đấu tranh không mệt mỏi cho quyền của công nhân."
+   }
+  ],
+  "topic_vi": "Tính cách & hành vi"
+ },
+ {
+  "level": "C1",
+  "topic": "Nomen-Verb-Verbindungen & Wendungen",
+  "words": [
+   {
+    "word": "in Betracht ziehen",
+    "type": "phrase",
+    "meaning_vi": "xem xét, tính đến",
+    "example_de": "Wir sollten auch andere Möglichkeiten in Betracht ziehen.",
+    "example_vi": "Chúng ta nên xem xét cả những khả năng khác."
+   },
+   {
+    "word": "zur Verfügung stehen",
+    "type": "phrase",
+    "meaning_vi": "có sẵn để dùng",
+    "example_de": "Für Fragen werde ich Ihnen gern zur Verfügung stehen.",
+    "example_vi": "Tôi sẵn lòng giải đáp các câu hỏi của quý vị."
+   },
+   {
+    "word": "in Frage stellen",
+    "type": "phrase",
+    "meaning_vi": "đặt nghi vấn",
+    "example_de": "Niemand wollte ihre Kompetenz in Frage stellen.",
+    "example_vi": "Không ai muốn nghi ngờ năng lực của cô ấy."
+   },
+   {
+    "word": "Rücksicht nehmen",
+    "type": "phrase",
+    "meaning_vi": "quan tâm, để ý đến người khác",
+    "example_de": "Im Straßenverkehr muss man aufeinander Rücksicht nehmen.",
+    "example_vi": "Khi tham gia giao thông phải để ý đến nhau."
+   },
+   {
+    "word": "zum Ausdruck bringen",
+    "type": "phrase",
+    "meaning_vi": "bày tỏ",
+    "example_de": "Ich möchte meinen Dank zum Ausdruck bringen.",
+    "example_vi": "Tôi muốn bày tỏ lòng biết ơn."
+   },
+   {
+    "word": "in Kauf nehmen",
+    "type": "phrase",
+    "meaning_vi": "chấp nhận (điều bất lợi)",
+    "example_de": "Für die Ruhe würde ich den weiten Weg in Kauf nehmen.",
+    "example_vi": "Để có yên tĩnh tôi sẵn sàng chấp nhận quãng đường xa."
+   },
+   {
+    "word": "Kritik üben",
+    "type": "phrase",
+    "meaning_vi": "phê bình",
+    "example_de": "Auch die eigenen Anhänger wollten Kritik üben.",
+    "example_vi": "Cả những người ủng hộ cũng muốn lên tiếng phê bình."
+   },
+   {
+    "word": "eine Rolle spielen",
+    "type": "phrase",
+    "meaning_vi": "đóng vai trò",
+    "example_de": "Auch das Wetter kann dabei eine Rolle spielen.",
+    "example_vi": "Thời tiết cũng có thể đóng một vai trò trong việc này."
+   },
+   {
+    "word": "Stellung nehmen",
+    "type": "phrase",
+    "meaning_vi": "bày tỏ quan điểm",
+    "example_de": "Der Sprecher wollte zu den Vorwürfen nicht Stellung nehmen.",
+    "example_vi": "Người phát ngôn không muốn bình luận về các cáo buộc."
+   },
+   {
+    "word": "in Anspruch nehmen",
+    "type": "phrase",
+    "meaning_vi": "sử dụng (dịch vụ), chiếm (thời gian)",
+    "example_de": "Eltern können eine kostenlose Beratung in Anspruch nehmen.",
+    "example_vi": "Phụ huynh có thể sử dụng dịch vụ tư vấn miễn phí."
+   },
+   {
+    "word": "auf der Hand liegen",
+    "type": "phrase",
+    "meaning_vi": "rõ ràng, hiển nhiên",
+    "example_de": "Die Gründe dürften auf der Hand liegen.",
+    "example_vi": "Các lý do hẳn là hiển nhiên."
+   },
+   {
+    "word": "unter Beweis stellen",
+    "type": "phrase",
+    "meaning_vi": "chứng tỏ",
+    "example_de": "Im Finale konnte er sein Talent unter Beweis stellen.",
+    "example_vi": "Trong trận chung kết anh ấy đã chứng tỏ được tài năng."
+   },
+   {
+    "word": "den Faden verlieren",
+    "type": "phrase",
+    "meaning_vi": "mất mạch (khi nói)",
+    "example_de": "Bei so vielen Zwischenfragen kann man leicht den Faden verlieren.",
+    "example_vi": "Với nhiều câu hỏi xen ngang như vậy rất dễ mất mạch."
+   },
+   {
+    "word": "ins Gewicht fallen",
+    "type": "phrase",
+    "meaning_vi": "có ý nghĩa đáng kể",
+    "example_de": "Die zusätzlichen Kosten werden kaum ins Gewicht fallen.",
+    "example_vi": "Chi phí thêm sẽ hầu như không đáng kể."
+   },
+   {
+    "word": "auf dem Spiel stehen",
+    "type": "phrase",
+    "meaning_vi": "bị đe dọa, có nguy cơ mất",
+    "example_de": "Bei der Abstimmung wird viel auf dem Spiel stehen.",
+    "example_vi": "Cuộc bỏ phiếu này có nhiều điều hệ trọng có thể mất."
+   },
+   {
+    "word": "sich im Klaren sein",
+    "type": "phrase",
+    "meaning_vi": "nhận thức rõ",
+    "example_de": "Man muss sich über die Folgen im Klaren sein.",
+    "example_vi": "Phải nhận thức rõ về hậu quả."
+   },
+   {
+    "word": "außer Acht lassen",
+    "type": "phrase",
+    "meaning_vi": "bỏ qua, không để ý",
+    "example_de": "Diesen Faktor dürfen wir nicht außer Acht lassen.",
+    "example_vi": "Chúng ta không được bỏ qua yếu tố này."
+   },
+   {
+    "word": "zur Sprache bringen",
+    "type": "phrase",
+    "meaning_vi": "nêu ra (để bàn)",
+    "example_de": "Ich werde das Problem in der Sitzung zur Sprache bringen.",
+    "example_vi": "Tôi sẽ nêu vấn đề này trong cuộc họp."
+   },
+   {
+    "word": "Abstand nehmen",
+    "type": "phrase",
+    "meaning_vi": "từ bỏ ý định, giữ khoảng cách",
+    "example_de": "Der Investor will von dem Kauf Abstand nehmen.",
+    "example_vi": "Nhà đầu tư muốn từ bỏ việc mua."
+   },
+   {
+    "word": "im Vordergrund stehen",
+    "type": "phrase",
+    "meaning_vi": "là trọng tâm",
+    "example_de": "Bei der Reform soll das Wohl der Kinder im Vordergrund stehen.",
+    "example_vi": "Trong cải cách, lợi ích của trẻ em phải là trọng tâm."
+   }
+  ],
+  "topic_vi": "Cụm danh từ và động từ"
+ }
+]

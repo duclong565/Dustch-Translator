@@ -14,6 +14,8 @@ struct WidgetWord: Codable, Equatable {
     var example: String?
     var box: Int?
     var due: Date?
+    /// From the built-in lists, not in the notebook yet.
+    var preview: Bool?
 }
 
 /// Reads the app's own files. The extension is sandboxed, with a read-only exception for this one folder
@@ -40,8 +42,11 @@ enum WidgetData {
     }
 
     /// The same five words all day, the ones waiting for review first.
+    /// then words coming up next when the notebook is still short.
     static func today(_ all: [WidgetWord], now: Date) -> [WidgetWord] {
-        Array(all.sorted { ($0.due ?? .distantPast) < ($1.due ?? .distantPast) }.prefix(5))
+        let next = (try? JSONDecoder().decode([WidgetWord].self, from: Data(contentsOf: folder.appendingPathComponent("upcoming.json")))) ?? []
+        let mine = all.sorted { ($0.due ?? .distantPast) < ($1.due ?? .distantPast) }
+        return Array((mine + next.map { w in var p = w; p.preview = true; return p }).prefix(5))
     }
 }
 
@@ -123,7 +128,7 @@ struct WordView: View {
             if let w = entry.word {
                 VStack(alignment: .leading, spacing: 4) {
                     HStack {
-                        Text("\(entry.position) trong \(entry.count)").font(p.font(11, .semibold)).foregroundStyle(p.sub)
+                        Text(w.preview == true ? "Sắp học" : "\(entry.position) trong \(entry.count)").font(p.font(11, .semibold)).foregroundStyle(p.sub)
                         Spacer()
                         Text(stage(w.box)).font(.system(size: 14))
                     }

@@ -4,11 +4,12 @@ import SwiftUI
 import Translation
 
 enum SettingsTab: String, CaseIterable, Identifiable {
-    case settings, words, review
+    case settings, packs, words, review
     var id: String { rawValue }
     var label: String {
         switch self {
         case .settings: return "⚙️ Cài đặt"
+        case .packs: return "📚 Kho từ"
         case .words: return "💗 Sổ từ"
         case .review: return "🃏 Ôn tập"
         }
@@ -51,7 +52,7 @@ struct SettingsRootView: View {
                     Button { router.tab = tab } label: {
                         HStack(spacing: 6) {
                             if t.isPixel {
-                                t.sprite(tab == .settings ? .flower : (tab == .words ? .heart : .strawberry), scale: 1.5)
+                                t.sprite([.settings: .flower, .packs: .sparkle, .words: .heart, .review: .strawberry][tab] ?? .heart, scale: 1.5)
                                 Text(String(tab.label.split(separator: " ", maxSplits: 1).last ?? ""))
                             } else {
                                 Text(tab.label)
@@ -79,6 +80,7 @@ struct SettingsRootView: View {
             Group {
                 switch router.tab {
                 case .settings: GeneralSettingsView()
+                case .packs: PacksView()
                 case .words: WordsView()
                 case .review: ReviewView()
                 }
@@ -408,7 +410,10 @@ struct WordRow: View {
                 Text(word.translation).font(currentUI.font(12)).foregroundStyle(t.subtext).lineLimit(2)
             }
             Spacer()
-            Button { VocabStore.shared.remove(word) } label: {
+            Button {
+                // A word from the lists would come back tomorrow, so deleting it also marks it as done there.
+                if word.source != nil { PackStore.shared.markKnown(word) } else { VocabStore.shared.remove(word) }
+            } label: {
                 Image(systemName: "trash").foregroundStyle(t.subtext)
             }
             .buttonStyle(.plain)
@@ -469,12 +474,15 @@ struct ReviewView: View {
                                 Text("„" + sentence + "“").italic(!t.isPixel).font(currentUI.font(12)).foregroundStyle(t.subtext)
                                     .multilineTextAlignment(.center).lineLimit(3)
                             } else if let ex = w.example {
-                                Text(ex).italic(!t.isPixel).font(currentUI.font(12)).foregroundStyle(t.subtext).multilineTextAlignment(.center)
+                                Text(ex).italic(!t.isPixel).font(currentUI.font(13, .semibold)).multilineTextAlignment(.center)
+                                if let tr = w.exampleTranslation {
+                                    Text(tr).font(currentUI.font(12)).foregroundStyle(t.subtext).multilineTextAlignment(.center)
+                                }
                             }
                         } else {
                             // Front: no article, no hint — guess first.
                             Text(w.word).font(currentUI.font(34, .heavy))
-                            Text(w.article == nil ? "Nghĩa là gì nhỉ?" : "der, die hay das? Nghĩa là gì?")
+                            Text(w.article == nil || w.pluralOnly == true ? "Nghĩa là gì nhỉ?" : "der, die hay das? Nghĩa là gì?")
                                 .font(currentUI.font(12)).foregroundStyle(t.subtext)
                         }
                     }
@@ -496,6 +504,13 @@ struct ReviewView: View {
                 Text(flipped ? "„Nhớ rồi“ → gặp lại sau 1, 2, 4, 8… ngày. „Chưa nhớ“ → ôn lại hôm nay."
                              : "Bấm vào thẻ để lật")
                     .font(currentUI.font(11)).foregroundStyle(t.subtext)
+                if let src = w.source {
+                    HStack(spacing: 8) {
+                        Text("Từ kho \(src)").font(currentUI.font(11)).foregroundStyle(t.subtext)
+                        Button("Biết rồi, bỏ từ này") { PackStore.shared.markKnown(w); next() }
+                            .buttonStyle(.plain).font(currentUI.font(11, .bold)).foregroundStyle(t.accent)
+                    }
+                }
                 Spacer()
             }
         }
@@ -516,7 +531,7 @@ struct ReviewView: View {
             Text(reviewed > 0 ? "Hôm nay bạn đã ôn \(reviewed) từ. Giỏi quá 💗" : "Không có từ nào cần ôn lúc này.")
                 .font(currentUI.font(14, .semibold)).foregroundStyle(t.text)
             if let nextDue = vocab.words.compactMap(\.due).filter({ $0 > Date() }).min() {
-                Text("Lượt ôn tiếp theo: " + nextDue.formatted(.relative(presentation: .named)))
+                Text("Lượt ôn tiếp theo: " + nextDue.formatted(Date.RelativeFormatStyle(presentation: .named, locale: Locale(identifier: "vi"))))
                     .font(currentUI.font(12)).foregroundStyle(t.subtext)
             }
             Button("Ôn thêm cho vui 🌷") { extra = true; next() }

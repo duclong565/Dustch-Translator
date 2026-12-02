@@ -1,0 +1,1722 @@
+[
+ {
+  "level": "A1",
+  "topic": "Person & Familie",
+  "words": [
+   {
+    "word": "Mutter",
+    "article": "die",
+    "plural": "Mütter",
+    "type": "noun",
+    "meaning_vi": "mẹ",
+    "example_de": "Meine Mutter kocht gern.",
+    "example_vi": "Mẹ tôi thích nấu ăn."
+   },
+   {
+    "word": "Vater",
+    "article": "der",
+    "plural": "Väter",
+    "type": "noun",
+    "meaning_vi": "bố, cha",
+    "example_de": "Mein Vater arbeitet heute nicht.",
+    "example_vi": "Hôm nay bố tôi không làm việc."
+   },
+   {
+    "word": "Eltern",
+    "article": "die",
+    "plural": "Eltern",
+    "type": "noun",
+    "meaning_vi": "bố mẹ",
+    "example_de": "Meine Eltern wohnen in Hanoi.",
+    "example_vi": "Bố mẹ tôi sống ở Hà Nội.",
+    "plural_only": true
+   },
+   {
+    "word": "Bruder",
+    "article": "der",
+    "plural": "Brüder",
+    "type": "noun",
+    "meaning_vi": "anh trai, em trai",
+    "example_de": "Mein Bruder ist zehn Jahre alt.",
+    "example_vi": "Em trai tôi mười tuổi."
+   },
+   {
+    "word": "Schwester",
+    "article": "die",
+    "plural": "Schwestern",
+    "type": "noun",
+    "meaning_vi": "chị gái, em gái",
+    "example_de": "Hast du eine Schwester?",
+    "example_vi": "Bạn có chị em gái không?"
+   },
+   {
+    "word": "Kind",
+    "article": "das",
+    "plural": "Kinder",
+    "type": "noun",
+    "meaning_vi": "đứa trẻ, con",
+    "example_de": "Das Kind spielt im Garten.",
+    "example_vi": "Đứa trẻ chơi trong vườn."
+   },
+   {
+    "word": "Sohn",
+    "article": "der",
+    "plural": "Söhne",
+    "type": "noun",
+    "meaning_vi": "con trai",
+    "example_de": "Ihr Sohn geht schon in die Schule.",
+    "example_vi": "Con trai cô ấy đã đi học rồi."
+   },
+   {
+    "word": "Tochter",
+    "article": "die",
+    "plural": "Töchter",
+    "type": "noun",
+    "meaning_vi": "con gái",
+    "example_de": "Unsere Tochter heißt Anna.",
+    "example_vi": "Con gái chúng tôi tên là Anna."
+   },
+   {
+    "word": "Großmutter",
+    "article": "die",
+    "plural": "Großmütter",
+    "type": "noun",
+    "meaning_vi": "bà",
+    "example_de": "Meine Großmutter ist achtzig.",
+    "example_vi": "Bà tôi tám mươi tuổi."
+   },
+   {
+    "word": "Großvater",
+    "article": "der",
+    "plural": "Großväter",
+    "type": "noun",
+    "meaning_vi": "ông",
+    "example_de": "Mein Großvater liest viel.",
+    "example_vi": "Ông tôi đọc sách nhiều."
+   },
+   {
+    "word": "Freund",
+    "article": "der",
+    "plural": "Freunde",
+    "type": "noun",
+    "meaning_vi": "bạn (nam), bạn trai",
+    "example_de": "Das ist mein Freund Paul.",
+    "example_vi": "Đây là bạn tôi, Paul."
+   },
+   {
+    "word": "Mann",
+    "article": "der",
+    "plural": "Männer",
+    "type": "noun",
+    "meaning_vi": "người đàn ông, chồng",
+    "example_de": "Der Mann trinkt einen Kaffee.",
+    "example_vi": "Người đàn ông uống một cốc cà phê."
+   },
+   {
+    "word": "Frau",
+    "article": "die",
+    "plural": "Frauen",
+    "type": "noun",
+    "meaning_vi": "người phụ nữ, vợ",
+    "example_de": "Die Frau kommt aus Spanien.",
+    "example_vi": "Người phụ nữ đến từ Tây Ban Nha."
+   },
+   {
+    "word": "Name",
+    "article": "der",
+    "plural": "Namen",
+    "type": "noun",
+    "meaning_vi": "tên",
+    "example_de": "Wie ist Ihr Name?",
+    "example_vi": "Tên của ông/bà là gì?"
+   },
+   {
+    "word": "Land",
+    "article": "das",
+    "plural": "Länder",
+    "type": "noun",
+    "meaning_vi": "đất nước",
+    "example_de": "Aus welchem Land kommst du?",
+    "example_vi": "Bạn đến từ nước nào?"
+   },
+   {
+    "word": "heißen",
+    "type": "verb",
+    "meaning_vi": "tên là",
+    "example_de": "Ich heiße Minh.",
+    "example_vi": "Tôi tên là Minh."
+   },
+   {
+    "word": "kommen",
+    "type": "verb",
+    "meaning_vi": "đến",
+    "example_de": "Sie kommt aus Vietnam.",
+    "example_vi": "Cô ấy đến từ Việt Nam."
+   },
+   {
+    "word": "wohnen",
+    "type": "verb",
+    "meaning_vi": "sống, ở",
+    "example_de": "Wir wohnen in Berlin.",
+    "example_vi": "Chúng tôi sống ở Berlin."
+   },
+   {
+    "word": "verheiratet",
+    "type": "adjective",
+    "meaning_vi": "đã kết hôn",
+    "example_de": "Er ist seit zwei Jahren verheiratet.",
+    "example_vi": "Anh ấy đã kết hôn được hai năm."
+   },
+   {
+    "word": "jung",
+    "type": "adjective",
+    "meaning_vi": "trẻ",
+    "example_de": "Meine Lehrerin ist noch jung.",
+    "example_vi": "Cô giáo tôi còn trẻ."
+   }
+  ],
+  "topic_vi": "Người & gia đình"
+ },
+ {
+  "level": "A1",
+  "topic": "Zeit & Kalender",
+  "words": [
+   {
+    "word": "Tag",
+    "article": "der",
+    "plural": "Tage",
+    "type": "noun",
+    "meaning_vi": "ngày",
+    "example_de": "Der Tag hat 24 Stunden.",
+    "example_vi": "Một ngày có 24 giờ."
+   },
+   {
+    "word": "Woche",
+    "article": "die",
+    "plural": "Wochen",
+    "type": "noun",
+    "meaning_vi": "tuần",
+    "example_de": "Nächste Woche habe ich Urlaub.",
+    "example_vi": "Tuần sau tôi được nghỉ phép."
+   },
+   {
+    "word": "Monat",
+    "article": "der",
+    "plural": "Monate",
+    "type": "noun",
+    "meaning_vi": "tháng",
+    "example_de": "Der Kurs dauert einen Monat.",
+    "example_vi": "Khóa học kéo dài một tháng."
+   },
+   {
+    "word": "Jahr",
+    "article": "das",
+    "plural": "Jahre",
+    "type": "noun",
+    "meaning_vi": "năm",
+    "example_de": "Ich lerne seit einem Jahr Deutsch.",
+    "example_vi": "Tôi học tiếng Đức được một năm rồi."
+   },
+   {
+    "word": "Stunde",
+    "article": "die",
+    "plural": "Stunden",
+    "type": "noun",
+    "meaning_vi": "giờ, tiếng đồng hồ",
+    "example_de": "Der Film dauert zwei Stunden.",
+    "example_vi": "Bộ phim kéo dài hai tiếng."
+   },
+   {
+    "word": "Minute",
+    "article": "die",
+    "plural": "Minuten",
+    "type": "noun",
+    "meaning_vi": "phút",
+    "example_de": "Der Bus kommt in fünf Minuten.",
+    "example_vi": "Năm phút nữa xe buýt đến."
+   },
+   {
+    "word": "Uhr",
+    "article": "die",
+    "plural": "Uhren",
+    "type": "noun",
+    "meaning_vi": "đồng hồ, giờ",
+    "example_de": "Die Uhr an der Wand ist neu.",
+    "example_vi": "Chiếc đồng hồ trên tường là đồng hồ mới."
+   },
+   {
+    "word": "Morgen",
+    "article": "der",
+    "plural": "Morgen",
+    "type": "noun",
+    "meaning_vi": "buổi sáng",
+    "example_de": "Am Morgen trinke ich Tee.",
+    "example_vi": "Buổi sáng tôi uống trà."
+   },
+   {
+    "word": "Abend",
+    "article": "der",
+    "plural": "Abende",
+    "type": "noun",
+    "meaning_vi": "buổi tối",
+    "example_de": "Am Abend sehen wir fern.",
+    "example_vi": "Buổi tối chúng tôi xem tivi."
+   },
+   {
+    "word": "Nacht",
+    "article": "die",
+    "plural": "Nächte",
+    "type": "noun",
+    "meaning_vi": "đêm",
+    "example_de": "In der Nacht ist es ruhig.",
+    "example_vi": "Ban đêm thì yên tĩnh."
+   },
+   {
+    "word": "Wochenende",
+    "article": "das",
+    "plural": "Wochenenden",
+    "type": "noun",
+    "meaning_vi": "cuối tuần",
+    "example_de": "Am Wochenende schlafe ich lange.",
+    "example_vi": "Cuối tuần tôi ngủ dậy muộn."
+   },
+   {
+    "word": "Geburtstag",
+    "article": "der",
+    "plural": "Geburtstage",
+    "type": "noun",
+    "meaning_vi": "sinh nhật",
+    "example_de": "Wann hast du Geburtstag?",
+    "example_vi": "Sinh nhật bạn là khi nào?"
+   },
+   {
+    "word": "Termin",
+    "article": "der",
+    "plural": "Termine",
+    "type": "noun",
+    "meaning_vi": "cuộc hẹn, lịch hẹn",
+    "example_de": "Ich habe um neun Uhr einen Termin.",
+    "example_vi": "Tôi có một cuộc hẹn lúc chín giờ."
+   },
+   {
+    "word": "heute",
+    "type": "adverb",
+    "meaning_vi": "hôm nay",
+    "example_de": "Heute ist Montag.",
+    "example_vi": "Hôm nay là thứ Hai."
+   },
+   {
+    "word": "gestern",
+    "type": "adverb",
+    "meaning_vi": "hôm qua",
+    "example_de": "Gestern war ich zu Hause.",
+    "example_vi": "Hôm qua tôi ở nhà."
+   },
+   {
+    "word": "jetzt",
+    "type": "adverb",
+    "meaning_vi": "bây giờ",
+    "example_de": "Ich muss jetzt gehen.",
+    "example_vi": "Bây giờ tôi phải đi."
+   },
+   {
+    "word": "immer",
+    "type": "adverb",
+    "meaning_vi": "luôn luôn",
+    "example_de": "Er kommt immer pünktlich.",
+    "example_vi": "Anh ấy luôn đến đúng giờ."
+   },
+   {
+    "word": "oft",
+    "type": "adverb",
+    "meaning_vi": "thường xuyên",
+    "example_de": "Wir gehen oft ins Kino.",
+    "example_vi": "Chúng tôi thường đi xem phim."
+   },
+   {
+    "word": "nie",
+    "type": "adverb",
+    "meaning_vi": "không bao giờ",
+    "example_de": "Ich trinke nie Alkohol.",
+    "example_vi": "Tôi không bao giờ uống rượu."
+   },
+   {
+    "word": "dauern",
+    "type": "verb",
+    "meaning_vi": "kéo dài",
+    "example_de": "Wie lange dauert der Kurs?",
+    "example_vi": "Khóa học kéo dài bao lâu?"
+   }
+  ],
+  "topic_vi": "Thời gian & lịch"
+ },
+ {
+  "level": "A1",
+  "topic": "Essen & Trinken",
+  "words": [
+   {
+    "word": "Brot",
+    "article": "das",
+    "plural": "Brote",
+    "type": "noun",
+    "meaning_vi": "bánh mì",
+    "example_de": "Ich esse morgens Brot mit Käse.",
+    "example_vi": "Buổi sáng tôi ăn bánh mì với phô mai."
+   },
+   {
+    "word": "Wasser",
+    "article": "das",
+    "type": "noun",
+    "meaning_vi": "nước",
+    "example_de": "Ein Glas Wasser, bitte.",
+    "example_vi": "Cho tôi một cốc nước."
+   },
+   {
+    "word": "Kaffee",
+    "article": "der",
+    "plural": "Kaffees",
+    "type": "noun",
+    "meaning_vi": "cà phê",
+    "example_de": "Der Kaffee ist sehr heiß.",
+    "example_vi": "Cà phê rất nóng."
+   },
+   {
+    "word": "Tee",
+    "article": "der",
+    "plural": "Tees",
+    "type": "noun",
+    "meaning_vi": "trà",
+    "example_de": "Möchten Sie Tee?",
+    "example_vi": "Ông/bà có muốn uống trà không?"
+   },
+   {
+    "word": "Milch",
+    "article": "die",
+    "type": "noun",
+    "meaning_vi": "sữa",
+    "example_de": "Die Milch steht im Kühlschrank.",
+    "example_vi": "Sữa ở trong tủ lạnh."
+   },
+   {
+    "word": "Ei",
+    "article": "das",
+    "plural": "Eier",
+    "type": "noun",
+    "meaning_vi": "trứng",
+    "example_de": "Zum Frühstück esse ich ein Ei.",
+    "example_vi": "Bữa sáng tôi ăn một quả trứng."
+   },
+   {
+    "word": "Reis",
+    "article": "der",
+    "type": "noun",
+    "meaning_vi": "gạo, cơm",
+    "example_de": "In Vietnam isst man viel Reis.",
+    "example_vi": "Ở Việt Nam người ta ăn nhiều cơm."
+   },
+   {
+    "word": "Fleisch",
+    "article": "das",
+    "type": "noun",
+    "meaning_vi": "thịt",
+    "example_de": "Meine Schwester isst kein Fleisch.",
+    "example_vi": "Chị tôi không ăn thịt."
+   },
+   {
+    "word": "Fisch",
+    "article": "der",
+    "plural": "Fische",
+    "type": "noun",
+    "meaning_vi": "cá",
+    "example_de": "Freitags essen wir Fisch.",
+    "example_vi": "Thứ Sáu chúng tôi ăn cá."
+   },
+   {
+    "word": "Gemüse",
+    "article": "das",
+    "plural": "Gemüse",
+    "type": "noun",
+    "meaning_vi": "rau củ",
+    "example_de": "Gemüse ist gesund.",
+    "example_vi": "Rau củ tốt cho sức khỏe."
+   },
+   {
+    "word": "Obst",
+    "article": "das",
+    "type": "noun",
+    "meaning_vi": "trái cây",
+    "example_de": "Sie kauft Obst auf dem Markt.",
+    "example_vi": "Cô ấy mua trái cây ở chợ."
+   },
+   {
+    "word": "Apfel",
+    "article": "der",
+    "plural": "Äpfel",
+    "type": "noun",
+    "meaning_vi": "quả táo",
+    "example_de": "Der Apfel ist rot.",
+    "example_vi": "Quả táo màu đỏ."
+   },
+   {
+    "word": "Kartoffel",
+    "article": "die",
+    "plural": "Kartoffeln",
+    "type": "noun",
+    "meaning_vi": "khoai tây",
+    "example_de": "Wir brauchen ein Kilo Kartoffeln.",
+    "example_vi": "Chúng ta cần một cân khoai tây."
+   },
+   {
+    "word": "Kuchen",
+    "article": "der",
+    "plural": "Kuchen",
+    "type": "noun",
+    "meaning_vi": "bánh ngọt",
+    "example_de": "Der Kuchen schmeckt gut.",
+    "example_vi": "Bánh ngọt ngon."
+   },
+   {
+    "word": "Frühstück",
+    "article": "das",
+    "plural": "Frühstücke",
+    "type": "noun",
+    "meaning_vi": "bữa sáng",
+    "example_de": "Das Frühstück ist um acht Uhr.",
+    "example_vi": "Bữa sáng lúc tám giờ."
+   },
+   {
+    "word": "essen",
+    "type": "verb",
+    "meaning_vi": "ăn",
+    "example_de": "Was isst du gern?",
+    "example_vi": "Bạn thích ăn gì?"
+   },
+   {
+    "word": "trinken",
+    "type": "verb",
+    "meaning_vi": "uống",
+    "example_de": "Ich trinke viel Wasser.",
+    "example_vi": "Tôi uống nhiều nước."
+   },
+   {
+    "word": "kochen",
+    "type": "verb",
+    "meaning_vi": "nấu ăn",
+    "example_de": "Heute kocht mein Mann.",
+    "example_vi": "Hôm nay chồng tôi nấu ăn."
+   },
+   {
+    "word": "schmecken",
+    "type": "verb",
+    "meaning_vi": "có vị, ngon",
+    "example_de": "Die Suppe schmeckt mir.",
+    "example_vi": "Tôi thấy món súp ngon."
+   },
+   {
+    "word": "Hunger",
+    "article": "der",
+    "type": "noun",
+    "meaning_vi": "cơn đói",
+    "example_de": "Ich habe großen Hunger.",
+    "example_vi": "Tôi rất đói."
+   }
+  ],
+  "topic_vi": "Ăn uống"
+ },
+ {
+  "level": "A1",
+  "topic": "Wohnen",
+  "words": [
+   {
+    "word": "Haus",
+    "article": "das",
+    "plural": "Häuser",
+    "type": "noun",
+    "meaning_vi": "ngôi nhà",
+    "example_de": "Das Haus hat zwei Etagen.",
+    "example_vi": "Ngôi nhà có hai tầng."
+   },
+   {
+    "word": "Wohnung",
+    "article": "die",
+    "plural": "Wohnungen",
+    "type": "noun",
+    "meaning_vi": "căn hộ",
+    "example_de": "Unsere Wohnung ist klein.",
+    "example_vi": "Căn hộ của chúng tôi nhỏ."
+   },
+   {
+    "word": "Zimmer",
+    "article": "das",
+    "plural": "Zimmer",
+    "type": "noun",
+    "meaning_vi": "căn phòng",
+    "example_de": "Mein Zimmer ist hell.",
+    "example_vi": "Phòng của tôi sáng sủa."
+   },
+   {
+    "word": "Küche",
+    "article": "die",
+    "plural": "Küchen",
+    "type": "noun",
+    "meaning_vi": "nhà bếp",
+    "example_de": "Wir essen in der Küche.",
+    "example_vi": "Chúng tôi ăn trong bếp."
+   },
+   {
+    "word": "Bad",
+    "article": "das",
+    "plural": "Bäder",
+    "type": "noun",
+    "meaning_vi": "phòng tắm",
+    "example_de": "Das Bad ist neben der Küche.",
+    "example_vi": "Phòng tắm ở cạnh bếp."
+   },
+   {
+    "word": "Tisch",
+    "article": "der",
+    "plural": "Tische",
+    "type": "noun",
+    "meaning_vi": "cái bàn",
+    "example_de": "Das Buch liegt auf dem Tisch.",
+    "example_vi": "Quyển sách nằm trên bàn."
+   },
+   {
+    "word": "Stuhl",
+    "article": "der",
+    "plural": "Stühle",
+    "type": "noun",
+    "meaning_vi": "cái ghế",
+    "example_de": "Dieser Stuhl ist bequem.",
+    "example_vi": "Chiếc ghế này thoải mái."
+   },
+   {
+    "word": "Bett",
+    "article": "das",
+    "plural": "Betten",
+    "type": "noun",
+    "meaning_vi": "cái giường",
+    "example_de": "Das Kind liegt im Bett.",
+    "example_vi": "Đứa bé nằm trên giường."
+   },
+   {
+    "word": "Schrank",
+    "article": "der",
+    "plural": "Schränke",
+    "type": "noun",
+    "meaning_vi": "cái tủ",
+    "example_de": "Die Jacke ist im Schrank.",
+    "example_vi": "Áo khoác ở trong tủ."
+   },
+   {
+    "word": "Tür",
+    "article": "die",
+    "plural": "Türen",
+    "type": "noun",
+    "meaning_vi": "cánh cửa",
+    "example_de": "Bitte mach die Tür zu!",
+    "example_vi": "Bạn đóng cửa lại giúp nhé!"
+   },
+   {
+    "word": "Fenster",
+    "article": "das",
+    "plural": "Fenster",
+    "type": "noun",
+    "meaning_vi": "cửa sổ",
+    "example_de": "Das Fenster ist offen.",
+    "example_vi": "Cửa sổ đang mở."
+   },
+   {
+    "word": "Schlüssel",
+    "article": "der",
+    "plural": "Schlüssel",
+    "type": "noun",
+    "meaning_vi": "chìa khóa",
+    "example_de": "Wo ist mein Schlüssel?",
+    "example_vi": "Chìa khóa của tôi đâu?"
+   },
+   {
+    "word": "Garten",
+    "article": "der",
+    "plural": "Gärten",
+    "type": "noun",
+    "meaning_vi": "khu vườn",
+    "example_de": "Im Garten stehen zwei Bäume.",
+    "example_vi": "Trong vườn có hai cái cây."
+   },
+   {
+    "word": "Lampe",
+    "article": "die",
+    "plural": "Lampen",
+    "type": "noun",
+    "meaning_vi": "cái đèn",
+    "example_de": "Die Lampe kostet 20 Euro.",
+    "example_vi": "Cái đèn giá 20 euro."
+   },
+   {
+    "word": "Miete",
+    "article": "die",
+    "plural": "Mieten",
+    "type": "noun",
+    "meaning_vi": "tiền thuê nhà",
+    "example_de": "Die Miete ist zu hoch.",
+    "example_vi": "Tiền thuê nhà cao quá."
+   },
+   {
+    "word": "groß",
+    "type": "adjective",
+    "meaning_vi": "to, lớn",
+    "example_de": "Das Wohnzimmer ist groß.",
+    "example_vi": "Phòng khách rộng."
+   },
+   {
+    "word": "klein",
+    "type": "adjective",
+    "meaning_vi": "nhỏ",
+    "example_de": "Wir haben einen kleinen Balkon.",
+    "example_vi": "Chúng tôi có một ban công nhỏ."
+   },
+   {
+    "word": "neu",
+    "type": "adjective",
+    "meaning_vi": "mới",
+    "example_de": "Das Sofa ist neu.",
+    "example_vi": "Chiếc ghế sofa còn mới."
+   },
+   {
+    "word": "alt",
+    "type": "adjective",
+    "meaning_vi": "cũ, già",
+    "example_de": "Das Haus ist sehr alt.",
+    "example_vi": "Ngôi nhà rất cũ."
+   },
+   {
+    "word": "suchen",
+    "type": "verb",
+    "meaning_vi": "tìm kiếm",
+    "example_de": "Ich suche eine Wohnung.",
+    "example_vi": "Tôi đang tìm một căn hộ."
+   }
+  ],
+  "topic_vi": "Nhà ở"
+ },
+ {
+  "level": "A1",
+  "topic": "Alltag",
+  "words": [
+   {
+    "word": "aufstehen",
+    "type": "verb",
+    "meaning_vi": "thức dậy, đứng dậy",
+    "example_de": "Ich stehe um sechs Uhr auf.",
+    "example_vi": "Tôi dậy lúc sáu giờ."
+   },
+   {
+    "word": "schlafen",
+    "type": "verb",
+    "meaning_vi": "ngủ",
+    "example_de": "Das Baby schläft schon.",
+    "example_vi": "Em bé đã ngủ rồi."
+   },
+   {
+    "word": "duschen",
+    "type": "verb",
+    "meaning_vi": "tắm vòi sen",
+    "example_de": "Er duscht jeden Morgen.",
+    "example_vi": "Sáng nào anh ấy cũng tắm."
+   },
+   {
+    "word": "frühstücken",
+    "type": "verb",
+    "meaning_vi": "ăn sáng",
+    "example_de": "Wir frühstücken zusammen.",
+    "example_vi": "Chúng tôi ăn sáng cùng nhau."
+   },
+   {
+    "word": "arbeiten",
+    "type": "verb",
+    "meaning_vi": "làm việc",
+    "example_de": "Sie arbeitet von acht bis fünf.",
+    "example_vi": "Cô ấy làm việc từ tám giờ đến năm giờ."
+   },
+   {
+    "word": "gehen",
+    "type": "verb",
+    "meaning_vi": "đi, đi bộ",
+    "example_de": "Ich gehe nach Hause.",
+    "example_vi": "Tôi về nhà."
+   },
+   {
+    "word": "machen",
+    "type": "verb",
+    "meaning_vi": "làm",
+    "example_de": "Was machst du heute?",
+    "example_vi": "Hôm nay bạn làm gì?"
+   },
+   {
+    "word": "haben",
+    "type": "verb",
+    "meaning_vi": "có",
+    "example_de": "Ich habe eine Frage.",
+    "example_vi": "Tôi có một câu hỏi."
+   },
+   {
+    "word": "sein",
+    "type": "verb",
+    "meaning_vi": "là, thì, ở",
+    "example_de": "Wir sind müde.",
+    "example_vi": "Chúng tôi mệt."
+   },
+   {
+    "word": "sprechen",
+    "type": "verb",
+    "meaning_vi": "nói",
+    "example_de": "Sprechen Sie Englisch?",
+    "example_vi": "Ông/bà có nói tiếng Anh không?"
+   },
+   {
+    "word": "hören",
+    "type": "verb",
+    "meaning_vi": "nghe",
+    "example_de": "Ich höre gern Musik.",
+    "example_vi": "Tôi thích nghe nhạc."
+   },
+   {
+    "word": "sehen",
+    "type": "verb",
+    "meaning_vi": "nhìn, thấy",
+    "example_de": "Siehst du den Hund?",
+    "example_vi": "Bạn có thấy con chó không?"
+   },
+   {
+    "word": "fragen",
+    "type": "verb",
+    "meaning_vi": "hỏi",
+    "example_de": "Frag bitte den Lehrer!",
+    "example_vi": "Bạn hãy hỏi thầy giáo nhé!"
+   },
+   {
+    "word": "antworten",
+    "type": "verb",
+    "meaning_vi": "trả lời",
+    "example_de": "Er antwortet nicht.",
+    "example_vi": "Anh ấy không trả lời."
+   },
+   {
+    "word": "brauchen",
+    "type": "verb",
+    "meaning_vi": "cần",
+    "example_de": "Ich brauche Hilfe.",
+    "example_vi": "Tôi cần giúp đỡ."
+   },
+   {
+    "word": "helfen",
+    "type": "verb",
+    "meaning_vi": "giúp đỡ",
+    "example_de": "Kannst du mir helfen?",
+    "example_vi": "Bạn giúp tôi được không?"
+   },
+   {
+    "word": "putzen",
+    "type": "verb",
+    "meaning_vi": "lau chùi, dọn dẹp",
+    "example_de": "Am Samstag putze ich das Bad.",
+    "example_vi": "Thứ Bảy tôi dọn phòng tắm."
+   },
+   {
+    "word": "anrufen",
+    "type": "verb",
+    "meaning_vi": "gọi điện",
+    "example_de": "Ich rufe dich morgen an.",
+    "example_vi": "Ngày mai tôi gọi cho bạn."
+   },
+   {
+    "word": "Handy",
+    "article": "das",
+    "plural": "Handys",
+    "type": "noun",
+    "meaning_vi": "điện thoại di động",
+    "example_de": "Mein Handy ist kaputt.",
+    "example_vi": "Điện thoại của tôi bị hỏng."
+   },
+   {
+    "word": "müde",
+    "type": "adjective",
+    "meaning_vi": "mệt, buồn ngủ",
+    "example_de": "Am Abend bin ich müde.",
+    "example_vi": "Buổi tối tôi mệt."
+   }
+  ],
+  "topic_vi": "Hằng ngày"
+ },
+ {
+  "level": "A1",
+  "topic": "Schule & Beruf",
+  "words": [
+   {
+    "word": "Schule",
+    "article": "die",
+    "plural": "Schulen",
+    "type": "noun",
+    "meaning_vi": "trường học",
+    "example_de": "Die Schule beginnt um acht.",
+    "example_vi": "Trường bắt đầu học lúc tám giờ."
+   },
+   {
+    "word": "Lehrer",
+    "article": "der",
+    "plural": "Lehrer",
+    "type": "noun",
+    "meaning_vi": "thầy giáo",
+    "example_de": "Der Lehrer erklärt die Regel.",
+    "example_vi": "Thầy giáo giải thích quy tắc."
+   },
+   {
+    "word": "Schüler",
+    "article": "der",
+    "plural": "Schüler",
+    "type": "noun",
+    "meaning_vi": "học sinh",
+    "example_de": "Der Schüler schreibt einen Text.",
+    "example_vi": "Học sinh viết một bài văn."
+   },
+   {
+    "word": "Buch",
+    "article": "das",
+    "plural": "Bücher",
+    "type": "noun",
+    "meaning_vi": "quyển sách",
+    "example_de": "Ich lese ein Buch.",
+    "example_vi": "Tôi đọc một quyển sách."
+   },
+   {
+    "word": "Heft",
+    "article": "das",
+    "plural": "Hefte",
+    "type": "noun",
+    "meaning_vi": "quyển vở",
+    "example_de": "Schreiben Sie das ins Heft.",
+    "example_vi": "Hãy viết điều này vào vở."
+   },
+   {
+    "word": "Stift",
+    "article": "der",
+    "plural": "Stifte",
+    "type": "noun",
+    "meaning_vi": "cây bút",
+    "example_de": "Hast du einen Stift für mich?",
+    "example_vi": "Bạn có cây bút nào cho tôi mượn không?"
+   },
+   {
+    "word": "Hausaufgabe",
+    "article": "die",
+    "plural": "Hausaufgaben",
+    "type": "noun",
+    "meaning_vi": "bài tập về nhà",
+    "example_de": "Ich mache meine Hausaufgaben.",
+    "example_vi": "Tôi làm bài tập về nhà."
+   },
+   {
+    "word": "Kurs",
+    "article": "der",
+    "plural": "Kurse",
+    "type": "noun",
+    "meaning_vi": "khóa học",
+    "example_de": "Der Kurs hat zwölf Teilnehmer.",
+    "example_vi": "Khóa học có mười hai học viên."
+   },
+   {
+    "word": "Sprache",
+    "article": "die",
+    "plural": "Sprachen",
+    "type": "noun",
+    "meaning_vi": "ngôn ngữ",
+    "example_de": "Welche Sprachen sprichst du?",
+    "example_vi": "Bạn nói những ngôn ngữ nào?"
+   },
+   {
+    "word": "Wort",
+    "article": "das",
+    "plural": "Wörter",
+    "type": "noun",
+    "meaning_vi": "từ",
+    "example_de": "Dieses Wort verstehe ich nicht.",
+    "example_vi": "Tôi không hiểu từ này."
+   },
+   {
+    "word": "Beruf",
+    "article": "der",
+    "plural": "Berufe",
+    "type": "noun",
+    "meaning_vi": "nghề nghiệp",
+    "example_de": "Was sind Sie von Beruf?",
+    "example_vi": "Ông/bà làm nghề gì?"
+   },
+   {
+    "word": "Arbeit",
+    "article": "die",
+    "plural": "Arbeiten",
+    "type": "noun",
+    "meaning_vi": "công việc",
+    "example_de": "Die Arbeit macht mir Spaß.",
+    "example_vi": "Tôi thấy công việc thú vị."
+   },
+   {
+    "word": "Büro",
+    "article": "das",
+    "plural": "Büros",
+    "type": "noun",
+    "meaning_vi": "văn phòng",
+    "example_de": "Er ist noch im Büro.",
+    "example_vi": "Anh ấy vẫn ở văn phòng."
+   },
+   {
+    "word": "Arzt",
+    "article": "der",
+    "plural": "Ärzte",
+    "type": "noun",
+    "meaning_vi": "bác sĩ (nam)",
+    "example_de": "Mein Onkel ist Arzt.",
+    "example_vi": "Chú tôi là bác sĩ."
+   },
+   {
+    "word": "Verkäufer",
+    "article": "der",
+    "plural": "Verkäufer",
+    "type": "noun",
+    "meaning_vi": "nhân viên bán hàng",
+    "example_de": "Der Verkäufer ist freundlich.",
+    "example_vi": "Nhân viên bán hàng thân thiện."
+   },
+   {
+    "word": "lernen",
+    "type": "verb",
+    "meaning_vi": "học",
+    "example_de": "Wir lernen Deutsch.",
+    "example_vi": "Chúng tôi học tiếng Đức."
+   },
+   {
+    "word": "lesen",
+    "type": "verb",
+    "meaning_vi": "đọc",
+    "example_de": "Er liest die Zeitung.",
+    "example_vi": "Anh ấy đọc báo."
+   },
+   {
+    "word": "schreiben",
+    "type": "verb",
+    "meaning_vi": "viết",
+    "example_de": "Ich schreibe eine E-Mail.",
+    "example_vi": "Tôi viết một email."
+   },
+   {
+    "word": "verstehen",
+    "type": "verb",
+    "meaning_vi": "hiểu",
+    "example_de": "Ich verstehe Sie gut.",
+    "example_vi": "Tôi hiểu ông/bà rất rõ."
+   },
+   {
+    "word": "einfach",
+    "type": "adjective",
+    "meaning_vi": "đơn giản, dễ",
+    "example_de": "Die Übung ist einfach.",
+    "example_vi": "Bài tập này dễ."
+   }
+  ],
+  "topic_vi": "Trường học & nghề nghiệp"
+ },
+ {
+  "level": "A1",
+  "topic": "Stadt & Verkehr",
+  "words": [
+   {
+    "word": "Stadt",
+    "article": "die",
+    "plural": "Städte",
+    "type": "noun",
+    "meaning_vi": "thành phố",
+    "example_de": "Hamburg ist eine große Stadt.",
+    "example_vi": "Hamburg là một thành phố lớn."
+   },
+   {
+    "word": "Straße",
+    "article": "die",
+    "plural": "Straßen",
+    "type": "noun",
+    "meaning_vi": "con đường",
+    "example_de": "Die Straße ist lang.",
+    "example_vi": "Con đường dài."
+   },
+   {
+    "word": "Bahnhof",
+    "article": "der",
+    "plural": "Bahnhöfe",
+    "type": "noun",
+    "meaning_vi": "nhà ga",
+    "example_de": "Wo ist der Bahnhof?",
+    "example_vi": "Nhà ga ở đâu?"
+   },
+   {
+    "word": "Zug",
+    "article": "der",
+    "plural": "Züge",
+    "type": "noun",
+    "meaning_vi": "tàu hỏa",
+    "example_de": "Der Zug fährt um zehn ab.",
+    "example_vi": "Tàu khởi hành lúc mười giờ."
+   },
+   {
+    "word": "Bus",
+    "article": "der",
+    "plural": "Busse",
+    "type": "noun",
+    "meaning_vi": "xe buýt",
+    "example_de": "Ich fahre mit dem Bus.",
+    "example_vi": "Tôi đi bằng xe buýt."
+   },
+   {
+    "word": "Auto",
+    "article": "das",
+    "plural": "Autos",
+    "type": "noun",
+    "meaning_vi": "ô tô",
+    "example_de": "Das Auto steht vor dem Haus.",
+    "example_vi": "Ô tô đỗ trước nhà."
+   },
+   {
+    "word": "Fahrrad",
+    "article": "das",
+    "plural": "Fahrräder",
+    "type": "noun",
+    "meaning_vi": "xe đạp",
+    "example_de": "Sie fährt mit dem Fahrrad zur Arbeit.",
+    "example_vi": "Cô ấy đi làm bằng xe đạp."
+   },
+   {
+    "word": "Flugzeug",
+    "article": "das",
+    "plural": "Flugzeuge",
+    "type": "noun",
+    "meaning_vi": "máy bay",
+    "example_de": "Das Flugzeug landet in München.",
+    "example_vi": "Máy bay hạ cánh ở München."
+   },
+   {
+    "word": "Flughafen",
+    "article": "der",
+    "plural": "Flughäfen",
+    "type": "noun",
+    "meaning_vi": "sân bay",
+    "example_de": "Wir fahren zum Flughafen.",
+    "example_vi": "Chúng tôi đi ra sân bay."
+   },
+   {
+    "word": "Fahrkarte",
+    "article": "die",
+    "plural": "Fahrkarten",
+    "type": "noun",
+    "meaning_vi": "vé tàu xe",
+    "example_de": "Ich kaufe eine Fahrkarte nach Köln.",
+    "example_vi": "Tôi mua một vé đi Köln."
+   },
+   {
+    "word": "Haltestelle",
+    "article": "die",
+    "plural": "Haltestellen",
+    "type": "noun",
+    "meaning_vi": "trạm dừng xe",
+    "example_de": "Die Haltestelle ist dort.",
+    "example_vi": "Trạm dừng ở đằng kia."
+   },
+   {
+    "word": "Park",
+    "article": "der",
+    "plural": "Parks",
+    "type": "noun",
+    "meaning_vi": "công viên",
+    "example_de": "Im Park spielen viele Kinder.",
+    "example_vi": "Nhiều trẻ em chơi trong công viên."
+   },
+   {
+    "word": "Post",
+    "article": "die",
+    "type": "noun",
+    "meaning_vi": "bưu điện, thư từ",
+    "example_de": "Die Post ist heute geschlossen.",
+    "example_vi": "Hôm nay bưu điện đóng cửa."
+   },
+   {
+    "word": "Hotel",
+    "article": "das",
+    "plural": "Hotels",
+    "type": "noun",
+    "meaning_vi": "khách sạn",
+    "example_de": "Das Hotel liegt im Zentrum.",
+    "example_vi": "Khách sạn nằm ở trung tâm."
+   },
+   {
+    "word": "fahren",
+    "type": "verb",
+    "meaning_vi": "đi (bằng xe), lái",
+    "example_de": "Wir fahren nach Dresden.",
+    "example_vi": "Chúng tôi đi Dresden."
+   },
+   {
+    "word": "fliegen",
+    "type": "verb",
+    "meaning_vi": "bay",
+    "example_de": "Ich fliege morgen nach Wien.",
+    "example_vi": "Ngày mai tôi bay đến Viên."
+   },
+   {
+    "word": "links",
+    "type": "adverb",
+    "meaning_vi": "bên trái",
+    "example_de": "Die Bank ist links.",
+    "example_vi": "Ngân hàng ở bên trái."
+   },
+   {
+    "word": "rechts",
+    "type": "adverb",
+    "meaning_vi": "bên phải",
+    "example_de": "Gehen Sie hier nach rechts.",
+    "example_vi": "Ông/bà rẽ phải ở đây."
+   },
+   {
+    "word": "geradeaus",
+    "type": "adverb",
+    "meaning_vi": "thẳng",
+    "example_de": "Gehen Sie immer geradeaus.",
+    "example_vi": "Ông/bà cứ đi thẳng."
+   },
+   {
+    "word": "weit",
+    "type": "adjective",
+    "meaning_vi": "xa",
+    "example_de": "Ist es weit zum Museum?",
+    "example_vi": "Đến bảo tàng có xa không?"
+   }
+  ],
+  "topic_vi": "Thành phố & đi lại"
+ },
+ {
+  "level": "A1",
+  "topic": "Einkaufen & Kleidung",
+  "words": [
+   {
+    "word": "Supermarkt",
+    "article": "der",
+    "plural": "Supermärkte",
+    "type": "noun",
+    "meaning_vi": "siêu thị",
+    "example_de": "Der Supermarkt ist bis 20 Uhr offen.",
+    "example_vi": "Siêu thị mở cửa đến 20 giờ."
+   },
+   {
+    "word": "Geld",
+    "article": "das",
+    "plural": "Gelder",
+    "type": "noun",
+    "meaning_vi": "tiền",
+    "example_de": "Ich habe kein Geld dabei.",
+    "example_vi": "Tôi không mang theo tiền."
+   },
+   {
+    "word": "Preis",
+    "article": "der",
+    "plural": "Preise",
+    "type": "noun",
+    "meaning_vi": "giá cả",
+    "example_de": "Der Preis ist gut.",
+    "example_vi": "Giá này tốt."
+   },
+   {
+    "word": "Kasse",
+    "article": "die",
+    "plural": "Kassen",
+    "type": "noun",
+    "meaning_vi": "quầy thu ngân",
+    "example_de": "Bitte zahlen Sie an der Kasse.",
+    "example_vi": "Xin thanh toán tại quầy thu ngân."
+   },
+   {
+    "word": "Tasche",
+    "article": "die",
+    "plural": "Taschen",
+    "type": "noun",
+    "meaning_vi": "túi xách",
+    "example_de": "Die Tasche ist schwer.",
+    "example_vi": "Cái túi nặng."
+   },
+   {
+    "word": "Hemd",
+    "article": "das",
+    "plural": "Hemden",
+    "type": "noun",
+    "meaning_vi": "áo sơ mi",
+    "example_de": "Er trägt ein weißes Hemd.",
+    "example_vi": "Anh ấy mặc áo sơ mi trắng."
+   },
+   {
+    "word": "Hose",
+    "article": "die",
+    "plural": "Hosen",
+    "type": "noun",
+    "meaning_vi": "quần dài",
+    "example_de": "Die Hose ist zu lang.",
+    "example_vi": "Cái quần dài quá."
+   },
+   {
+    "word": "Kleid",
+    "article": "das",
+    "plural": "Kleider",
+    "type": "noun",
+    "meaning_vi": "váy liền",
+    "example_de": "Das Kleid gefällt mir.",
+    "example_vi": "Tôi thích chiếc váy này."
+   },
+   {
+    "word": "Schuh",
+    "article": "der",
+    "plural": "Schuhe",
+    "type": "noun",
+    "meaning_vi": "giày",
+    "example_de": "Die Schuhe sind schön.",
+    "example_vi": "Đôi giày đẹp."
+   },
+   {
+    "word": "Jacke",
+    "article": "die",
+    "plural": "Jacken",
+    "type": "noun",
+    "meaning_vi": "áo khoác",
+    "example_de": "Zieh deine Jacke an!",
+    "example_vi": "Mặc áo khoác vào đi!"
+   },
+   {
+    "word": "Pullover",
+    "article": "der",
+    "plural": "Pullover",
+    "type": "noun",
+    "meaning_vi": "áo len",
+    "example_de": "Der Pullover ist warm.",
+    "example_vi": "Chiếc áo len ấm."
+   },
+   {
+    "word": "Größe",
+    "article": "die",
+    "plural": "Größen",
+    "type": "noun",
+    "meaning_vi": "kích cỡ",
+    "example_de": "Welche Größe haben Sie?",
+    "example_vi": "Ông/bà mặc cỡ nào?"
+   },
+   {
+    "word": "Farbe",
+    "article": "die",
+    "plural": "Farben",
+    "type": "noun",
+    "meaning_vi": "màu sắc",
+    "example_de": "Welche Farbe magst du?",
+    "example_vi": "Bạn thích màu nào?"
+   },
+   {
+    "word": "kaufen",
+    "type": "verb",
+    "meaning_vi": "mua",
+    "example_de": "Ich kaufe heute Gemüse.",
+    "example_vi": "Hôm nay tôi mua rau."
+   },
+   {
+    "word": "bezahlen",
+    "type": "verb",
+    "meaning_vi": "trả tiền",
+    "example_de": "Kann ich mit Karte bezahlen?",
+    "example_vi": "Tôi trả bằng thẻ được không?"
+   },
+   {
+    "word": "kosten",
+    "type": "verb",
+    "meaning_vi": "có giá",
+    "example_de": "Was kostet das?",
+    "example_vi": "Cái này giá bao nhiêu?"
+   },
+   {
+    "word": "nehmen",
+    "type": "verb",
+    "meaning_vi": "lấy, chọn",
+    "example_de": "Ich nehme das blaue Hemd.",
+    "example_vi": "Tôi lấy chiếc áo sơ mi màu xanh."
+   },
+   {
+    "word": "billig",
+    "type": "adjective",
+    "meaning_vi": "rẻ",
+    "example_de": "Die Äpfel sind heute billig.",
+    "example_vi": "Hôm nay táo rẻ."
+   },
+   {
+    "word": "teuer",
+    "type": "adjective",
+    "meaning_vi": "đắt",
+    "example_de": "Das Auto ist sehr teuer.",
+    "example_vi": "Chiếc ô tô rất đắt."
+   },
+   {
+    "word": "schön",
+    "type": "adjective",
+    "meaning_vi": "đẹp",
+    "example_de": "Das ist eine schöne Farbe.",
+    "example_vi": "Đó là một màu đẹp."
+   }
+  ],
+  "topic_vi": "Mua sắm & quần áo"
+ },
+ {
+  "level": "A1",
+  "topic": "Körper & Gesundheit",
+  "words": [
+   {
+    "word": "Kopf",
+    "article": "der",
+    "plural": "Köpfe",
+    "type": "noun",
+    "meaning_vi": "cái đầu",
+    "example_de": "Mein Kopf tut weh.",
+    "example_vi": "Tôi đau đầu."
+   },
+   {
+    "word": "Auge",
+    "article": "das",
+    "plural": "Augen",
+    "type": "noun",
+    "meaning_vi": "con mắt",
+    "example_de": "Sie hat blaue Augen.",
+    "example_vi": "Cô ấy có đôi mắt xanh."
+   },
+   {
+    "word": "Ohr",
+    "article": "das",
+    "plural": "Ohren",
+    "type": "noun",
+    "meaning_vi": "cái tai",
+    "example_de": "Mein linkes Ohr tut weh.",
+    "example_vi": "Tai trái của tôi đau."
+   },
+   {
+    "word": "Nase",
+    "article": "die",
+    "plural": "Nasen",
+    "type": "noun",
+    "meaning_vi": "cái mũi",
+    "example_de": "Die Nase ist rot.",
+    "example_vi": "Cái mũi đỏ."
+   },
+   {
+    "word": "Mund",
+    "article": "der",
+    "plural": "Münder",
+    "type": "noun",
+    "meaning_vi": "cái miệng",
+    "example_de": "Öffnen Sie bitte den Mund.",
+    "example_vi": "Xin hãy há miệng ra."
+   },
+   {
+    "word": "Zahn",
+    "article": "der",
+    "plural": "Zähne",
+    "type": "noun",
+    "meaning_vi": "cái răng",
+    "example_de": "Ich putze mir die Zähne.",
+    "example_vi": "Tôi đánh răng."
+   },
+   {
+    "word": "Hand",
+    "article": "die",
+    "plural": "Hände",
+    "type": "noun",
+    "meaning_vi": "bàn tay",
+    "example_de": "Wasch dir die Hände!",
+    "example_vi": "Rửa tay đi!"
+   },
+   {
+    "word": "Arm",
+    "article": "der",
+    "plural": "Arme",
+    "type": "noun",
+    "meaning_vi": "cánh tay",
+    "example_de": "Er hat lange Arme.",
+    "example_vi": "Anh ấy có đôi tay dài."
+   },
+   {
+    "word": "Bein",
+    "article": "das",
+    "plural": "Beine",
+    "type": "noun",
+    "meaning_vi": "cái chân",
+    "example_de": "Mein Bein tut weh.",
+    "example_vi": "Chân tôi đau."
+   },
+   {
+    "word": "Fuß",
+    "article": "der",
+    "plural": "Füße",
+    "type": "noun",
+    "meaning_vi": "bàn chân",
+    "example_de": "Wir gehen zu Fuß.",
+    "example_vi": "Chúng tôi đi bộ."
+   },
+   {
+    "word": "Bauch",
+    "article": "der",
+    "plural": "Bäuche",
+    "type": "noun",
+    "meaning_vi": "cái bụng",
+    "example_de": "Das Kind hat Schmerzen im Bauch.",
+    "example_vi": "Đứa bé bị đau bụng."
+   },
+   {
+    "word": "Rücken",
+    "article": "der",
+    "plural": "Rücken",
+    "type": "noun",
+    "meaning_vi": "cái lưng",
+    "example_de": "Mein Rücken tut weh.",
+    "example_vi": "Lưng tôi đau."
+   },
+   {
+    "word": "Haar",
+    "article": "das",
+    "plural": "Haare",
+    "type": "noun",
+    "meaning_vi": "tóc",
+    "example_de": "Ihre Haare sind kurz.",
+    "example_vi": "Tóc cô ấy ngắn."
+   },
+   {
+    "word": "Fieber",
+    "article": "das",
+    "type": "noun",
+    "meaning_vi": "cơn sốt",
+    "example_de": "Das Baby hat Fieber.",
+    "example_vi": "Em bé bị sốt."
+   },
+   {
+    "word": "Apotheke",
+    "article": "die",
+    "plural": "Apotheken",
+    "type": "noun",
+    "meaning_vi": "hiệu thuốc",
+    "example_de": "Die Apotheke ist um die Ecke.",
+    "example_vi": "Hiệu thuốc ở ngay góc phố."
+   },
+   {
+    "word": "Medikament",
+    "article": "das",
+    "plural": "Medikamente",
+    "type": "noun",
+    "meaning_vi": "thuốc",
+    "example_de": "Ich nehme ein Medikament.",
+    "example_vi": "Tôi uống một loại thuốc."
+   },
+   {
+    "word": "Krankenhaus",
+    "article": "das",
+    "plural": "Krankenhäuser",
+    "type": "noun",
+    "meaning_vi": "bệnh viện",
+    "example_de": "Oma ist im Krankenhaus.",
+    "example_vi": "Bà đang ở bệnh viện."
+   },
+   {
+    "word": "krank",
+    "type": "adjective",
+    "meaning_vi": "ốm, bệnh",
+    "example_de": "Ich bin heute krank.",
+    "example_vi": "Hôm nay tôi bị ốm."
+   },
+   {
+    "word": "gesund",
+    "type": "adjective",
+    "meaning_vi": "khỏe mạnh, lành mạnh",
+    "example_de": "Er ist wieder gesund.",
+    "example_vi": "Anh ấy đã khỏe lại."
+   },
+   {
+    "word": "wehtun",
+    "type": "verb",
+    "meaning_vi": "đau",
+    "example_de": "Tut dir der Arm weh?",
+    "example_vi": "Tay bạn có đau không?"
+   }
+  ],
+  "topic_vi": "Cơ thể & sức khỏe"
+ },
+ {
+  "level": "A1",
+  "topic": "Freizeit & Wetter",
+  "words": [
+   {
+    "word": "Hobby",
+    "article": "das",
+    "plural": "Hobbys",
+    "type": "noun",
+    "meaning_vi": "sở thích",
+    "example_de": "Mein Hobby ist Tanzen.",
+    "example_vi": "Sở thích của tôi là nhảy múa."
+   },
+   {
+    "word": "Musik",
+    "article": "die",
+    "type": "noun",
+    "meaning_vi": "âm nhạc",
+    "example_de": "Die Musik ist zu laut.",
+    "example_vi": "Nhạc to quá."
+   },
+   {
+    "word": "Film",
+    "article": "der",
+    "plural": "Filme",
+    "type": "noun",
+    "meaning_vi": "bộ phim",
+    "example_de": "Der Film war lustig.",
+    "example_vi": "Bộ phim vui nhộn."
+   },
+   {
+    "word": "Kino",
+    "article": "das",
+    "plural": "Kinos",
+    "type": "noun",
+    "meaning_vi": "rạp chiếu phim",
+    "example_de": "Gehen wir heute ins Kino?",
+    "example_vi": "Hôm nay mình đi xem phim nhé?"
+   },
+   {
+    "word": "Sport",
+    "article": "der",
+    "type": "noun",
+    "meaning_vi": "thể thao",
+    "example_de": "Ich mache jeden Tag Sport.",
+    "example_vi": "Ngày nào tôi cũng tập thể thao."
+   },
+   {
+    "word": "Ball",
+    "article": "der",
+    "plural": "Bälle",
+    "type": "noun",
+    "meaning_vi": "quả bóng",
+    "example_de": "Der Ball liegt im Garten.",
+    "example_vi": "Quả bóng nằm trong vườn."
+   },
+   {
+    "word": "Wetter",
+    "article": "das",
+    "type": "noun",
+    "meaning_vi": "thời tiết",
+    "example_de": "Das Wetter ist heute schön.",
+    "example_vi": "Hôm nay thời tiết đẹp."
+   },
+   {
+    "word": "Sonne",
+    "article": "die",
+    "plural": "Sonnen",
+    "type": "noun",
+    "meaning_vi": "mặt trời",
+    "example_de": "Die Sonne scheint.",
+    "example_vi": "Trời nắng."
+   },
+   {
+    "word": "Regen",
+    "article": "der",
+    "type": "noun",
+    "meaning_vi": "mưa",
+    "example_de": "Ich mag keinen Regen.",
+    "example_vi": "Tôi không thích mưa."
+   },
+   {
+    "word": "Schnee",
+    "article": "der",
+    "type": "noun",
+    "meaning_vi": "tuyết",
+    "example_de": "Im Winter gibt es hier viel Schnee.",
+    "example_vi": "Mùa đông ở đây có nhiều tuyết."
+   },
+   {
+    "word": "Sommer",
+    "article": "der",
+    "plural": "Sommer",
+    "type": "noun",
+    "meaning_vi": "mùa hè",
+    "example_de": "Im Sommer fahren wir ans Meer.",
+    "example_vi": "Mùa hè chúng tôi đi biển."
+   },
+   {
+    "word": "Winter",
+    "article": "der",
+    "plural": "Winter",
+    "type": "noun",
+    "meaning_vi": "mùa đông",
+    "example_de": "Der Winter ist kalt.",
+    "example_vi": "Mùa đông lạnh."
+   },
+   {
+    "word": "spielen",
+    "type": "verb",
+    "meaning_vi": "chơi",
+    "example_de": "Die Kinder spielen Fußball.",
+    "example_vi": "Bọn trẻ chơi bóng đá."
+   },
+   {
+    "word": "schwimmen",
+    "type": "verb",
+    "meaning_vi": "bơi",
+    "example_de": "Kannst du schwimmen?",
+    "example_vi": "Bạn có biết bơi không?"
+   },
+   {
+    "word": "tanzen",
+    "type": "verb",
+    "meaning_vi": "nhảy múa",
+    "example_de": "Sie tanzt sehr gut.",
+    "example_vi": "Cô ấy nhảy rất giỏi."
+   },
+   {
+    "word": "reisen",
+    "type": "verb",
+    "meaning_vi": "đi du lịch",
+    "example_de": "Wir reisen gern.",
+    "example_vi": "Chúng tôi thích đi du lịch."
+   },
+   {
+    "word": "treffen",
+    "type": "verb",
+    "meaning_vi": "gặp gỡ",
+    "example_de": "Ich treffe heute meine Freunde.",
+    "example_vi": "Hôm nay tôi gặp bạn bè."
+   },
+   {
+    "word": "regnen",
+    "type": "verb",
+    "meaning_vi": "mưa",
+    "example_de": "Es regnet schon wieder.",
+    "example_vi": "Trời lại mưa rồi."
+   },
+   {
+    "word": "kalt",
+    "type": "adjective",
+    "meaning_vi": "lạnh",
+    "example_de": "Draußen ist es kalt.",
+    "example_vi": "Bên ngoài trời lạnh."
+   },
+   {
+    "word": "warm",
+    "type": "adjective",
+    "meaning_vi": "ấm",
+    "example_de": "Im Mai ist es schon warm.",
+    "example_vi": "Tháng Năm trời đã ấm."
+   }
+  ],
+  "topic_vi": "Giải trí & thời tiết"
+ }
+]

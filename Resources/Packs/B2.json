@@ -1,0 +1,1707 @@
+[
+ {
+  "level": "B2",
+  "topic": "Wirtschaft & Finanzen",
+  "words": [
+   {
+    "word": "Wirtschaft",
+    "article": "die",
+    "plural": "Wirtschaften",
+    "type": "noun",
+    "meaning_vi": "nền kinh tế",
+    "example_de": "Die Wirtschaft erholt sich nur langsam.",
+    "example_vi": "Nền kinh tế chỉ phục hồi chậm."
+   },
+   {
+    "word": "Unternehmen",
+    "article": "das",
+    "plural": "Unternehmen",
+    "type": "noun",
+    "meaning_vi": "doanh nghiệp",
+    "example_de": "Das Unternehmen plant eine Filiale in Asien.",
+    "example_vi": "Doanh nghiệp dự định mở chi nhánh ở châu Á."
+   },
+   {
+    "word": "Umsatz",
+    "article": "der",
+    "plural": "Umsätze",
+    "type": "noun",
+    "meaning_vi": "doanh thu",
+    "example_de": "Der Umsatz stieg im letzten Quartal um acht Prozent.",
+    "example_vi": "Doanh thu quý trước tăng tám phần trăm."
+   },
+   {
+    "word": "Gewinn",
+    "article": "der",
+    "plural": "Gewinne",
+    "type": "noun",
+    "meaning_vi": "lợi nhuận",
+    "example_de": "Trotz hoher Kosten erzielte die Firma einen Gewinn.",
+    "example_vi": "Dù chi phí cao, công ty vẫn đạt lợi nhuận."
+   },
+   {
+    "word": "Verlust",
+    "article": "der",
+    "plural": "Verluste",
+    "type": "noun",
+    "meaning_vi": "thua lỗ, mất mát",
+    "example_de": "Der Verlust war größer als erwartet.",
+    "example_vi": "Khoản lỗ lớn hơn dự kiến."
+   },
+   {
+    "word": "Investition",
+    "article": "die",
+    "plural": "Investitionen",
+    "type": "noun",
+    "meaning_vi": "khoản đầu tư",
+    "example_de": "Bildung ist eine Investition in die Zukunft.",
+    "example_vi": "Giáo dục là khoản đầu tư cho tương lai."
+   },
+   {
+    "word": "Kredit",
+    "article": "der",
+    "plural": "Kredite",
+    "type": "noun",
+    "meaning_vi": "khoản vay",
+    "example_de": "Für das Haus haben sie einen Kredit aufgenommen.",
+    "example_vi": "Họ đã vay tiền để mua nhà."
+   },
+   {
+    "word": "Schulden",
+    "article": "die",
+    "plural": "Schulden",
+    "type": "noun",
+    "meaning_vi": "nợ nần",
+    "example_de": "Nach fünf Jahren waren alle Schulden bezahlt.",
+    "example_vi": "Sau năm năm mọi khoản nợ đã được trả.",
+    "plural_only": true
+   },
+   {
+    "word": "Zins",
+    "article": "der",
+    "plural": "Zinsen",
+    "type": "noun",
+    "meaning_vi": "tiền lãi, lãi suất",
+    "example_de": "Die Zinsen für Kredite sind gestiegen.",
+    "example_vi": "Lãi suất cho vay đã tăng."
+   },
+   {
+    "word": "Aktie",
+    "article": "die",
+    "plural": "Aktien",
+    "type": "noun",
+    "meaning_vi": "cổ phiếu",
+    "example_de": "Der Wert der Aktie ist stark gefallen.",
+    "example_vi": "Giá trị cổ phiếu đã giảm mạnh."
+   },
+   {
+    "word": "Wettbewerb",
+    "article": "der",
+    "plural": "Wettbewerbe",
+    "type": "noun",
+    "meaning_vi": "sự cạnh tranh, cuộc thi",
+    "example_de": "Der Wettbewerb auf dem Markt wird härter.",
+    "example_vi": "Cạnh tranh trên thị trường ngày càng khốc liệt."
+   },
+   {
+    "word": "Aufschwung",
+    "article": "der",
+    "plural": "Aufschwünge",
+    "type": "noun",
+    "meaning_vi": "sự khởi sắc (kinh tế)",
+    "example_de": "Der Tourismus erlebt gerade einen Aufschwung.",
+    "example_vi": "Ngành du lịch đang khởi sắc."
+   },
+   {
+    "word": "Inflation",
+    "article": "die",
+    "plural": "Inflationen",
+    "type": "noun",
+    "meaning_vi": "lạm phát",
+    "example_de": "Durch die Inflation verliert das Geld an Wert.",
+    "example_vi": "Lạm phát khiến tiền mất giá."
+   },
+   {
+    "word": "Einkommen",
+    "article": "das",
+    "plural": "Einkommen",
+    "type": "noun",
+    "meaning_vi": "thu nhập",
+    "example_de": "Familien mit niedrigem Einkommen erhalten Hilfe.",
+    "example_vi": "Gia đình thu nhập thấp được hỗ trợ."
+   },
+   {
+    "word": "investieren",
+    "type": "verb",
+    "meaning_vi": "đầu tư",
+    "example_de": "Der Staat investiert in neue Schulen.",
+    "example_vi": "Nhà nước đầu tư vào trường học mới."
+   },
+   {
+    "word": "herstellen",
+    "type": "verb",
+    "meaning_vi": "sản xuất",
+    "example_de": "Die Fabrik stellt Maschinenteile her.",
+    "example_vi": "Nhà máy sản xuất linh kiện máy móc."
+   },
+   {
+    "word": "steigern",
+    "type": "verb",
+    "meaning_vi": "nâng cao, gia tăng",
+    "example_de": "Das Team konnte seine Leistung steigern.",
+    "example_vi": "Đội đã nâng cao được thành tích."
+   },
+   {
+    "word": "senken",
+    "type": "verb",
+    "meaning_vi": "hạ xuống, giảm",
+    "example_de": "Die Firma will ihre Kosten senken.",
+    "example_vi": "Công ty muốn giảm chi phí."
+   },
+   {
+    "word": "wirtschaftlich",
+    "type": "adjective",
+    "meaning_vi": "thuộc kinh tế, tiết kiệm",
+    "example_de": "Die wirtschaftliche Lage bleibt schwierig.",
+    "example_vi": "Tình hình kinh tế vẫn khó khăn."
+   },
+   {
+    "word": "rentabel",
+    "type": "adjective",
+    "meaning_vi": "sinh lời",
+    "example_de": "Das Geschäft ist seit Jahren nicht mehr rentabel.",
+    "example_vi": "Việc kinh doanh đã nhiều năm không còn sinh lời."
+   }
+  ],
+  "topic_vi": "Kinh tế & tài chính"
+ },
+ {
+  "level": "B2",
+  "topic": "Wissenschaft & Forschung",
+  "words": [
+   {
+    "word": "Wissenschaft",
+    "article": "die",
+    "plural": "Wissenschaften",
+    "type": "noun",
+    "meaning_vi": "khoa học",
+    "example_de": "Die Wissenschaft hat dafür noch keine Erklärung.",
+    "example_vi": "Khoa học vẫn chưa có lời giải thích cho điều đó."
+   },
+   {
+    "word": "Forschung",
+    "article": "die",
+    "plural": "Forschungen",
+    "type": "noun",
+    "meaning_vi": "việc nghiên cứu",
+    "example_de": "Die Forschung an dem Impfstoff dauerte Jahre.",
+    "example_vi": "Việc nghiên cứu vắc-xin kéo dài nhiều năm."
+   },
+   {
+    "word": "Forscher",
+    "article": "der",
+    "plural": "Forscher",
+    "type": "noun",
+    "meaning_vi": "nhà nghiên cứu",
+    "example_de": "Ein Forscher aus Bonn leitet das Projekt.",
+    "example_vi": "Một nhà nghiên cứu ở Bonn phụ trách dự án."
+   },
+   {
+    "word": "Studie",
+    "article": "die",
+    "plural": "Studien",
+    "type": "noun",
+    "meaning_vi": "công trình nghiên cứu",
+    "example_de": "Laut einer Studie schlafen viele Menschen zu wenig.",
+    "example_vi": "Theo một nghiên cứu, nhiều người ngủ quá ít."
+   },
+   {
+    "word": "Versuch",
+    "article": "der",
+    "plural": "Versuche",
+    "type": "noun",
+    "meaning_vi": "thí nghiệm, sự thử",
+    "example_de": "Der Versuch wurde dreimal wiederholt.",
+    "example_vi": "Thí nghiệm được lặp lại ba lần."
+   },
+   {
+    "word": "Ergebnis",
+    "article": "das",
+    "plural": "Ergebnisse",
+    "type": "noun",
+    "meaning_vi": "kết quả",
+    "example_de": "Das Ergebnis überraschte sogar die Fachleute.",
+    "example_vi": "Kết quả khiến cả giới chuyên môn bất ngờ."
+   },
+   {
+    "word": "Erkenntnis",
+    "article": "die",
+    "plural": "Erkenntnisse",
+    "type": "noun",
+    "meaning_vi": "nhận thức, phát hiện",
+    "example_de": "Neue Erkenntnisse verändern die Therapie.",
+    "example_vi": "Những phát hiện mới làm thay đổi liệu pháp."
+   },
+   {
+    "word": "Entdeckung",
+    "article": "die",
+    "plural": "Entdeckungen",
+    "type": "noun",
+    "meaning_vi": "sự khám phá",
+    "example_de": "Die Entdeckung machte ihn weltberühmt.",
+    "example_vi": "Khám phá đó khiến ông nổi tiếng thế giới."
+   },
+   {
+    "word": "Erfindung",
+    "article": "die",
+    "plural": "Erfindungen",
+    "type": "noun",
+    "meaning_vi": "phát minh",
+    "example_de": "Der Buchdruck war eine bedeutende Erfindung.",
+    "example_vi": "In ấn là một phát minh quan trọng."
+   },
+   {
+    "word": "Zusammenhang",
+    "article": "der",
+    "plural": "Zusammenhänge",
+    "type": "noun",
+    "meaning_vi": "mối liên hệ, bối cảnh",
+    "example_de": "Zwischen Stress und Schlaf besteht ein Zusammenhang.",
+    "example_vi": "Giữa căng thẳng và giấc ngủ có mối liên hệ."
+   },
+   {
+    "word": "Beweis",
+    "article": "der",
+    "plural": "Beweise",
+    "type": "noun",
+    "meaning_vi": "bằng chứng",
+    "example_de": "Für diese Theorie fehlt noch der Beweis.",
+    "example_vi": "Lý thuyết này vẫn thiếu bằng chứng."
+   },
+   {
+    "word": "Annahme",
+    "article": "die",
+    "plural": "Annahmen",
+    "type": "noun",
+    "meaning_vi": "giả định, sự tiếp nhận",
+    "example_de": "Diese Annahme hat sich als falsch erwiesen.",
+    "example_vi": "Giả định này đã được chứng minh là sai."
+   },
+   {
+    "word": "Umfrage",
+    "article": "die",
+    "plural": "Umfragen",
+    "type": "noun",
+    "meaning_vi": "cuộc khảo sát",
+    "example_de": "An der Umfrage nahmen tausend Personen teil.",
+    "example_vi": "Một nghìn người tham gia khảo sát."
+   },
+   {
+    "word": "erforschen",
+    "type": "verb",
+    "meaning_vi": "nghiên cứu, khám phá",
+    "example_de": "Sie erforscht das Verhalten von Walen.",
+    "example_vi": "Cô ấy nghiên cứu hành vi của cá voi."
+   },
+   {
+    "word": "entwickeln",
+    "type": "verb",
+    "meaning_vi": "phát triển",
+    "example_de": "Ingenieure entwickeln einen neuen Motor.",
+    "example_vi": "Các kỹ sư đang phát triển động cơ mới."
+   },
+   {
+    "word": "beweisen",
+    "type": "verb",
+    "meaning_vi": "chứng minh",
+    "example_de": "Niemand konnte seine Schuld beweisen.",
+    "example_vi": "Không ai chứng minh được tội của anh ta."
+   },
+   {
+    "word": "auswerten",
+    "type": "verb",
+    "meaning_vi": "đánh giá, phân tích (dữ liệu)",
+    "example_de": "Die Daten werden am Computer ausgewertet.",
+    "example_vi": "Dữ liệu được phân tích trên máy tính."
+   },
+   {
+    "word": "beobachten",
+    "type": "verb",
+    "meaning_vi": "quan sát",
+    "example_de": "Von hier aus kann man seltene Vögel beobachten.",
+    "example_vi": "Từ đây có thể quan sát những loài chim hiếm."
+   },
+   {
+    "word": "gründlich",
+    "type": "adjective",
+    "meaning_vi": "kỹ lưỡng",
+    "example_de": "Das Material wurde gründlich geprüft.",
+    "example_vi": "Vật liệu được kiểm tra kỹ lưỡng."
+   },
+   {
+    "word": "wesentlich",
+    "type": "adjective",
+    "meaning_vi": "thiết yếu, đáng kể",
+    "example_de": "Das ist ein wesentlicher Unterschied.",
+    "example_vi": "Đó là một khác biệt cơ bản."
+   }
+  ],
+  "topic_vi": "Khoa học & nghiên cứu"
+ },
+ {
+  "level": "B2",
+  "topic": "Technik & Digitalisierung",
+  "words": [
+   {
+    "word": "Technik",
+    "article": "die",
+    "plural": "Techniken",
+    "type": "noun",
+    "meaning_vi": "kỹ thuật, công nghệ",
+    "example_de": "Moderne Technik erleichtert den Alltag.",
+    "example_vi": "Công nghệ hiện đại giúp cuộc sống dễ dàng hơn."
+   },
+   {
+    "word": "Gerät",
+    "article": "das",
+    "plural": "Geräte",
+    "type": "noun",
+    "meaning_vi": "thiết bị",
+    "example_de": "Schalten Sie das Gerät nach der Nutzung aus.",
+    "example_vi": "Hãy tắt thiết bị sau khi sử dụng."
+   },
+   {
+    "word": "Digitalisierung",
+    "article": "die",
+    "plural": "Digitalisierungen",
+    "type": "noun",
+    "meaning_vi": "số hóa",
+    "example_de": "Die Digitalisierung verändert viele Berufe.",
+    "example_vi": "Số hóa làm thay đổi nhiều nghề nghiệp."
+   },
+   {
+    "word": "Anwendung",
+    "article": "die",
+    "plural": "Anwendungen",
+    "type": "noun",
+    "meaning_vi": "ứng dụng, sự áp dụng",
+    "example_de": "Die Anwendung läuft auf allen Systemen.",
+    "example_vi": "Ứng dụng chạy trên mọi hệ thống."
+   },
+   {
+    "word": "Entwicklung",
+    "article": "die",
+    "plural": "Entwicklungen",
+    "type": "noun",
+    "meaning_vi": "sự phát triển",
+    "example_de": "Die technische Entwicklung geht rasend schnell voran.",
+    "example_vi": "Sự phát triển kỹ thuật tiến rất nhanh."
+   },
+   {
+    "word": "Sicherheit",
+    "article": "die",
+    "plural": "Sicherheiten",
+    "type": "noun",
+    "meaning_vi": "an toàn, bảo mật",
+    "example_de": "Die Sicherheit der Daten hat Priorität.",
+    "example_vi": "An toàn dữ liệu là ưu tiên hàng đầu."
+   },
+   {
+    "word": "Störung",
+    "article": "die",
+    "plural": "Störungen",
+    "type": "noun",
+    "meaning_vi": "sự cố, sự làm phiền",
+    "example_de": "Wegen einer technischen Störung fällt der Zug aus.",
+    "example_vi": "Do sự cố kỹ thuật, tàu bị hủy."
+   },
+   {
+    "word": "Speicher",
+    "article": "der",
+    "plural": "Speicher",
+    "type": "noun",
+    "meaning_vi": "bộ nhớ, kho chứa",
+    "example_de": "Der Speicher des Handys ist voll.",
+    "example_vi": "Bộ nhớ điện thoại đã đầy."
+   },
+   {
+    "word": "Schnittstelle",
+    "article": "die",
+    "plural": "Schnittstellen",
+    "type": "noun",
+    "meaning_vi": "giao diện kết nối",
+    "example_de": "Die Schnittstelle verbindet beide Programme.",
+    "example_vi": "Giao diện này kết nối hai chương trình."
+   },
+   {
+    "word": "Roboter",
+    "article": "der",
+    "plural": "Roboter",
+    "type": "noun",
+    "meaning_vi": "rô-bốt",
+    "example_de": "In der Halle montiert ein Roboter die Türen.",
+    "example_vi": "Trong xưởng một rô-bốt lắp ráp cửa."
+   },
+   {
+    "word": "Intelligenz",
+    "article": "die",
+    "plural": "Intelligenzen",
+    "type": "noun",
+    "meaning_vi": "trí tuệ, trí thông minh",
+    "example_de": "Künstliche Intelligenz wird immer wichtiger.",
+    "example_vi": "Trí tuệ nhân tạo ngày càng quan trọng."
+   },
+   {
+    "word": "Verfahren",
+    "article": "das",
+    "plural": "Verfahren",
+    "type": "noun",
+    "meaning_vi": "quy trình, phương pháp, thủ tục tố tụng",
+    "example_de": "Das neue Verfahren spart Zeit und Material.",
+    "example_vi": "Quy trình mới tiết kiệm thời gian và vật liệu."
+   },
+   {
+    "word": "Wandel",
+    "article": "der",
+    "type": "noun",
+    "meaning_vi": "sự chuyển biến",
+    "example_de": "Der digitale Wandel betrifft alle Branchen.",
+    "example_vi": "Chuyển đổi số tác động đến mọi ngành."
+   },
+   {
+    "word": "ersetzen",
+    "type": "verb",
+    "meaning_vi": "thay thế",
+    "example_de": "Maschinen können nicht jeden Menschen ersetzen.",
+    "example_vi": "Máy móc không thể thay thế mọi con người."
+   },
+   {
+    "word": "verarbeiten",
+    "type": "verb",
+    "meaning_vi": "xử lý, chế biến",
+    "example_de": "Das Programm verarbeitet große Datenmengen.",
+    "example_vi": "Chương trình xử lý lượng dữ liệu lớn."
+   },
+   {
+    "word": "bedienen",
+    "type": "verb",
+    "meaning_vi": "vận hành, phục vụ",
+    "example_de": "Die Maschine lässt sich leicht bedienen.",
+    "example_vi": "Máy này dễ vận hành."
+   },
+   {
+    "word": "übertragen",
+    "type": "verb",
+    "meaning_vi": "truyền, chuyển giao",
+    "example_de": "Das Spiel wird live übertragen.",
+    "example_vi": "Trận đấu được truyền hình trực tiếp."
+   },
+   {
+    "word": "ermöglichen",
+    "type": "verb",
+    "meaning_vi": "tạo điều kiện, làm cho có thể",
+    "example_de": "Das Internet ermöglicht das Arbeiten von zu Hause.",
+    "example_vi": "Internet giúp làm việc tại nhà trở nên khả thi."
+   },
+   {
+    "word": "fortschrittlich",
+    "type": "adjective",
+    "meaning_vi": "tiên tiến",
+    "example_de": "Das Land gilt als technisch fortschrittlich.",
+    "example_vi": "Đất nước này được coi là tiên tiến về kỹ thuật."
+   },
+   {
+    "word": "überflüssig",
+    "type": "adjective",
+    "meaning_vi": "thừa, không cần thiết",
+    "example_de": "Diese Funktion halte ich für überflüssig.",
+    "example_vi": "Tôi cho rằng chức năng này là thừa."
+   }
+  ],
+  "topic_vi": "Kỹ thuật & số hóa"
+ },
+ {
+  "level": "B2",
+  "topic": "Migration & Integration",
+  "words": [
+   {
+    "word": "Migration",
+    "article": "die",
+    "plural": "Migrationen",
+    "type": "noun",
+    "meaning_vi": "di cư",
+    "example_de": "Migration hat es in der Geschichte immer gegeben.",
+    "example_vi": "Di cư luôn tồn tại trong lịch sử."
+   },
+   {
+    "word": "Integration",
+    "article": "die",
+    "plural": "Integrationen",
+    "type": "noun",
+    "meaning_vi": "sự hội nhập",
+    "example_de": "Sprache ist der Schlüssel zur Integration.",
+    "example_vi": "Ngôn ngữ là chìa khóa để hội nhập."
+   },
+   {
+    "word": "Herkunft",
+    "article": "die",
+    "plural": "Herkünfte",
+    "type": "noun",
+    "meaning_vi": "nguồn gốc, xuất thân",
+    "example_de": "Niemand darf wegen seiner Herkunft benachteiligt werden.",
+    "example_vi": "Không ai được bị đối xử bất lợi vì xuất thân."
+   },
+   {
+    "word": "Flüchtling",
+    "article": "der",
+    "plural": "Flüchtlinge",
+    "type": "noun",
+    "meaning_vi": "người tị nạn",
+    "example_de": "Der Flüchtling wartet auf seine Papiere.",
+    "example_vi": "Người tị nạn chờ giấy tờ của mình."
+   },
+   {
+    "word": "Staatsangehörigkeit",
+    "article": "die",
+    "plural": "Staatsangehörigkeiten",
+    "type": "noun",
+    "meaning_vi": "quốc tịch",
+    "example_de": "Sie besitzt die deutsche Staatsangehörigkeit.",
+    "example_vi": "Cô ấy có quốc tịch Đức."
+   },
+   {
+    "word": "Behörde",
+    "article": "die",
+    "plural": "Behörden",
+    "type": "noun",
+    "meaning_vi": "cơ quan nhà nước",
+    "example_de": "Die Behörde verlangt beglaubigte Kopien.",
+    "example_vi": "Cơ quan yêu cầu bản sao có chứng thực."
+   },
+   {
+    "word": "Aufenthaltserlaubnis",
+    "article": "die",
+    "plural": "Aufenthaltserlaubnisse",
+    "type": "noun",
+    "meaning_vi": "giấy phép cư trú",
+    "example_de": "Seine Aufenthaltserlaubnis läuft im März ab.",
+    "example_vi": "Giấy phép cư trú của anh ấy hết hạn vào tháng Ba."
+   },
+   {
+    "word": "Vielfalt",
+    "article": "die",
+    "type": "noun",
+    "meaning_vi": "sự đa dạng",
+    "example_de": "Die kulturelle Vielfalt bereichert die Stadt.",
+    "example_vi": "Sự đa dạng văn hóa làm thành phố phong phú hơn."
+   },
+   {
+    "word": "Toleranz",
+    "article": "die",
+    "plural": "Toleranzen",
+    "type": "noun",
+    "meaning_vi": "sự khoan dung",
+    "example_de": "Toleranz beginnt mit dem Zuhören.",
+    "example_vi": "Khoan dung bắt đầu từ việc lắng nghe."
+   },
+   {
+    "word": "Grenze",
+    "article": "die",
+    "plural": "Grenzen",
+    "type": "noun",
+    "meaning_vi": "biên giới, giới hạn",
+    "example_de": "An der Grenze wurden die Pässe kontrolliert.",
+    "example_vi": "Ở biên giới hộ chiếu được kiểm tra."
+   },
+   {
+    "word": "Anerkennung",
+    "article": "die",
+    "plural": "Anerkennungen",
+    "type": "noun",
+    "meaning_vi": "sự công nhận",
+    "example_de": "Die Anerkennung ausländischer Diplome dauert lange.",
+    "example_vi": "Việc công nhận bằng cấp nước ngoài mất nhiều thời gian."
+   },
+   {
+    "word": "Minderheit",
+    "article": "die",
+    "plural": "Minderheiten",
+    "type": "noun",
+    "meaning_vi": "thiểu số",
+    "example_de": "Die Rechte jeder Minderheit müssen geschützt werden.",
+    "example_vi": "Quyền của mọi nhóm thiểu số phải được bảo vệ."
+   },
+   {
+    "word": "Heimweh",
+    "article": "das",
+    "type": "noun",
+    "meaning_vi": "nỗi nhớ nhà",
+    "example_de": "In den ersten Monaten hatte ich starkes Heimweh.",
+    "example_vi": "Những tháng đầu tôi rất nhớ nhà."
+   },
+   {
+    "word": "auswandern",
+    "type": "verb",
+    "meaning_vi": "di cư ra nước ngoài",
+    "example_de": "Seine Großeltern wanderten nach Kanada aus.",
+    "example_vi": "Ông bà anh ấy đã di cư sang Canada."
+   },
+   {
+    "word": "fliehen",
+    "type": "verb",
+    "meaning_vi": "chạy trốn, tị nạn",
+    "example_de": "Tausende mussten vor dem Krieg fliehen.",
+    "example_vi": "Hàng nghìn người phải chạy trốn chiến tranh."
+   },
+   {
+    "word": "(sich) anpassen",
+    "type": "verb",
+    "meaning_vi": "thích nghi (sich), điều chỉnh",
+    "example_de": "Er hat sich schnell an die neue Umgebung angepasst.",
+    "example_vi": "Anh ấy nhanh chóng thích nghi với môi trường mới."
+   },
+   {
+    "word": "zurechtkommen",
+    "type": "verb",
+    "meaning_vi": "xoay xở được",
+    "example_de": "Ich komme in der neuen Stadt gut zurecht.",
+    "example_vi": "Tôi xoay xở tốt ở thành phố mới."
+   },
+   {
+    "word": "benachteiligen",
+    "type": "verb",
+    "meaning_vi": "gây bất lợi, phân biệt đối xử",
+    "example_de": "Das System benachteiligt Kinder aus armen Familien.",
+    "example_vi": "Hệ thống gây bất lợi cho trẻ em nhà nghèo."
+   },
+   {
+    "word": "einheimisch",
+    "type": "adjective",
+    "meaning_vi": "bản địa, địa phương",
+    "example_de": "Die einheimische Bevölkerung lebt vom Fischfang.",
+    "example_vi": "Dân địa phương sống bằng nghề đánh cá."
+   },
+   {
+    "word": "mehrsprachig",
+    "type": "adjective",
+    "meaning_vi": "đa ngôn ngữ",
+    "example_de": "Ihre Kinder wachsen mehrsprachig auf.",
+    "example_vi": "Các con cô ấy lớn lên trong môi trường đa ngôn ngữ."
+   }
+  ],
+  "topic_vi": "Di cư & hội nhập"
+ },
+ {
+  "level": "B2",
+  "topic": "Psychologie & Persönlichkeit",
+  "words": [
+   {
+    "word": "Persönlichkeit",
+    "article": "die",
+    "plural": "Persönlichkeiten",
+    "type": "noun",
+    "meaning_vi": "tính cách, nhân vật nổi tiếng",
+    "example_de": "Jeder Mensch hat eine eigene Persönlichkeit.",
+    "example_vi": "Mỗi người có một tính cách riêng."
+   },
+   {
+    "word": "Eigenschaft",
+    "article": "die",
+    "plural": "Eigenschaften",
+    "type": "noun",
+    "meaning_vi": "đặc điểm, tính chất",
+    "example_de": "Humor ist eine geschätzte Eigenschaft.",
+    "example_vi": "Hài hước là một đặc điểm được quý trọng."
+   },
+   {
+    "word": "Bewusstsein",
+    "article": "das",
+    "type": "noun",
+    "meaning_vi": "ý thức",
+    "example_de": "Nach dem Sturz verlor er das Bewusstsein.",
+    "example_vi": "Sau cú ngã anh ấy mất ý thức."
+   },
+   {
+    "word": "Gedächtnis",
+    "article": "das",
+    "plural": "Gedächtnisse",
+    "type": "noun",
+    "meaning_vi": "trí nhớ",
+    "example_de": "Mein Gedächtnis für Namen ist schlecht.",
+    "example_vi": "Trí nhớ về tên của tôi kém."
+   },
+   {
+    "word": "Wahrnehmung",
+    "article": "die",
+    "plural": "Wahrnehmungen",
+    "type": "noun",
+    "meaning_vi": "sự nhận thức, tri giác",
+    "example_de": "Farben beeinflussen unsere Wahrnehmung.",
+    "example_vi": "Màu sắc ảnh hưởng đến tri giác của chúng ta."
+   },
+   {
+    "word": "Bedürfnis",
+    "article": "das",
+    "plural": "Bedürfnisse",
+    "type": "noun",
+    "meaning_vi": "nhu cầu",
+    "example_de": "Er hat ein starkes Bedürfnis nach Ruhe.",
+    "example_vi": "Anh ấy rất cần sự yên tĩnh."
+   },
+   {
+    "word": "Motivation",
+    "article": "die",
+    "plural": "Motivationen",
+    "type": "noun",
+    "meaning_vi": "động lực",
+    "example_de": "Lob steigert die Motivation der Lernenden.",
+    "example_vi": "Lời khen tăng động lực của người học."
+   },
+   {
+    "word": "Druck",
+    "article": "der",
+    "plural": "Drücke",
+    "type": "noun",
+    "meaning_vi": "áp lực, áp suất",
+    "example_de": "Unter Druck mache ich mehr Fehler.",
+    "example_vi": "Dưới áp lực tôi mắc nhiều lỗi hơn."
+   },
+   {
+    "word": "Belastung",
+    "article": "die",
+    "plural": "Belastungen",
+    "type": "noun",
+    "meaning_vi": "gánh nặng, tải trọng",
+    "example_de": "Die Pflege der Eltern ist eine große Belastung.",
+    "example_vi": "Chăm sóc bố mẹ là gánh nặng lớn."
+   },
+   {
+    "word": "Selbstbewusstsein",
+    "article": "das",
+    "type": "noun",
+    "meaning_vi": "sự tự tin",
+    "example_de": "Der Erfolg stärkte ihr Selbstbewusstsein.",
+    "example_vi": "Thành công củng cố sự tự tin của cô ấy."
+   },
+   {
+    "word": "Einstellung",
+    "article": "die",
+    "plural": "Einstellungen",
+    "type": "noun",
+    "meaning_vi": "thái độ, cài đặt, tuyển dụng",
+    "example_de": "Mit einer positiven Einstellung geht vieles leichter.",
+    "example_vi": "Với thái độ tích cực mọi việc dễ dàng hơn."
+   },
+   {
+    "word": "Zweifel",
+    "article": "der",
+    "plural": "Zweifel",
+    "type": "noun",
+    "meaning_vi": "sự nghi ngờ",
+    "example_de": "Ich habe keinen Zweifel an ihrer Ehrlichkeit.",
+    "example_vi": "Tôi không nghi ngờ sự trung thực của cô ấy."
+   },
+   {
+    "word": "verdrängen",
+    "type": "verb",
+    "meaning_vi": "kìm nén, đẩy ra",
+    "example_de": "Er versucht, die Erinnerung zu verdrängen.",
+    "example_vi": "Anh ấy cố kìm nén ký ức."
+   },
+   {
+    "word": "bewältigen",
+    "type": "verb",
+    "meaning_vi": "vượt qua, giải quyết được",
+    "example_de": "Gemeinsam haben sie die Krise bewältigt.",
+    "example_vi": "Họ đã cùng nhau vượt qua khủng hoảng."
+   },
+   {
+    "word": "empfinden",
+    "type": "verb",
+    "meaning_vi": "cảm nhận",
+    "example_de": "Viele empfinden Stille als unangenehm.",
+    "example_vi": "Nhiều người cảm thấy im lặng là khó chịu."
+   },
+   {
+    "word": "beurteilen",
+    "type": "verb",
+    "meaning_vi": "đánh giá",
+    "example_de": "Man sollte niemanden nach seinem Aussehen beurteilen.",
+    "example_vi": "Không nên đánh giá ai qua vẻ ngoài."
+   },
+   {
+    "word": "empfindlich",
+    "type": "adjective",
+    "meaning_vi": "nhạy cảm",
+    "example_de": "Sie reagiert empfindlich auf Kritik.",
+    "example_vi": "Cô ấy phản ứng nhạy cảm với lời phê bình."
+   },
+   {
+    "word": "ehrgeizig",
+    "type": "adjective",
+    "meaning_vi": "có tham vọng",
+    "example_de": "Der ehrgeizige Sportler trainiert täglich.",
+    "example_vi": "Vận động viên đầy tham vọng tập luyện hằng ngày."
+   },
+   {
+    "word": "gelassen",
+    "type": "adjective",
+    "meaning_vi": "bình tĩnh, điềm đạm",
+    "example_de": "Trotz des Chaos blieb sie gelassen.",
+    "example_vi": "Dù hỗn loạn cô ấy vẫn điềm tĩnh."
+   },
+   {
+    "word": "hartnäckig",
+    "type": "adjective",
+    "meaning_vi": "bền bỉ, ngoan cố",
+    "example_de": "Er verfolgt seine Ziele hartnäckig.",
+    "example_vi": "Anh ấy theo đuổi mục tiêu một cách bền bỉ."
+   }
+  ],
+  "topic_vi": "Tâm lý & tính cách"
+ },
+ {
+  "level": "B2",
+  "topic": "Kultur & Kunst",
+  "words": [
+   {
+    "word": "Kunst",
+    "article": "die",
+    "plural": "Künste",
+    "type": "noun",
+    "meaning_vi": "nghệ thuật",
+    "example_de": "Moderne Kunst ist nicht jedermanns Sache.",
+    "example_vi": "Nghệ thuật hiện đại không hợp với tất cả mọi người."
+   },
+   {
+    "word": "Gemälde",
+    "article": "das",
+    "plural": "Gemälde",
+    "type": "noun",
+    "meaning_vi": "bức tranh",
+    "example_de": "Das Gemälde stammt aus dem 17. Jahrhundert.",
+    "example_vi": "Bức tranh có từ thế kỷ 17."
+   },
+   {
+    "word": "Ausstellung",
+    "article": "die",
+    "plural": "Ausstellungen",
+    "type": "noun",
+    "meaning_vi": "triển lãm",
+    "example_de": "Die Ausstellung ist noch bis Mai geöffnet.",
+    "example_vi": "Triển lãm còn mở cửa đến tháng Năm."
+   },
+   {
+    "word": "Künstler",
+    "article": "der",
+    "plural": "Künstler",
+    "type": "noun",
+    "meaning_vi": "nghệ sĩ",
+    "example_de": "Der Künstler lebt zurückgezogen auf dem Land.",
+    "example_vi": "Nghệ sĩ sống ẩn dật ở nông thôn."
+   },
+   {
+    "word": "Werk",
+    "article": "das",
+    "plural": "Werke",
+    "type": "noun",
+    "meaning_vi": "tác phẩm, nhà máy",
+    "example_de": "Dieses Werk gehört zu seinen bekanntesten.",
+    "example_vi": "Tác phẩm này thuộc hàng nổi tiếng nhất của ông."
+   },
+   {
+    "word": "Bühne",
+    "article": "die",
+    "plural": "Bühnen",
+    "type": "noun",
+    "meaning_vi": "sân khấu",
+    "example_de": "Sie stand mit sechs Jahren zum ersten Mal auf der Bühne.",
+    "example_vi": "Cô ấy lần đầu đứng trên sân khấu lúc sáu tuổi."
+   },
+   {
+    "word": "Aufführung",
+    "article": "die",
+    "plural": "Aufführungen",
+    "type": "noun",
+    "meaning_vi": "buổi biểu diễn",
+    "example_de": "Die Aufführung war schon Wochen vorher ausverkauft.",
+    "example_vi": "Buổi diễn đã hết vé từ nhiều tuần trước."
+   },
+   {
+    "word": "Roman",
+    "article": "der",
+    "plural": "Romane",
+    "type": "noun",
+    "meaning_vi": "tiểu thuyết",
+    "example_de": "Der Roman spielt im Berlin der Zwanzigerjahre.",
+    "example_vi": "Tiểu thuyết lấy bối cảnh Berlin những năm hai mươi."
+   },
+   {
+    "word": "Handlung",
+    "article": "die",
+    "plural": "Handlungen",
+    "type": "noun",
+    "meaning_vi": "cốt truyện, hành động",
+    "example_de": "Die Handlung des Films ist leicht zu verstehen.",
+    "example_vi": "Cốt truyện phim dễ hiểu."
+   },
+   {
+    "word": "Schriftsteller",
+    "article": "der",
+    "plural": "Schriftsteller",
+    "type": "noun",
+    "meaning_vi": "nhà văn",
+    "example_de": "Der Schriftsteller erhielt mehrere Preise.",
+    "example_vi": "Nhà văn đã nhận nhiều giải thưởng."
+   },
+   {
+    "word": "Denkmal",
+    "article": "das",
+    "plural": "Denkmäler",
+    "type": "noun",
+    "meaning_vi": "đài tưởng niệm, di tích",
+    "example_de": "Das Denkmal erinnert an die Opfer.",
+    "example_vi": "Đài tưởng niệm nhắc nhớ các nạn nhân."
+   },
+   {
+    "word": "Brauch",
+    "article": "der",
+    "plural": "Bräuche",
+    "type": "noun",
+    "meaning_vi": "phong tục",
+    "example_de": "Dieser Brauch ist mehrere hundert Jahre alt.",
+    "example_vi": "Phong tục này đã có mấy trăm năm."
+   },
+   {
+    "word": "Erbe",
+    "article": "das",
+    "type": "noun",
+    "meaning_vi": "di sản",
+    "example_de": "Die Altstadt gehört zum kulturellen Erbe.",
+    "example_vi": "Khu phố cổ thuộc di sản văn hóa."
+   },
+   {
+    "word": "darstellen",
+    "type": "verb",
+    "meaning_vi": "miêu tả, thể hiện",
+    "example_de": "Das Bild stellt eine Landschaft dar.",
+    "example_vi": "Bức tranh miêu tả một phong cảnh."
+   },
+   {
+    "word": "gestalten",
+    "type": "verb",
+    "meaning_vi": "thiết kế, tạo hình",
+    "example_de": "Schüler haben die Wand bunt gestaltet.",
+    "example_vi": "Học sinh đã trang trí bức tường sặc sỡ."
+   },
+   {
+    "word": "schaffen",
+    "type": "verb",
+    "meaning_vi": "sáng tạo, hoàn thành được",
+    "example_de": "Der Maler schuf über tausend Bilder.",
+    "example_vi": "Họa sĩ đã sáng tác hơn một nghìn bức tranh."
+   },
+   {
+    "word": "begeistern",
+    "type": "verb",
+    "meaning_vi": "làm say mê",
+    "example_de": "Die Musikerin begeisterte das Publikum.",
+    "example_vi": "Nữ nhạc sĩ làm khán giả say mê."
+   },
+   {
+    "word": "anspruchsvoll",
+    "type": "adjective",
+    "meaning_vi": "đòi hỏi cao",
+    "example_de": "Das Stück ist sprachlich anspruchsvoll.",
+    "example_vi": "Vở kịch đòi hỏi cao về ngôn ngữ."
+   },
+   {
+    "word": "zeitgenössisch",
+    "type": "adjective",
+    "meaning_vi": "đương đại",
+    "example_de": "Das Museum zeigt zeitgenössische Fotografie.",
+    "example_vi": "Bảo tàng trưng bày nhiếp ảnh đương đại."
+   },
+   {
+    "word": "vielfältig",
+    "type": "adjective",
+    "meaning_vi": "đa dạng",
+    "example_de": "Das kulturelle Angebot ist äußerst vielfältig.",
+    "example_vi": "Các hoạt động văn hóa vô cùng đa dạng."
+   }
+  ],
+  "topic_vi": "Văn hóa & nghệ thuật"
+ },
+ {
+  "level": "B2",
+  "topic": "Recht & Kriminalität",
+  "words": [
+   {
+    "word": "Verbrechen",
+    "article": "das",
+    "plural": "Verbrechen",
+    "type": "noun",
+    "meaning_vi": "tội ác",
+    "example_de": "Das Verbrechen wurde nie aufgeklärt.",
+    "example_vi": "Vụ án chưa bao giờ được làm sáng tỏ."
+   },
+   {
+    "word": "Täter",
+    "article": "der",
+    "plural": "Täter",
+    "type": "noun",
+    "meaning_vi": "thủ phạm",
+    "example_de": "Der Täter konnte unerkannt entkommen.",
+    "example_vi": "Thủ phạm đã trốn thoát mà không bị nhận ra."
+   },
+   {
+    "word": "Opfer",
+    "article": "das",
+    "plural": "Opfer",
+    "type": "noun",
+    "meaning_vi": "nạn nhân, sự hy sinh",
+    "example_de": "Das Opfer beschrieb den Mann sehr genau.",
+    "example_vi": "Nạn nhân mô tả người đàn ông rất chính xác."
+   },
+   {
+    "word": "Verdacht",
+    "article": "der",
+    "plural": "Verdachte",
+    "type": "noun",
+    "meaning_vi": "sự nghi ngờ",
+    "example_de": "Der Verdacht fiel zuerst auf den Nachbarn.",
+    "example_vi": "Nghi ngờ đầu tiên đổ lên người hàng xóm."
+   },
+   {
+    "word": "Diebstahl",
+    "article": "der",
+    "plural": "Diebstähle",
+    "type": "noun",
+    "meaning_vi": "vụ trộm cắp",
+    "example_de": "Melden Sie den Diebstahl sofort der Polizei.",
+    "example_vi": "Hãy báo ngay vụ trộm cho cảnh sát."
+   },
+   {
+    "word": "Betrug",
+    "article": "der",
+    "plural": "Betrüge",
+    "type": "noun",
+    "meaning_vi": "sự lừa đảo",
+    "example_de": "Er wurde wegen Betrugs angeklagt.",
+    "example_vi": "Anh ta bị truy tố vì lừa đảo."
+   },
+   {
+    "word": "Urteil",
+    "article": "das",
+    "plural": "Urteile",
+    "type": "noun",
+    "meaning_vi": "phán quyết, sự đánh giá",
+    "example_de": "Das Urteil fällt voraussichtlich im Juni.",
+    "example_vi": "Phán quyết dự kiến được đưa ra vào tháng Sáu."
+   },
+   {
+    "word": "Richter",
+    "article": "der",
+    "plural": "Richter",
+    "type": "noun",
+    "meaning_vi": "thẩm phán",
+    "example_de": "Der Richter glaubte dem Zeugen nicht.",
+    "example_vi": "Thẩm phán không tin nhân chứng."
+   },
+   {
+    "word": "Anwalt",
+    "article": "der",
+    "plural": "Anwälte",
+    "type": "noun",
+    "meaning_vi": "luật sư",
+    "example_de": "Ohne Anwalt sage ich kein Wort.",
+    "example_vi": "Không có luật sư tôi không nói lời nào."
+   },
+   {
+    "word": "Gefängnis",
+    "article": "das",
+    "plural": "Gefängnisse",
+    "type": "noun",
+    "meaning_vi": "nhà tù",
+    "example_de": "Er saß drei Jahre im Gefängnis.",
+    "example_vi": "Anh ta đã ngồi tù ba năm."
+   },
+   {
+    "word": "Gewalt",
+    "article": "die",
+    "plural": "Gewalten",
+    "type": "noun",
+    "meaning_vi": "bạo lực, quyền lực",
+    "example_de": "Gewalt ist keine Lösung.",
+    "example_vi": "Bạo lực không phải là giải pháp."
+   },
+   {
+    "word": "Schuld",
+    "article": "die",
+    "type": "noun",
+    "meaning_vi": "tội lỗi, lỗi",
+    "example_de": "Er trägt keine Schuld an dem Unfall.",
+    "example_vi": "Anh ấy không có lỗi trong vụ tai nạn."
+   },
+   {
+    "word": "Einbruch",
+    "article": "der",
+    "plural": "Einbrüche",
+    "type": "noun",
+    "meaning_vi": "vụ đột nhập, sự sụt giảm",
+    "example_de": "Nach dem Einbruch fehlte der ganze Schmuck.",
+    "example_vi": "Sau vụ đột nhập toàn bộ trang sức biến mất."
+   },
+   {
+    "word": "verhaften",
+    "type": "verb",
+    "meaning_vi": "bắt giữ",
+    "example_de": "Die Polizei verhaftete zwei Männer.",
+    "example_vi": "Cảnh sát đã bắt giữ hai người đàn ông."
+   },
+   {
+    "word": "anklagen",
+    "type": "verb",
+    "meaning_vi": "truy tố, buộc tội",
+    "example_de": "Man hat sie wegen Diebstahls angeklagt.",
+    "example_vi": "Cô ta bị truy tố vì tội trộm cắp."
+   },
+   {
+    "word": "verurteilen",
+    "type": "verb",
+    "meaning_vi": "kết án, lên án",
+    "example_de": "Das Gericht verurteilte ihn zu einer Geldstrafe.",
+    "example_vi": "Tòa kết án anh ta nộp phạt."
+   },
+   {
+    "word": "begehen",
+    "type": "verb",
+    "meaning_vi": "phạm (lỗi, tội)",
+    "example_de": "Wer hat diese Tat begangen?",
+    "example_vi": "Ai đã gây ra việc này?"
+   },
+   {
+    "word": "gestehen",
+    "type": "verb",
+    "meaning_vi": "thú nhận",
+    "example_de": "Nach stundenlangem Verhör gestand er die Tat.",
+    "example_vi": "Sau nhiều giờ thẩm vấn anh ta đã thú nhận."
+   },
+   {
+    "word": "unschuldig",
+    "type": "adjective",
+    "meaning_vi": "vô tội",
+    "example_de": "Bis zum Urteil gilt jeder als unschuldig.",
+    "example_vi": "Cho đến khi có phán quyết, ai cũng được coi là vô tội."
+   },
+   {
+    "word": "illegal",
+    "type": "adjective",
+    "meaning_vi": "bất hợp pháp",
+    "example_de": "Der illegale Handel mit Tieren nimmt zu.",
+    "example_vi": "Buôn bán động vật trái phép đang gia tăng."
+   }
+  ],
+  "topic_vi": "Pháp luật & tội phạm"
+ },
+ {
+  "level": "B2",
+  "topic": "Klima & Energie",
+  "words": [
+   {
+    "word": "Klimawandel",
+    "article": "der",
+    "type": "noun",
+    "meaning_vi": "biến đổi khí hậu",
+    "example_de": "Der Klimawandel bedroht viele Küstenstädte.",
+    "example_vi": "Biến đổi khí hậu đe dọa nhiều thành phố ven biển."
+   },
+   {
+    "word": "Erwärmung",
+    "article": "die",
+    "plural": "Erwärmungen",
+    "type": "noun",
+    "meaning_vi": "sự nóng lên",
+    "example_de": "Die Erwärmung der Meere gefährdet die Korallen.",
+    "example_vi": "Sự ấm lên của biển đe dọa san hô."
+   },
+   {
+    "word": "Ausstoß",
+    "article": "der",
+    "plural": "Ausstöße",
+    "type": "noun",
+    "meaning_vi": "lượng phát thải",
+    "example_de": "Der Ausstoß von CO2 muss deutlich sinken.",
+    "example_vi": "Lượng phát thải CO2 phải giảm rõ rệt."
+   },
+   {
+    "word": "Treibstoff",
+    "article": "der",
+    "plural": "Treibstoffe",
+    "type": "noun",
+    "meaning_vi": "nhiên liệu",
+    "example_de": "Flugzeuge verbrauchen sehr viel Treibstoff.",
+    "example_vi": "Máy bay tiêu thụ rất nhiều nhiên liệu."
+   },
+   {
+    "word": "Kraftwerk",
+    "article": "das",
+    "plural": "Kraftwerke",
+    "type": "noun",
+    "meaning_vi": "nhà máy điện",
+    "example_de": "Das alte Kraftwerk wird nächstes Jahr abgeschaltet.",
+    "example_vi": "Nhà máy điện cũ sẽ ngừng hoạt động vào năm sau."
+   },
+   {
+    "word": "Rohstoff",
+    "article": "der",
+    "plural": "Rohstoffe",
+    "type": "noun",
+    "meaning_vi": "nguyên liệu thô",
+    "example_de": "Das Land ist reich an Rohstoffen.",
+    "example_vi": "Đất nước giàu nguyên liệu thô."
+   },
+   {
+    "word": "Nachhaltigkeit",
+    "article": "die",
+    "type": "noun",
+    "meaning_vi": "sự bền vững",
+    "example_de": "Nachhaltigkeit spielt beim Bauen eine große Rolle.",
+    "example_vi": "Tính bền vững đóng vai trò lớn trong xây dựng."
+   },
+   {
+    "word": "Dürre",
+    "article": "die",
+    "plural": "Dürren",
+    "type": "noun",
+    "meaning_vi": "hạn hán",
+    "example_de": "Die Dürre vernichtete die gesamte Ernte.",
+    "example_vi": "Hạn hán phá hủy toàn bộ mùa màng."
+   },
+   {
+    "word": "Katastrophe",
+    "article": "die",
+    "plural": "Katastrophen",
+    "type": "noun",
+    "meaning_vi": "thảm họa",
+    "example_de": "Nur durch Zufall kam es nicht zur Katastrophe.",
+    "example_vi": "Chỉ nhờ may mắn mà thảm họa không xảy ra."
+   },
+   {
+    "word": "Maßnahme",
+    "article": "die",
+    "plural": "Maßnahmen",
+    "type": "noun",
+    "meaning_vi": "biện pháp",
+    "example_de": "Diese Maßnahme allein reicht nicht aus.",
+    "example_vi": "Chỉ riêng biện pháp này là không đủ."
+   },
+   {
+    "word": "Verbrauch",
+    "article": "der",
+    "plural": "Verbräuche",
+    "type": "noun",
+    "meaning_vi": "mức tiêu thụ",
+    "example_de": "Der Verbrauch von Wasser steigt im Sommer.",
+    "example_vi": "Mức tiêu thụ nước tăng vào mùa hè."
+   },
+   {
+    "word": "Art",
+    "article": "die",
+    "plural": "Arten",
+    "type": "noun",
+    "meaning_vi": "loài, loại, cách thức",
+    "example_de": "Diese Art ist vom Aussterben bedroht.",
+    "example_vi": "Loài này có nguy cơ tuyệt chủng."
+   },
+   {
+    "word": "gefährden",
+    "type": "verb",
+    "meaning_vi": "gây nguy hiểm",
+    "example_de": "Giftige Stoffe gefährden das Trinkwasser.",
+    "example_vi": "Chất độc đe dọa nguồn nước uống."
+   },
+   {
+    "word": "verringern",
+    "type": "verb",
+    "meaning_vi": "giảm bớt",
+    "example_de": "Wir wollen unseren Energiebedarf verringern.",
+    "example_vi": "Chúng tôi muốn giảm nhu cầu năng lượng."
+   },
+   {
+    "word": "aussterben",
+    "type": "verb",
+    "meaning_vi": "tuyệt chủng",
+    "example_de": "Viele Insekten könnten bald aussterben.",
+    "example_vi": "Nhiều loài côn trùng có thể sớm tuyệt chủng."
+   },
+   {
+    "word": "erzeugen",
+    "type": "verb",
+    "meaning_vi": "tạo ra, sản xuất",
+    "example_de": "Die Anlage erzeugt Strom für tausend Haushalte.",
+    "example_vi": "Hệ thống sản xuất điện cho một nghìn hộ."
+   },
+   {
+    "word": "verursachen",
+    "type": "verb",
+    "meaning_vi": "gây ra",
+    "example_de": "Der Sturm verursachte hohe Schäden.",
+    "example_vi": "Cơn bão gây thiệt hại lớn."
+   },
+   {
+    "word": "erneuerbar",
+    "type": "adjective",
+    "meaning_vi": "tái tạo được",
+    "example_de": "Der Anteil erneuerbarer Energien wächst.",
+    "example_vi": "Tỷ lệ năng lượng tái tạo tăng lên."
+   },
+   {
+    "word": "nachhaltig",
+    "type": "adjective",
+    "meaning_vi": "bền vững",
+    "example_de": "Das Holz stammt aus nachhaltiger Forstwirtschaft.",
+    "example_vi": "Gỗ đến từ lâm nghiệp bền vững."
+   },
+   {
+    "word": "knapp",
+    "type": "adjective",
+    "meaning_vi": "khan hiếm, sát sao",
+    "example_de": "In manchen Regionen wird Wasser knapp.",
+    "example_vi": "Ở một số vùng nước trở nên khan hiếm."
+   }
+  ],
+  "topic_vi": "Khí hậu & năng lượng"
+ },
+ {
+  "level": "B2",
+  "topic": "Argumentieren & Verknüpfen",
+  "words": [
+   {
+    "word": "Standpunkt",
+    "article": "der",
+    "plural": "Standpunkte",
+    "type": "noun",
+    "meaning_vi": "quan điểm",
+    "example_de": "Er hat seinen Standpunkt klar vertreten.",
+    "example_vi": "Anh ấy đã bảo vệ quan điểm rõ ràng."
+   },
+   {
+    "word": "Behauptung",
+    "article": "die",
+    "plural": "Behauptungen",
+    "type": "noun",
+    "meaning_vi": "lời khẳng định",
+    "example_de": "Für diese Behauptung gibt es keine Belege.",
+    "example_vi": "Lời khẳng định này không có bằng chứng."
+   },
+   {
+    "word": "Auswirkung",
+    "article": "die",
+    "plural": "Auswirkungen",
+    "type": "noun",
+    "meaning_vi": "tác động",
+    "example_de": "Die Auswirkungen der Reform sind noch unklar.",
+    "example_vi": "Tác động của cải cách vẫn chưa rõ."
+   },
+   {
+    "word": "Widerspruch",
+    "article": "der",
+    "plural": "Widersprüche",
+    "type": "noun",
+    "meaning_vi": "mâu thuẫn, sự phản đối",
+    "example_de": "Seine Aussagen stehen im Widerspruch zueinander.",
+    "example_vi": "Các phát biểu của anh ta mâu thuẫn nhau."
+   },
+   {
+    "word": "Aspekt",
+    "article": "der",
+    "plural": "Aspekte",
+    "type": "noun",
+    "meaning_vi": "khía cạnh",
+    "example_de": "Ein wichtiger Aspekt wurde vergessen.",
+    "example_vi": "Một khía cạnh quan trọng đã bị bỏ quên."
+   },
+   {
+    "word": "Schlussfolgerung",
+    "article": "die",
+    "plural": "Schlussfolgerungen",
+    "type": "noun",
+    "meaning_vi": "kết luận",
+    "example_de": "Aus den Zahlen ergibt sich folgende Schlussfolgerung.",
+    "example_vi": "Từ các con số rút ra kết luận sau."
+   },
+   {
+    "word": "Einwand",
+    "article": "der",
+    "plural": "Einwände",
+    "type": "noun",
+    "meaning_vi": "ý kiến phản đối",
+    "example_de": "Gegen den Plan gab es keinen Einwand.",
+    "example_vi": "Không có ý kiến phản đối kế hoạch."
+   },
+   {
+    "word": "widersprechen",
+    "type": "verb",
+    "meaning_vi": "phản bác, mâu thuẫn",
+    "example_de": "In diesem Punkt muss ich Ihnen widersprechen.",
+    "example_vi": "Ở điểm này tôi phải phản bác ông/bà."
+   },
+   {
+    "word": "erwähnen",
+    "type": "verb",
+    "meaning_vi": "đề cập",
+    "example_de": "Das hat sie mit keinem Wort erwähnt.",
+    "example_vi": "Cô ấy không hề đề cập đến điều đó."
+   },
+   {
+    "word": "betonen",
+    "type": "verb",
+    "meaning_vi": "nhấn mạnh",
+    "example_de": "Die Ministerin betonte die Bedeutung der Bildung.",
+    "example_vi": "Bộ trưởng nhấn mạnh tầm quan trọng của giáo dục."
+   },
+   {
+    "word": "berücksichtigen",
+    "type": "verb",
+    "meaning_vi": "cân nhắc, tính đến",
+    "example_de": "Wir müssen alle Kosten berücksichtigen.",
+    "example_vi": "Chúng ta phải tính đến mọi chi phí."
+   },
+   {
+    "word": "bezweifeln",
+    "type": "verb",
+    "meaning_vi": "nghi ngờ, hoài nghi",
+    "example_de": "Ich bezweifle, dass der Plan funktioniert.",
+    "example_vi": "Tôi nghi ngờ rằng kế hoạch sẽ hiệu quả."
+   },
+   {
+    "word": "sofern",
+    "type": "conjunction",
+    "meaning_vi": "miễn là, với điều kiện",
+    "example_de": "Wir kommen gern, sofern das Wetter mitspielt.",
+    "example_vi": "Chúng tôi sẵn lòng đến, miễn là thời tiết thuận lợi."
+   },
+   {
+    "word": "während",
+    "type": "conjunction",
+    "meaning_vi": "trong khi",
+    "example_de": "Während sie kocht, deckt er den Tisch.",
+    "example_vi": "Trong khi cô ấy nấu ăn, anh ấy dọn bàn."
+   },
+   {
+    "word": "allerdings",
+    "type": "adverb",
+    "meaning_vi": "tuy nhiên",
+    "example_de": "Das Hotel ist schön, allerdings ziemlich laut.",
+    "example_vi": "Khách sạn đẹp, tuy nhiên khá ồn."
+   },
+   {
+    "word": "dennoch",
+    "type": "adverb",
+    "meaning_vi": "tuy vậy, vẫn",
+    "example_de": "Die Aufgabe war schwer, dennoch gab sie nicht auf.",
+    "example_vi": "Nhiệm vụ khó, tuy vậy cô ấy không bỏ cuộc."
+   },
+   {
+    "word": "einerseits",
+    "type": "adverb",
+    "meaning_vi": "một mặt",
+    "example_de": "Einerseits möchte ich reisen, andererseits will ich sparen.",
+    "example_vi": "Một mặt tôi muốn đi du lịch, mặt khác tôi muốn tiết kiệm."
+   },
+   {
+    "word": "folglich",
+    "type": "adverb",
+    "meaning_vi": "do đó",
+    "example_de": "Er hatte nicht gelernt, folglich fiel er durch.",
+    "example_vi": "Anh ấy không học, do đó bị trượt."
+   },
+   {
+    "word": "aufgrund",
+    "type": "preposition",
+    "meaning_vi": "do, vì",
+    "example_de": "Aufgrund des Streiks fahren heute keine Busse.",
+    "example_vi": "Do đình công, hôm nay không có xe buýt."
+   },
+   {
+    "word": "hinsichtlich",
+    "type": "preposition",
+    "meaning_vi": "về mặt, liên quan đến",
+    "example_de": "Hinsichtlich der Kosten gibt es noch Fragen.",
+    "example_vi": "Về chi phí vẫn còn những câu hỏi."
+   }
+  ],
+  "topic_vi": "Lập luận & nối ý"
+ },
+ {
+  "level": "B2",
+  "topic": "Berufliche Kommunikation",
+  "words": [
+   {
+    "word": "Verhandlung",
+    "article": "die",
+    "plural": "Verhandlungen",
+    "type": "noun",
+    "meaning_vi": "cuộc đàm phán, phiên tòa",
+    "example_de": "Die Verhandlung mit dem Lieferanten war erfolgreich.",
+    "example_vi": "Cuộc đàm phán với nhà cung cấp đã thành công."
+   },
+   {
+    "word": "Vereinbarung",
+    "article": "die",
+    "plural": "Vereinbarungen",
+    "type": "noun",
+    "meaning_vi": "thỏa thuận",
+    "example_de": "Wir haben eine schriftliche Vereinbarung getroffen.",
+    "example_vi": "Chúng tôi đã có thỏa thuận bằng văn bản."
+   },
+   {
+    "word": "Frist",
+    "article": "die",
+    "plural": "Fristen",
+    "type": "noun",
+    "meaning_vi": "thời hạn",
+    "example_de": "Die Frist endet am 31. März.",
+    "example_vi": "Thời hạn kết thúc ngày 31 tháng Ba."
+   },
+   {
+    "word": "Auftrag",
+    "article": "der",
+    "plural": "Aufträge",
+    "type": "noun",
+    "meaning_vi": "đơn đặt hàng, nhiệm vụ",
+    "example_de": "Die Firma hat einen großen Auftrag erhalten.",
+    "example_vi": "Công ty nhận được một đơn hàng lớn."
+   },
+   {
+    "word": "Rückmeldung",
+    "article": "die",
+    "plural": "Rückmeldungen",
+    "type": "noun",
+    "meaning_vi": "phản hồi",
+    "example_de": "Über eine kurze Rückmeldung würde ich mich freuen.",
+    "example_vi": "Tôi rất mong nhận được phản hồi ngắn."
+   },
+   {
+    "word": "Anfrage",
+    "article": "die",
+    "plural": "Anfragen",
+    "type": "noun",
+    "meaning_vi": "yêu cầu, thư hỏi",
+    "example_de": "Vielen Dank für Ihre Anfrage vom 3. Mai.",
+    "example_vi": "Cảm ơn yêu cầu của quý vị ngày 3 tháng Năm."
+   },
+   {
+    "word": "Ansprechpartner",
+    "article": "der",
+    "plural": "Ansprechpartner",
+    "type": "noun",
+    "meaning_vi": "người liên hệ",
+    "example_de": "Wer ist mein Ansprechpartner in Ihrer Firma?",
+    "example_vi": "Ai là người liên hệ của tôi ở công ty quý vị?"
+   },
+   {
+    "word": "Protokoll",
+    "article": "das",
+    "plural": "Protokolle",
+    "type": "noun",
+    "meaning_vi": "biên bản",
+    "example_de": "Heute schreibt Herr Kim das Protokoll.",
+    "example_vi": "Hôm nay ông Kim viết biên bản."
+   },
+   {
+    "word": "Tagesordnung",
+    "article": "die",
+    "plural": "Tagesordnungen",
+    "type": "noun",
+    "meaning_vi": "chương trình họp",
+    "example_de": "Auf der Tagesordnung stehen vier Punkte.",
+    "example_vi": "Chương trình họp có bốn mục."
+   },
+   {
+    "word": "Vortrag",
+    "article": "der",
+    "plural": "Vorträge",
+    "type": "noun",
+    "meaning_vi": "bài thuyết trình",
+    "example_de": "Ihr Vortrag war verständlich und lebendig.",
+    "example_vi": "Bài thuyết trình của cô ấy dễ hiểu và sinh động."
+   },
+   {
+    "word": "Zusammenarbeit",
+    "article": "die",
+    "type": "noun",
+    "meaning_vi": "sự hợp tác",
+    "example_de": "Wir freuen uns auf eine gute Zusammenarbeit.",
+    "example_vi": "Chúng tôi mong chờ sự hợp tác tốt đẹp."
+   },
+   {
+    "word": "Weiterbildung",
+    "article": "die",
+    "plural": "Weiterbildungen",
+    "type": "noun",
+    "meaning_vi": "bồi dưỡng nghiệp vụ",
+    "example_de": "Die Firma bezahlt jedem eine Weiterbildung im Jahr.",
+    "example_vi": "Công ty chi trả cho mỗi người một khóa bồi dưỡng mỗi năm."
+   },
+   {
+    "word": "verhandeln",
+    "type": "verb",
+    "meaning_vi": "đàm phán",
+    "example_de": "Über den Preis kann man verhandeln.",
+    "example_vi": "Giá cả có thể thương lượng."
+   },
+   {
+    "word": "vereinbaren",
+    "type": "verb",
+    "meaning_vi": "thỏa thuận, hẹn",
+    "example_de": "Ich möchte einen Termin vereinbaren.",
+    "example_vi": "Tôi muốn đặt lịch hẹn."
+   },
+   {
+    "word": "bestätigen",
+    "type": "verb",
+    "meaning_vi": "xác nhận",
+    "example_de": "Bitte bestätigen Sie den Empfang dieser E-Mail.",
+    "example_vi": "Xin xác nhận đã nhận được email này."
+   },
+   {
+    "word": "verschieben",
+    "type": "verb",
+    "meaning_vi": "dời lại, hoãn",
+    "example_de": "Die Sitzung wurde auf Dienstag verschoben.",
+    "example_vi": "Cuộc họp được dời sang thứ Ba."
+   },
+   {
+    "word": "beauftragen",
+    "type": "verb",
+    "meaning_vi": "giao nhiệm vụ, ủy thác",
+    "example_de": "Wir haben einen Gutachter beauftragt.",
+    "example_vi": "Chúng tôi đã ủy thác một chuyên gia giám định."
+   },
+   {
+    "word": "weiterleiten",
+    "type": "verb",
+    "meaning_vi": "chuyển tiếp",
+    "example_de": "Ich leite Ihre Nachricht an die Leitung weiter.",
+    "example_vi": "Tôi sẽ chuyển tiếp tin nhắn của quý vị tới ban lãnh đạo."
+   },
+   {
+    "word": "verbindlich",
+    "type": "adjective",
+    "meaning_vi": "có tính ràng buộc",
+    "example_de": "Ihre Zusage ist verbindlich.",
+    "example_vi": "Lời chấp thuận của quý vị có tính ràng buộc."
+   },
+   {
+    "word": "zuständig",
+    "type": "adjective",
+    "meaning_vi": "có thẩm quyền, phụ trách",
+    "example_de": "Für Reklamationen ist Frau Huber zuständig.",
+    "example_vi": "Bà Huber phụ trách khiếu nại."
+   }
+  ],
+  "topic_vi": "Giao tiếp công việc"
+ }
+]

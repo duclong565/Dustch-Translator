@@ -45,6 +45,25 @@ if let i = CommandLine.arguments.firstIndex(of: "--marked"), i + 2 < CommandLine
     RunLoop.main.run()
 }
 
+// Debug: `CFFIXED_USER_HOME=/tmp/x Vorleser --packs-days 3` simulates days of new words. Only with a throwaway home.
+if let i = CommandLine.arguments.firstIndex(of: "--packs-days"), i + 1 < CommandLine.arguments.count,
+   ProcessInfo.processInfo.environment["CFFIXED_USER_HOME"] != nil {
+    let packs = PackStore.shared, vocab = VocabStore.shared
+    for day in 1...(Int(CommandLine.arguments[i + 1]) ?? 1) {
+        UserDefaults.standard.removeObject(forKey: "packDay")
+        let before = Set(vocab.words.map(\.id))
+        packs.refill()
+        packs.refill() // must not add twice on the same day
+        print("day \(day): new", vocab.words.filter { !before.contains($0.id) }.map(\.display), "due", vocab.dueCount)
+    }
+    if let w = vocab.words.first {
+        packs.markKnown(w)
+        print("known \(w.display): back in notebook", vocab.contains(w.word), "total", vocab.words.count)
+    }
+    print("next", packs.upcoming(5).map { "\($0.display) = \($0.translation) [\($0.source ?? "")]" })
+    exit(0)
+}
+
 // Debug: `Vorleser --probe-ax <pid>` reads that app's selection + surrounding sentence via AX.
 if let i = CommandLine.arguments.firstIndex(of: "--probe-ax"), i + 1 < CommandLine.arguments.count,
    let pid = pid_t(CommandLine.arguments[i + 1]) {
@@ -70,7 +89,7 @@ if let i = CommandLine.arguments.firstIndex(of: "--preview-settings") {
     let args = Array(CommandLine.arguments[(i + 1)...])
     MainActor.assumeIsolated {
         AppSettings.shared.theme = args.contains("pixel") ? .pixel : (args.contains("night") ? .night : .milk)
-        SettingsRouter.shared.tab = args.contains("words") ? .words : (args.contains("review") ? .review : .settings)
+        SettingsRouter.shared.tab = args.contains("packs") ? .packs : args.contains("words") ? .words : (args.contains("review") ? .review : .settings)
         let sample = VStack(spacing: 12) {
             Card(title: "🔊 Giọng đọc") {
                 Text("Giọng Anna (Premium) · de-DE")
@@ -79,6 +98,21 @@ if let i = CommandLine.arguments.firstIndex(of: "--preview-settings") {
             }
             Card(title: "🎀 Giao diện") { Text("Theme: Pixel ✦") }
         }.padding(22).pixelButtons(AppSettings.shared.palette)
+        if args.contains("packs") {
+            // Scroll views need a real (offscreen) window to draw.
+            let w = NSWindow(contentRect: NSRect(x: -3000, y: 0, width: 560, height: 760), styleMask: [.borderless], backing: .buffered, defer: false)
+            let v = NSHostingView(rootView: PacksView(open: "A1/Person & Familie").frame(width: 560, height: 760)
+                .background(AppSettings.shared.palette.bgTop).foregroundStyle(AppSettings.shared.palette.text))
+            w.contentView = v
+            v.layoutSubtreeIfNeeded()
+            RunLoop.main.run(until: Date().addingTimeInterval(0.6))
+            if let rep = v.bitmapImageRepForCachingDisplay(in: v.bounds) {
+                v.cacheDisplay(in: v.bounds, to: rep)
+                try? rep.representation(using: .png, properties: [:])?.write(to: URL(fileURLWithPath: args[0]))
+                print("wrote", args[0])
+            }
+            exit(0)
+        }
         let r = ImageRenderer(content: args.contains("card")
             ? AnyView(sample.frame(width: 540).background(CheckerBackground(t: AppSettings.shared.palette, cell: 14)).font(AppSettings.shared.palette.isPixel ? .custom("VT323", size: 18) : nil))
             : AnyView(SettingsRootView().frame(width: 560, height: 760)))

@@ -13,6 +13,10 @@ struct SavedWord: Codable, Identifiable, Equatable {
     var example: String?
     /// The sentence the word was met in — recall is much better with the original context.
     var sentence: String?
+    /// Words from the built-in lists: the example's translation, where it came from, plural-only (die Eltern).
+    var exampleTranslation: String?
+    var source: String?
+    var pluralOnly: Bool?
     var date = Date()
     /// Leitner box (0 = new/forgotten) and next review date — optional so older word lists still load.
     var box: Int?
@@ -42,14 +46,37 @@ final class VocabStore: ObservableObject {
         }
     }
 
-    func contains(_ word: String) -> Bool { words.contains { $0.word.lowercased() == word.lowercased() } }
+    /// "(sich) ärgern" and "ärgern" are the same entry; das Vertrauen and vertrauen are not.
+    static func key(_ word: String) -> String {
+        for p in ["(sich) ", "sich "] where word.hasPrefix(p) { return String(word.dropFirst(p.count)) }
+        return word
+    }
+
+    func contains(_ word: String) -> Bool { words.contains { Self.key($0.word) == Self.key(word) } }
+
+    func add(_ new: [SavedWord]) {
+        words.insert(contentsOf: new, at: 0)
+        save()
+    }
+
+    /// Words coming up next, for the widget to show when the notebook has fewer than five.
+    func writePreview(_ list: [SavedWord]) {
+        let file = url.deletingLastPathComponent().appendingPathComponent("upcoming.json")
+        struct Item: Codable { let word: String, article: String?, translation: String, example: String? }
+        let enc = JSONEncoder()
+        enc.outputFormatting = .sortedKeys
+        guard let data = try? enc.encode(list.map { Item(word: $0.word, article: $0.article, translation: $0.translation, example: $0.example) }),
+              data != (try? Data(contentsOf: file)) else { return }
+        try? data.write(to: file, options: .atomic)
+        WidgetCenter.shared.reloadAllTimelines()
+    }
 
     func toggle(_ w: SavedWord) {
         if contains(w.word) { remove(word: w.word) } else { words.insert(w, at: 0); save() }
     }
 
     func remove(word: String) {
-        words.removeAll { $0.word.lowercased() == word.lowercased() }
+        words.removeAll { Self.key($0.word) == Self.key(word) }
         save()
     }
 
@@ -99,7 +126,10 @@ final class VocabStore: ObservableObject {
             if let ipa = w.ipa { back += "<br>[\(ipa)]" }
             if let s = w.sentence {
                 back += "<br><br>„" + s.replacingOccurrences(of: w.word, with: "<b>\(w.word)</b>") + "“"
-            } else if let ex = w.example { back += "<br><i>\(ex)</i>" }
+            } else if let ex = w.example {
+                back += "<br><i>\(ex)</i>"
+                if let tr = w.exampleTranslation { back += "<br>\(tr)" }
+            }
             lines.append(q(w.display) + ";" + q(back))
         }
         try? lines.joined(separator: "\n").write(to: dest, atomically: true, encoding: .utf8)

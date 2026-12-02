@@ -125,3 +125,10 @@ Các lệnh render (`--preview`, `--lookup`, …) không ghi đè cài đặt c�
 |---|---|
 | Phải cấp lại quyền sau mỗi lần build | Chạy `./scripts/setup-signing.sh` một lần. |
 | `MAC verification failed` khi chạy setup-signing | Đã sửa: script dùng `/usr/bin/openssl` của macOS thay cho OpenSSL 3 của Homebrew. |
+
+## Widget và Kho từ
+
+- `Sources/VorleserWidget`: app extension, `scripts/build.sh` đóng gói vào `Contents/PlugIns` và ký với `Resources/Widget/Widget.entitlements`. Widget chỉ đọc `~/Library/Application Support/Vorleser/` (ngoại lệ sandbox chỉ đọc), vì App Group cần team ID.
+- `Resources/Packs/*.json`: danh sách từ theo trình độ. `PackStore` chọn từ mới mỗi ngày và ghi `upcoming.json` để widget luôn đủ 5 từ.
+- Thử nhiều ngày mà không đụng Sổ từ thật: `CFFIXED_USER_HOME=/tmp/x .build/release/Vorleser --packs-days 7`
+- Xem giao diện: `.build/release/Vorleser --preview-settings out.png packs [pixel]`

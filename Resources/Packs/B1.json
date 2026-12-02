@@ -1,0 +1,1701 @@
+[
+ {
+  "level": "B1",
+  "topic": "Ausbildung & Studium",
+  "words": [
+   {
+    "word": "Ausbildung",
+    "article": "die",
+    "plural": "Ausbildungen",
+    "type": "noun",
+    "meaning_vi": "đào tạo nghề",
+    "example_de": "Sie macht eine Ausbildung zur Köchin.",
+    "example_vi": "Cô ấy học nghề đầu bếp."
+   },
+   {
+    "word": "Studium",
+    "article": "das",
+    "plural": "Studien",
+    "type": "noun",
+    "meaning_vi": "việc học đại học",
+    "example_de": "Nach dem Studium möchte er ins Ausland gehen.",
+    "example_vi": "Sau khi học đại học anh ấy muốn ra nước ngoài."
+   },
+   {
+    "word": "Fach",
+    "article": "das",
+    "plural": "Fächer",
+    "type": "noun",
+    "meaning_vi": "môn học, ngăn",
+    "example_de": "Mathematik war mein liebstes Fach.",
+    "example_vi": "Toán là môn tôi thích nhất."
+   },
+   {
+    "word": "Zeugnis",
+    "article": "das",
+    "plural": "Zeugnisse",
+    "type": "noun",
+    "meaning_vi": "bảng điểm, chứng nhận",
+    "example_de": "Mit diesem Zeugnis kannst du zufrieden sein.",
+    "example_vi": "Với bảng điểm này bạn có thể hài lòng."
+   },
+   {
+    "word": "Abschluss",
+    "article": "der",
+    "plural": "Abschlüsse",
+    "type": "noun",
+    "meaning_vi": "bằng tốt nghiệp, sự kết thúc",
+    "example_de": "Ohne Abschluss findet man schwer eine Stelle.",
+    "example_vi": "Không có bằng tốt nghiệp thì khó tìm việc."
+   },
+   {
+    "word": "Prüfung",
+    "article": "die",
+    "plural": "Prüfungen",
+    "type": "noun",
+    "meaning_vi": "kỳ thi",
+    "example_de": "Sie hat die Prüfung im ersten Versuch geschafft.",
+    "example_vi": "Cô ấy đã đỗ kỳ thi ngay lần đầu."
+   },
+   {
+    "word": "Note",
+    "article": "die",
+    "plural": "Noten",
+    "type": "noun",
+    "meaning_vi": "điểm số, nốt nhạc",
+    "example_de": "In Deutschland ist die Eins die beste Note.",
+    "example_vi": "Ở Đức, điểm 1 là điểm cao nhất."
+   },
+   {
+    "word": "Stipendium",
+    "article": "das",
+    "plural": "Stipendien",
+    "type": "noun",
+    "meaning_vi": "học bổng",
+    "example_de": "Er hat sich um ein Stipendium beworben.",
+    "example_vi": "Anh ấy đã nộp đơn xin học bổng."
+   },
+   {
+    "word": "Vorlesung",
+    "article": "die",
+    "plural": "Vorlesungen",
+    "type": "noun",
+    "meaning_vi": "bài giảng đại học",
+    "example_de": "Die Vorlesung findet im großen Saal statt.",
+    "example_vi": "Bài giảng diễn ra ở hội trường lớn."
+   },
+   {
+    "word": "Wissen",
+    "article": "das",
+    "type": "noun",
+    "meaning_vi": "kiến thức",
+    "example_de": "Sein Wissen über Geschichte ist beeindruckend.",
+    "example_vi": "Kiến thức lịch sử của anh ấy thật ấn tượng."
+   },
+   {
+    "word": "Fähigkeit",
+    "article": "die",
+    "plural": "Fähigkeiten",
+    "type": "noun",
+    "meaning_vi": "khả năng, năng lực",
+    "example_de": "Im Kurs habe ich meine Fähigkeiten verbessert.",
+    "example_vi": "Trong khóa học tôi đã nâng cao năng lực của mình."
+   },
+   {
+    "word": "Ziel",
+    "article": "das",
+    "plural": "Ziele",
+    "type": "noun",
+    "meaning_vi": "mục tiêu, đích đến",
+    "example_de": "Mein Ziel ist das B2-Zertifikat.",
+    "example_vi": "Mục tiêu của tôi là chứng chỉ B2."
+   },
+   {
+    "word": "Fortschritt",
+    "article": "der",
+    "plural": "Fortschritte",
+    "type": "noun",
+    "meaning_vi": "sự tiến bộ",
+    "example_de": "Du hast große Fortschritte gemacht.",
+    "example_vi": "Bạn đã tiến bộ rất nhiều."
+   },
+   {
+    "word": "studieren",
+    "type": "verb",
+    "meaning_vi": "học đại học",
+    "example_de": "Meine Cousine studiert Medizin in Leipzig.",
+    "example_vi": "Chị họ tôi học y ở Leipzig."
+   },
+   {
+    "word": "bestehen",
+    "type": "verb",
+    "meaning_vi": "đỗ, vượt qua",
+    "example_de": "Wer die Prüfung nicht besteht, kann sie wiederholen.",
+    "example_vi": "Ai không đỗ kỳ thi có thể thi lại."
+   },
+   {
+    "word": "durchfallen",
+    "type": "verb",
+    "meaning_vi": "trượt",
+    "example_de": "Viele Studenten sind in Statistik durchgefallen.",
+    "example_vi": "Nhiều sinh viên đã trượt môn thống kê."
+   },
+   {
+    "word": "wiederholen",
+    "type": "verb",
+    "meaning_vi": "lặp lại, ôn lại",
+    "example_de": "Vor dem Test wiederhole ich die Vokabeln.",
+    "example_vi": "Trước bài kiểm tra tôi ôn lại từ vựng."
+   },
+   {
+    "word": "sich konzentrieren",
+    "type": "verb",
+    "meaning_vi": "tập trung",
+    "example_de": "Bei dem Lärm kann ich mich nicht konzentrieren.",
+    "example_vi": "Ồn thế này tôi không tập trung được."
+   },
+   {
+    "word": "teilnehmen",
+    "type": "verb",
+    "meaning_vi": "tham gia",
+    "example_de": "An dem Seminar nehmen zwanzig Personen teil.",
+    "example_vi": "Hai mươi người tham gia hội thảo."
+   },
+   {
+    "word": "schriftlich",
+    "type": "adjective",
+    "meaning_vi": "bằng văn bản, viết",
+    "example_de": "Die schriftliche Prüfung dauert drei Stunden.",
+    "example_vi": "Bài thi viết kéo dài ba tiếng."
+   }
+  ],
+  "topic_vi": "Học nghề & đại học"
+ },
+ {
+  "level": "B1",
+  "topic": "Arbeitswelt",
+  "words": [
+   {
+    "word": "Arbeitgeber",
+    "article": "der",
+    "plural": "Arbeitgeber",
+    "type": "noun",
+    "meaning_vi": "người sử dụng lao động",
+    "example_de": "Mein Arbeitgeber bezahlt den Sprachkurs.",
+    "example_vi": "Chủ lao động trả tiền khóa học ngôn ngữ cho tôi."
+   },
+   {
+    "word": "Arbeitnehmer",
+    "article": "der",
+    "plural": "Arbeitnehmer",
+    "type": "noun",
+    "meaning_vi": "người lao động",
+    "example_de": "Arbeitnehmer haben Anspruch auf Urlaub.",
+    "example_vi": "Người lao động có quyền được nghỉ phép."
+   },
+   {
+    "word": "Abteilung",
+    "article": "die",
+    "plural": "Abteilungen",
+    "type": "noun",
+    "meaning_vi": "phòng ban",
+    "example_de": "In unserer Abteilung arbeiten acht Leute.",
+    "example_vi": "Phòng chúng tôi có tám người làm việc."
+   },
+   {
+    "word": "Überstunde",
+    "article": "die",
+    "plural": "Überstunden",
+    "type": "noun",
+    "meaning_vi": "giờ làm thêm",
+    "example_de": "Im Dezember mache ich oft Überstunden.",
+    "example_vi": "Tháng Mười Hai tôi thường làm thêm giờ."
+   },
+   {
+    "word": "Verantwortung",
+    "article": "die",
+    "plural": "Verantwortungen",
+    "type": "noun",
+    "meaning_vi": "trách nhiệm",
+    "example_de": "Sie trägt die Verantwortung für das Projekt.",
+    "example_vi": "Cô ấy chịu trách nhiệm cho dự án."
+   },
+   {
+    "word": "Aufgabe",
+    "article": "die",
+    "plural": "Aufgaben",
+    "type": "noun",
+    "meaning_vi": "nhiệm vụ, bài tập",
+    "example_de": "Diese Aufgabe übernehme ich gern.",
+    "example_vi": "Tôi sẵn lòng nhận nhiệm vụ này."
+   },
+   {
+    "word": "Besonderheit",
+    "article": "die",
+    "plural": "Besonderheiten",
+    "type": "noun",
+    "meaning_vi": "điểm đặc biệt",
+    "example_de": "Eine Besonderheit der Firma sind die flexiblen Zeiten.",
+    "example_vi": "Một điểm đặc biệt của công ty là giờ giấc linh hoạt."
+   },
+   {
+    "word": "Karriere",
+    "article": "die",
+    "plural": "Karrieren",
+    "type": "noun",
+    "meaning_vi": "sự nghiệp",
+    "example_de": "Für ihre Karriere ist sie nach London gezogen.",
+    "example_vi": "Vì sự nghiệp cô ấy đã chuyển đến London."
+   },
+   {
+    "word": "Betrieb",
+    "article": "der",
+    "plural": "Betriebe",
+    "type": "noun",
+    "meaning_vi": "xí nghiệp, sự vận hành",
+    "example_de": "Der Betrieb bildet jedes Jahr zehn Lehrlinge aus.",
+    "example_vi": "Xí nghiệp đào tạo mười người học nghề mỗi năm."
+   },
+   {
+    "word": "Schicht",
+    "article": "die",
+    "plural": "Schichten",
+    "type": "noun",
+    "meaning_vi": "ca làm việc, lớp",
+    "example_de": "Diese Woche arbeite ich in der späten Schicht.",
+    "example_vi": "Tuần này tôi làm ca muộn."
+   },
+   {
+    "word": "Rente",
+    "article": "die",
+    "plural": "Renten",
+    "type": "noun",
+    "meaning_vi": "lương hưu",
+    "example_de": "Mein Opa geht nächstes Jahr in Rente.",
+    "example_vi": "Năm sau ông tôi nghỉ hưu."
+   },
+   {
+    "word": "Voraussetzung",
+    "article": "die",
+    "plural": "Voraussetzungen",
+    "type": "noun",
+    "meaning_vi": "điều kiện tiên quyết",
+    "example_de": "Gute Englischkenntnisse sind Voraussetzung.",
+    "example_vi": "Tiếng Anh tốt là điều kiện tiên quyết."
+   },
+   {
+    "word": "sich bewerben",
+    "type": "verb",
+    "meaning_vi": "ứng tuyển",
+    "example_de": "Er bewirbt sich bei mehreren Firmen.",
+    "example_vi": "Anh ấy ứng tuyển vào nhiều công ty."
+   },
+   {
+    "word": "einstellen",
+    "type": "verb",
+    "meaning_vi": "tuyển dụng, điều chỉnh",
+    "example_de": "Die Firma will neue Mitarbeiter einstellen.",
+    "example_vi": "Công ty muốn tuyển nhân viên mới."
+   },
+   {
+    "word": "entlassen",
+    "type": "verb",
+    "meaning_vi": "sa thải, cho xuất viện",
+    "example_de": "Wegen der Krise wurden viele Mitarbeiter entlassen.",
+    "example_vi": "Do khủng hoảng, nhiều nhân viên đã bị sa thải."
+   },
+   {
+    "word": "leiten",
+    "type": "verb",
+    "meaning_vi": "lãnh đạo, điều hành",
+    "example_de": "Frau Weber leitet das Team seit 2020.",
+    "example_vi": "Bà Weber lãnh đạo nhóm từ năm 2020."
+   },
+   {
+    "word": "organisieren",
+    "type": "verb",
+    "meaning_vi": "tổ chức",
+    "example_de": "Wer organisiert die Weihnachtsfeier?",
+    "example_vi": "Ai tổ chức tiệc Giáng sinh?"
+   },
+   {
+    "word": "beschäftigen",
+    "type": "verb",
+    "meaning_vi": "tuyển dụng, bận tâm",
+    "example_de": "Das Unternehmen beschäftigt 300 Personen.",
+    "example_vi": "Doanh nghiệp có 300 nhân viên."
+   },
+   {
+    "word": "zuverlässig",
+    "type": "adjective",
+    "meaning_vi": "đáng tin cậy",
+    "example_de": "Wir suchen eine zuverlässige Mitarbeiterin.",
+    "example_vi": "Chúng tôi tìm một nữ nhân viên đáng tin cậy."
+   },
+   {
+    "word": "anstrengend",
+    "type": "adjective",
+    "meaning_vi": "vất vả, mệt nhọc",
+    "example_de": "Die Arbeit auf dem Bau ist anstrengend.",
+    "example_vi": "Công việc ở công trường rất vất vả."
+   }
+  ],
+  "topic_vi": "Thế giới việc làm"
+ },
+ {
+  "level": "B1",
+  "topic": "Umwelt & Klima",
+  "words": [
+   {
+    "word": "Umwelt",
+    "article": "die",
+    "plural": "Umwelten",
+    "type": "noun",
+    "meaning_vi": "môi trường",
+    "example_de": "Plastik schadet der Umwelt.",
+    "example_vi": "Nhựa gây hại cho môi trường."
+   },
+   {
+    "word": "Umweltschutz",
+    "article": "der",
+    "type": "noun",
+    "meaning_vi": "bảo vệ môi trường",
+    "example_de": "Umweltschutz beginnt zu Hause.",
+    "example_vi": "Bảo vệ môi trường bắt đầu từ nhà."
+   },
+   {
+    "word": "Klima",
+    "article": "das",
+    "plural": "Klimas",
+    "type": "noun",
+    "meaning_vi": "khí hậu",
+    "example_de": "Das Klima wird immer wärmer.",
+    "example_vi": "Khí hậu ngày càng ấm lên."
+   },
+   {
+    "word": "Energie",
+    "article": "die",
+    "plural": "Energien",
+    "type": "noun",
+    "meaning_vi": "năng lượng",
+    "example_de": "Mit neuen Geräten spart man Energie.",
+    "example_vi": "Dùng thiết bị mới giúp tiết kiệm năng lượng."
+   },
+   {
+    "word": "Strom",
+    "article": "der",
+    "plural": "Ströme",
+    "type": "noun",
+    "meaning_vi": "điện, dòng chảy",
+    "example_de": "Der Strom kommt aus Windkraft.",
+    "example_vi": "Điện đến từ năng lượng gió."
+   },
+   {
+    "word": "Abfall",
+    "article": "der",
+    "plural": "Abfälle",
+    "type": "noun",
+    "meaning_vi": "chất thải",
+    "example_de": "In vielen Städten trennt man den Abfall.",
+    "example_vi": "Ở nhiều thành phố người ta phân loại rác."
+   },
+   {
+    "word": "Verschmutzung",
+    "article": "die",
+    "plural": "Verschmutzungen",
+    "type": "noun",
+    "meaning_vi": "sự ô nhiễm",
+    "example_de": "Die Verschmutzung der Flüsse ist ein großes Problem.",
+    "example_vi": "Ô nhiễm sông ngòi là vấn đề lớn."
+   },
+   {
+    "word": "Abgas",
+    "article": "das",
+    "plural": "Abgase",
+    "type": "noun",
+    "meaning_vi": "khí thải",
+    "example_de": "Die Abgase der Autos machen die Luft schlecht.",
+    "example_vi": "Khí thải ô tô làm không khí xấu đi."
+   },
+   {
+    "word": "Verkehr",
+    "article": "der",
+    "type": "noun",
+    "meaning_vi": "giao thông",
+    "example_de": "Morgens ist der Verkehr besonders dicht.",
+    "example_vi": "Buổi sáng giao thông đặc biệt đông đúc."
+   },
+   {
+    "word": "Verpackung",
+    "article": "die",
+    "plural": "Verpackungen",
+    "type": "noun",
+    "meaning_vi": "bao bì",
+    "example_de": "Viele Produkte haben zu viel Verpackung.",
+    "example_vi": "Nhiều sản phẩm có quá nhiều bao bì."
+   },
+   {
+    "word": "Überschwemmung",
+    "article": "die",
+    "plural": "Überschwemmungen",
+    "type": "noun",
+    "meaning_vi": "lũ lụt",
+    "example_de": "Nach dem Regen kam es zu einer Überschwemmung.",
+    "example_vi": "Sau mưa đã xảy ra lũ lụt."
+   },
+   {
+    "word": "Ursache",
+    "article": "die",
+    "plural": "Ursachen",
+    "type": "noun",
+    "meaning_vi": "nguyên nhân",
+    "example_de": "Die Ursache des Feuers ist unbekannt.",
+    "example_vi": "Nguyên nhân vụ cháy chưa rõ."
+   },
+   {
+    "word": "Folge",
+    "article": "die",
+    "plural": "Folgen",
+    "type": "noun",
+    "meaning_vi": "hậu quả, tập phim",
+    "example_de": "Der Klimawandel hat schwere Folgen.",
+    "example_vi": "Biến đổi khí hậu gây hậu quả nghiêm trọng."
+   },
+   {
+    "word": "schützen",
+    "type": "verb",
+    "meaning_vi": "bảo vệ",
+    "example_de": "Wir müssen die Wälder schützen.",
+    "example_vi": "Chúng ta phải bảo vệ rừng."
+   },
+   {
+    "word": "verschwenden",
+    "type": "verb",
+    "meaning_vi": "lãng phí",
+    "example_de": "Verschwende bitte kein Wasser!",
+    "example_vi": "Đừng lãng phí nước!"
+   },
+   {
+    "word": "trennen",
+    "type": "verb",
+    "meaning_vi": "phân tách, chia tay",
+    "example_de": "Wir trennen Papier, Glas und Plastik.",
+    "example_vi": "Chúng tôi phân loại giấy, thủy tinh và nhựa."
+   },
+   {
+    "word": "vermeiden",
+    "type": "verb",
+    "meaning_vi": "tránh",
+    "example_de": "Man sollte unnötige Flüge vermeiden.",
+    "example_vi": "Nên tránh những chuyến bay không cần thiết."
+   },
+   {
+    "word": "verbrauchen",
+    "type": "verb",
+    "meaning_vi": "tiêu thụ",
+    "example_de": "Der alte Kühlschrank verbraucht viel Strom.",
+    "example_vi": "Tủ lạnh cũ tiêu thụ nhiều điện."
+   },
+   {
+    "word": "umweltfreundlich",
+    "type": "adjective",
+    "meaning_vi": "thân thiện với môi trường",
+    "example_de": "Das Fahrrad ist ein umweltfreundliches Verkehrsmittel.",
+    "example_vi": "Xe đạp là phương tiện thân thiện với môi trường."
+   },
+   {
+    "word": "schädlich",
+    "type": "adjective",
+    "meaning_vi": "có hại",
+    "example_de": "Rauchen ist schädlich für die Gesundheit.",
+    "example_vi": "Hút thuốc có hại cho sức khỏe."
+   }
+  ],
+  "topic_vi": "Môi trường & khí hậu"
+ },
+ {
+  "level": "B1",
+  "topic": "Medien & Internet",
+  "words": [
+   {
+    "word": "Netzwerk",
+    "article": "das",
+    "plural": "Netzwerke",
+    "type": "noun",
+    "meaning_vi": "mạng lưới",
+    "example_de": "Soziale Netzwerke sind bei Jugendlichen beliebt.",
+    "example_vi": "Mạng xã hội phổ biến trong giới trẻ."
+   },
+   {
+    "word": "Nutzer",
+    "article": "der",
+    "plural": "Nutzer",
+    "type": "noun",
+    "meaning_vi": "người dùng",
+    "example_de": "Die App hat eine Million Nutzer.",
+    "example_vi": "Ứng dụng có một triệu người dùng."
+   },
+   {
+    "word": "Zugang",
+    "article": "der",
+    "plural": "Zugänge",
+    "type": "noun",
+    "meaning_vi": "quyền truy cập, lối vào",
+    "example_de": "Nicht alle haben Zugang zum Internet.",
+    "example_vi": "Không phải ai cũng có internet."
+   },
+   {
+    "word": "Suchmaschine",
+    "article": "die",
+    "plural": "Suchmaschinen",
+    "type": "noun",
+    "meaning_vi": "công cụ tìm kiếm",
+    "example_de": "Mit einer Suchmaschine findet man schnell Informationen.",
+    "example_vi": "Với công cụ tìm kiếm người ta tìm thông tin nhanh."
+   },
+   {
+    "word": "Artikel",
+    "article": "der",
+    "plural": "Artikel",
+    "type": "noun",
+    "meaning_vi": "bài báo, mạo từ, mặt hàng",
+    "example_de": "In der Zeitung steht ein Artikel über unsere Schule.",
+    "example_vi": "Trên báo có bài viết về trường chúng tôi."
+   },
+   {
+    "word": "Bericht",
+    "article": "der",
+    "plural": "Berichte",
+    "type": "noun",
+    "meaning_vi": "bản báo cáo, phóng sự",
+    "example_de": "Der Bericht zeigt das Leben auf dem Land.",
+    "example_vi": "Phóng sự cho thấy cuộc sống ở nông thôn."
+   },
+   {
+    "word": "Schlagzeile",
+    "article": "die",
+    "plural": "Schlagzeilen",
+    "type": "noun",
+    "meaning_vi": "tiêu đề báo lớn",
+    "example_de": "Der Skandal machte Schlagzeilen.",
+    "example_vi": "Vụ bê bối đã lên trang nhất."
+   },
+   {
+    "word": "Zuschauer",
+    "article": "der",
+    "plural": "Zuschauer",
+    "type": "noun",
+    "meaning_vi": "khán giả",
+    "example_de": "Die Zuschauer waren vom Film begeistert.",
+    "example_vi": "Khán giả rất thích bộ phim."
+   },
+   {
+    "word": "Datenschutz",
+    "article": "der",
+    "type": "noun",
+    "meaning_vi": "bảo vệ dữ liệu",
+    "example_de": "Beim Datenschutz sollte man vorsichtig sein.",
+    "example_vi": "Nên cẩn thận trong việc bảo vệ dữ liệu."
+   },
+   {
+    "word": "Öffentlichkeit",
+    "article": "die",
+    "type": "noun",
+    "meaning_vi": "công chúng",
+    "example_de": "Der Politiker sprach in der Öffentlichkeit darüber.",
+    "example_vi": "Chính trị gia đã nói về điều đó trước công chúng."
+   },
+   {
+    "word": "Quelle",
+    "article": "die",
+    "plural": "Quellen",
+    "type": "noun",
+    "meaning_vi": "nguồn",
+    "example_de": "Prüfen Sie immer die Quelle einer Nachricht.",
+    "example_vi": "Luôn kiểm tra nguồn của một tin tức."
+   },
+   {
+    "word": "Einfluss",
+    "article": "der",
+    "plural": "Einflüsse",
+    "type": "noun",
+    "meaning_vi": "ảnh hưởng",
+    "example_de": "Werbung hat großen Einfluss auf Kinder.",
+    "example_vi": "Quảng cáo có ảnh hưởng lớn đến trẻ em."
+   },
+   {
+    "word": "veröffentlichen",
+    "type": "verb",
+    "meaning_vi": "công bố, đăng tải",
+    "example_de": "Sie hat ihren ersten Roman veröffentlicht.",
+    "example_vi": "Cô ấy đã xuất bản tiểu thuyết đầu tay."
+   },
+   {
+    "word": "berichten",
+    "type": "verb",
+    "meaning_vi": "tường thuật, báo cáo",
+    "example_de": "Alle Sender berichten über die Wahl.",
+    "example_vi": "Mọi kênh đều đưa tin về cuộc bầu cử."
+   },
+   {
+    "word": "(sich) informieren",
+    "type": "verb",
+    "meaning_vi": "tìm hiểu thông tin (sich), thông báo",
+    "example_de": "Ich informiere mich im Internet über Kurse.",
+    "example_vi": "Tôi tìm thông tin về các khóa học trên mạng."
+   },
+   {
+    "word": "teilen",
+    "type": "verb",
+    "meaning_vi": "chia sẻ",
+    "example_de": "Viele Menschen teilen private Fotos im Netz.",
+    "example_vi": "Nhiều người chia sẻ ảnh riêng tư trên mạng."
+   },
+   {
+    "word": "beeinflussen",
+    "type": "verb",
+    "meaning_vi": "gây ảnh hưởng",
+    "example_de": "Medien beeinflussen unsere Meinung.",
+    "example_vi": "Truyền thông ảnh hưởng đến ý kiến của chúng ta."
+   },
+   {
+    "word": "(sich) verbreiten",
+    "type": "verb",
+    "meaning_vi": "lan truyền",
+    "example_de": "Falsche Nachrichten verbreiten sich schnell.",
+    "example_vi": "Tin giả lan truyền nhanh."
+   },
+   {
+    "word": "öffentlich",
+    "type": "adjective",
+    "meaning_vi": "công cộng, công khai",
+    "example_de": "Er fährt mit öffentlichen Verkehrsmitteln.",
+    "example_vi": "Anh ấy đi bằng phương tiện công cộng."
+   },
+   {
+    "word": "süchtig",
+    "type": "adjective",
+    "meaning_vi": "nghiện",
+    "example_de": "Manche Jugendliche sind süchtig nach Computerspielen.",
+    "example_vi": "Một số thanh thiếu niên nghiện trò chơi điện tử."
+   }
+  ],
+  "topic_vi": "Truyền thông & internet"
+ },
+ {
+  "level": "B1",
+  "topic": "Gesellschaft & Zusammenleben",
+  "words": [
+   {
+    "word": "Gesellschaft",
+    "article": "die",
+    "plural": "Gesellschaften",
+    "type": "noun",
+    "meaning_vi": "xã hội, công ty",
+    "example_de": "In unserer Gesellschaft leben viele Kulturen.",
+    "example_vi": "Trong xã hội chúng ta có nhiều nền văn hóa cùng chung sống."
+   },
+   {
+    "word": "Bevölkerung",
+    "article": "die",
+    "plural": "Bevölkerungen",
+    "type": "noun",
+    "meaning_vi": "dân số, dân cư",
+    "example_de": "Die Bevölkerung der Stadt wächst.",
+    "example_vi": "Dân số thành phố đang tăng."
+   },
+   {
+    "word": "Einwohner",
+    "article": "der",
+    "plural": "Einwohner",
+    "type": "noun",
+    "meaning_vi": "cư dân",
+    "example_de": "Das Dorf hat nur 400 Einwohner.",
+    "example_vi": "Ngôi làng chỉ có 400 cư dân."
+   },
+   {
+    "word": "Generation",
+    "article": "die",
+    "plural": "Generationen",
+    "type": "noun",
+    "meaning_vi": "thế hệ",
+    "example_de": "In dem Haus leben drei Generationen.",
+    "example_vi": "Trong ngôi nhà có ba thế hệ sinh sống."
+   },
+   {
+    "word": "Vorurteil",
+    "article": "das",
+    "plural": "Vorurteile",
+    "type": "noun",
+    "meaning_vi": "định kiến",
+    "example_de": "Reisen hilft gegen Vorurteile.",
+    "example_vi": "Đi du lịch giúp chống lại định kiến."
+   },
+   {
+    "word": "Armut",
+    "article": "die",
+    "type": "noun",
+    "meaning_vi": "sự nghèo đói",
+    "example_de": "Viele Rentner leben in Armut.",
+    "example_vi": "Nhiều người về hưu sống trong nghèo khó."
+   },
+   {
+    "word": "Unterstützung",
+    "article": "die",
+    "plural": "Unterstützungen",
+    "type": "noun",
+    "meaning_vi": "sự hỗ trợ",
+    "example_de": "Danke für deine Unterstützung!",
+    "example_vi": "Cảm ơn sự hỗ trợ của bạn!"
+   },
+   {
+    "word": "Verein",
+    "article": "der",
+    "plural": "Vereine",
+    "type": "noun",
+    "meaning_vi": "câu lạc bộ, hiệp hội",
+    "example_de": "Seit Januar bin ich Mitglied in einem Verein.",
+    "example_vi": "Từ tháng Một tôi là thành viên của một câu lạc bộ."
+   },
+   {
+    "word": "Mitglied",
+    "article": "das",
+    "plural": "Mitglieder",
+    "type": "noun",
+    "meaning_vi": "thành viên",
+    "example_de": "Jedes Mitglied zahlt zehn Euro im Monat.",
+    "example_vi": "Mỗi thành viên đóng mười euro một tháng."
+   },
+   {
+    "word": "Heimat",
+    "article": "die",
+    "plural": "Heimaten",
+    "type": "noun",
+    "meaning_vi": "quê hương",
+    "example_de": "Sie vermisst ihre Heimat.",
+    "example_vi": "Cô ấy nhớ quê hương."
+   },
+   {
+    "word": "Gewohnheit",
+    "article": "die",
+    "plural": "Gewohnheiten",
+    "type": "noun",
+    "meaning_vi": "thói quen",
+    "example_de": "Es ist schwer, eine alte Gewohnheit zu ändern.",
+    "example_vi": "Thay đổi thói quen cũ thật khó."
+   },
+   {
+    "word": "Regel",
+    "article": "die",
+    "plural": "Regeln",
+    "type": "noun",
+    "meaning_vi": "quy tắc",
+    "example_de": "In der Wohngemeinschaft gibt es klare Regeln.",
+    "example_vi": "Trong nhà ở ghép có những quy tắc rõ ràng."
+   },
+   {
+    "word": "Verhalten",
+    "article": "das",
+    "type": "noun",
+    "meaning_vi": "hành vi, cách cư xử",
+    "example_de": "Sein Verhalten war nicht in Ordnung.",
+    "example_vi": "Cách cư xử của anh ta không ổn."
+   },
+   {
+    "word": "unterstützen",
+    "type": "verb",
+    "meaning_vi": "hỗ trợ",
+    "example_de": "Die Stadt unterstützt junge Familien.",
+    "example_vi": "Thành phố hỗ trợ các gia đình trẻ."
+   },
+   {
+    "word": "sich gewöhnen",
+    "type": "verb",
+    "meaning_vi": "làm quen",
+    "example_de": "Ich habe mich an das Klima gewöhnt.",
+    "example_vi": "Tôi đã quen với khí hậu."
+   },
+   {
+    "word": "akzeptieren",
+    "type": "verb",
+    "meaning_vi": "chấp nhận",
+    "example_de": "Man muss andere Meinungen akzeptieren.",
+    "example_vi": "Phải chấp nhận ý kiến khác."
+   },
+   {
+    "word": "sich engagieren",
+    "type": "verb",
+    "meaning_vi": "tham gia tích cực, dấn thân",
+    "example_de": "Sie engagiert sich für Flüchtlinge.",
+    "example_vi": "Cô ấy tích cực giúp đỡ người tị nạn."
+   },
+   {
+    "word": "gemeinsam",
+    "type": "adjective",
+    "meaning_vi": "chung, cùng nhau",
+    "example_de": "Wir haben eine gemeinsame Küche.",
+    "example_vi": "Chúng tôi có bếp chung."
+   },
+   {
+    "word": "fremd",
+    "type": "adjective",
+    "meaning_vi": "xa lạ",
+    "example_de": "Am Anfang fühlte ich mich in der Stadt fremd.",
+    "example_vi": "Ban đầu tôi cảm thấy xa lạ ở thành phố này."
+   },
+   {
+    "word": "ehrenamtlich",
+    "type": "adjective",
+    "meaning_vi": "tình nguyện, không lương",
+    "example_de": "Er arbeitet ehrenamtlich bei der Feuerwehr.",
+    "example_vi": "Anh ấy làm tình nguyện cho đội cứu hỏa."
+   }
+  ],
+  "topic_vi": "Xã hội & chung sống"
+ },
+ {
+  "level": "B1",
+  "topic": "Gesundheit & Ernährung",
+  "words": [
+   {
+    "word": "Ernährung",
+    "article": "die",
+    "type": "noun",
+    "meaning_vi": "dinh dưỡng, chế độ ăn",
+    "example_de": "Eine gesunde Ernährung ist wichtig.",
+    "example_vi": "Chế độ ăn lành mạnh rất quan trọng."
+   },
+   {
+    "word": "Gesundheit",
+    "article": "die",
+    "type": "noun",
+    "meaning_vi": "sức khỏe",
+    "example_de": "Stress schadet der Gesundheit.",
+    "example_vi": "Căng thẳng gây hại cho sức khỏe."
+   },
+   {
+    "word": "Bewegung",
+    "article": "die",
+    "plural": "Bewegungen",
+    "type": "noun",
+    "meaning_vi": "sự vận động, phong trào",
+    "example_de": "Kinder brauchen viel Bewegung.",
+    "example_vi": "Trẻ em cần vận động nhiều."
+   },
+   {
+    "word": "Gewicht",
+    "article": "das",
+    "plural": "Gewichte",
+    "type": "noun",
+    "meaning_vi": "cân nặng",
+    "example_de": "Er möchte sein Gewicht halten.",
+    "example_vi": "Anh ấy muốn giữ cân nặng."
+   },
+   {
+    "word": "Lebensmittel",
+    "article": "das",
+    "plural": "Lebensmittel",
+    "type": "noun",
+    "meaning_vi": "thực phẩm",
+    "example_de": "Viele Lebensmittel landen im Müll.",
+    "example_vi": "Nhiều thực phẩm bị vứt vào thùng rác."
+   },
+   {
+    "word": "Zutat",
+    "article": "die",
+    "plural": "Zutaten",
+    "type": "noun",
+    "meaning_vi": "nguyên liệu",
+    "example_de": "Für die Suppe braucht man fünf Zutaten.",
+    "example_vi": "Món súp cần năm nguyên liệu."
+   },
+   {
+    "word": "Vitamin",
+    "article": "das",
+    "plural": "Vitamine",
+    "type": "noun",
+    "meaning_vi": "vitamin",
+    "example_de": "Orangen enthalten viel Vitamin C.",
+    "example_vi": "Cam chứa nhiều vitamin C."
+   },
+   {
+    "word": "Allergie",
+    "article": "die",
+    "plural": "Allergien",
+    "type": "noun",
+    "meaning_vi": "dị ứng",
+    "example_de": "Wegen meiner Allergie esse ich keine Nüsse.",
+    "example_vi": "Vì dị ứng nên tôi không ăn hạt."
+   },
+   {
+    "word": "Behandlung",
+    "article": "die",
+    "plural": "Behandlungen",
+    "type": "noun",
+    "meaning_vi": "điều trị, cách đối xử",
+    "example_de": "Die Behandlung hat ihm geholfen.",
+    "example_vi": "Việc điều trị đã giúp anh ấy."
+   },
+   {
+    "word": "Operation",
+    "article": "die",
+    "plural": "Operationen",
+    "type": "noun",
+    "meaning_vi": "ca phẫu thuật",
+    "example_de": "Nach der Operation muss sie sich ausruhen.",
+    "example_vi": "Sau phẫu thuật cô ấy phải nghỉ ngơi."
+   },
+   {
+    "word": "Stress",
+    "article": "der",
+    "type": "noun",
+    "meaning_vi": "căng thẳng",
+    "example_de": "Im Moment habe ich viel Stress.",
+    "example_vi": "Hiện giờ tôi rất căng thẳng."
+   },
+   {
+    "word": "Entspannung",
+    "article": "die",
+    "plural": "Entspannungen",
+    "type": "noun",
+    "meaning_vi": "sự thư giãn",
+    "example_de": "Zur Entspannung höre ich Musik.",
+    "example_vi": "Để thư giãn tôi nghe nhạc."
+   },
+   {
+    "word": "Schlaf",
+    "article": "der",
+    "type": "noun",
+    "meaning_vi": "giấc ngủ",
+    "example_de": "Zu wenig Schlaf macht krank.",
+    "example_vi": "Ngủ quá ít sẽ sinh bệnh."
+   },
+   {
+    "word": "(sich) ernähren",
+    "type": "verb",
+    "meaning_vi": "ăn uống (sich), nuôi dưỡng",
+    "example_de": "Sie ernährt sich vegetarisch.",
+    "example_vi": "Cô ấy ăn chay."
+   },
+   {
+    "word": "abnehmen",
+    "type": "verb",
+    "meaning_vi": "giảm cân",
+    "example_de": "Er hat fünf Kilo abgenommen.",
+    "example_vi": "Anh ấy đã giảm năm cân."
+   },
+   {
+    "word": "zunehmen",
+    "type": "verb",
+    "meaning_vi": "tăng lên, tăng cân",
+    "example_de": "Im Winter nehme ich oft zu.",
+    "example_vi": "Mùa đông tôi thường tăng cân."
+   },
+   {
+    "word": "verzichten",
+    "type": "verb",
+    "meaning_vi": "từ bỏ, kiêng",
+    "example_de": "Ich verzichte auf Zucker.",
+    "example_vi": "Tôi kiêng đường."
+   },
+   {
+    "word": "sich erholen",
+    "type": "verb",
+    "meaning_vi": "hồi phục, nghỉ ngơi",
+    "example_de": "Im Urlaub habe ich mich gut erholt.",
+    "example_vi": "Trong kỳ nghỉ tôi đã nghỉ ngơi tốt."
+   },
+   {
+    "word": "enthalten",
+    "type": "verb",
+    "meaning_vi": "chứa, bao gồm",
+    "example_de": "Dieses Produkt enthält Milch.",
+    "example_vi": "Sản phẩm này có chứa sữa."
+   },
+   {
+    "word": "ausgewogen",
+    "type": "adjective",
+    "meaning_vi": "cân bằng",
+    "example_de": "Achten Sie auf ausgewogene Mahlzeiten.",
+    "example_vi": "Hãy chú ý đến những bữa ăn cân bằng."
+   }
+  ],
+  "topic_vi": "Sức khỏe & dinh dưỡng"
+ },
+ {
+  "level": "B1",
+  "topic": "Konsum & Werbung",
+  "words": [
+   {
+    "word": "Werbung",
+    "article": "die",
+    "plural": "Werbungen",
+    "type": "noun",
+    "meaning_vi": "quảng cáo",
+    "example_de": "Die Werbung im Fernsehen nervt mich.",
+    "example_vi": "Quảng cáo trên tivi làm tôi khó chịu."
+   },
+   {
+    "word": "Verbraucher",
+    "article": "der",
+    "plural": "Verbraucher",
+    "type": "noun",
+    "meaning_vi": "người tiêu dùng",
+    "example_de": "Verbraucher vergleichen heute Preise im Internet.",
+    "example_vi": "Ngày nay người tiêu dùng so sánh giá trên mạng."
+   },
+   {
+    "word": "Kunde",
+    "article": "der",
+    "plural": "Kunden",
+    "type": "noun",
+    "meaning_vi": "khách hàng",
+    "example_de": "Der Kunde möchte die Ware umtauschen.",
+    "example_vi": "Khách hàng muốn đổi hàng."
+   },
+   {
+    "word": "Angebot",
+    "article": "das",
+    "plural": "Angebote",
+    "type": "noun",
+    "meaning_vi": "lời đề nghị, hàng khuyến mãi",
+    "example_de": "Im Supermarkt gibt es heute gute Angebote.",
+    "example_vi": "Hôm nay siêu thị có khuyến mãi tốt."
+   },
+   {
+    "word": "Nachfrage",
+    "article": "die",
+    "plural": "Nachfragen",
+    "type": "noun",
+    "meaning_vi": "nhu cầu",
+    "example_de": "Die Nachfrage nach Wohnungen ist groß.",
+    "example_vi": "Nhu cầu về căn hộ rất lớn."
+   },
+   {
+    "word": "Qualität",
+    "article": "die",
+    "plural": "Qualitäten",
+    "type": "noun",
+    "meaning_vi": "chất lượng",
+    "example_de": "Bei Schuhen achte ich auf Qualität.",
+    "example_vi": "Với giày tôi chú ý đến chất lượng."
+   },
+   {
+    "word": "Marke",
+    "article": "die",
+    "plural": "Marken",
+    "type": "noun",
+    "meaning_vi": "thương hiệu",
+    "example_de": "Diese Marke ist in Asien sehr bekannt.",
+    "example_vi": "Thương hiệu này rất nổi tiếng ở châu Á."
+   },
+   {
+    "word": "Rabatt",
+    "article": "der",
+    "plural": "Rabatte",
+    "type": "noun",
+    "meaning_vi": "giảm giá",
+    "example_de": "Studenten bekommen zehn Prozent Rabatt.",
+    "example_vi": "Sinh viên được giảm giá mười phần trăm."
+   },
+   {
+    "word": "Garantie",
+    "article": "die",
+    "plural": "Garantien",
+    "type": "noun",
+    "meaning_vi": "bảo hành, sự bảo đảm",
+    "example_de": "Auf das Gerät gibt es zwei Jahre Garantie.",
+    "example_vi": "Thiết bị được bảo hành hai năm."
+   },
+   {
+    "word": "Beschwerde",
+    "article": "die",
+    "plural": "Beschwerden",
+    "type": "noun",
+    "meaning_vi": "khiếu nại",
+    "example_de": "Ihre Beschwerde wird geprüft.",
+    "example_vi": "Khiếu nại của ông/bà đang được xem xét."
+   },
+   {
+    "word": "Lieferung",
+    "article": "die",
+    "plural": "Lieferungen",
+    "type": "noun",
+    "meaning_vi": "việc giao hàng",
+    "example_de": "Die Lieferung kommt am Donnerstag.",
+    "example_vi": "Hàng sẽ được giao vào thứ Năm."
+   },
+   {
+    "word": "Ware",
+    "article": "die",
+    "plural": "Waren",
+    "type": "noun",
+    "meaning_vi": "hàng hóa",
+    "example_de": "Die Ware war beschädigt.",
+    "example_vi": "Hàng hóa bị hư hỏng."
+   },
+   {
+    "word": "Auswahl",
+    "article": "die",
+    "plural": "Auswahlen",
+    "type": "noun",
+    "meaning_vi": "sự lựa chọn",
+    "example_de": "Der Laden hat eine große Auswahl an Büchern.",
+    "example_vi": "Cửa hàng có nhiều sách để lựa chọn."
+   },
+   {
+    "word": "bestellen",
+    "type": "verb",
+    "meaning_vi": "đặt hàng, gọi món",
+    "example_de": "Ich habe die Schuhe im Internet bestellt.",
+    "example_vi": "Tôi đã đặt giày trên mạng."
+   },
+   {
+    "word": "umtauschen",
+    "type": "verb",
+    "meaning_vi": "đổi hàng",
+    "example_de": "Kann ich die Hose umtauschen?",
+    "example_vi": "Tôi đổi chiếc quần được không?"
+   },
+   {
+    "word": "sich beschweren",
+    "type": "verb",
+    "meaning_vi": "phàn nàn, khiếu nại",
+    "example_de": "Er hat sich beim Kellner beschwert.",
+    "example_vi": "Anh ấy đã phàn nàn với người phục vụ."
+   },
+   {
+    "word": "liefern",
+    "type": "verb",
+    "meaning_vi": "giao hàng",
+    "example_de": "Wir liefern innerhalb von drei Tagen.",
+    "example_vi": "Chúng tôi giao hàng trong vòng ba ngày."
+   },
+   {
+    "word": "überzeugen",
+    "type": "verb",
+    "meaning_vi": "thuyết phục",
+    "example_de": "Die Werbung hat mich nicht überzeugt.",
+    "example_vi": "Quảng cáo không thuyết phục được tôi."
+   },
+   {
+    "word": "sich leisten",
+    "type": "verb",
+    "meaning_vi": "đủ khả năng chi trả",
+    "example_de": "Ein neues Auto kann ich mir nicht leisten.",
+    "example_vi": "Tôi không đủ tiền mua ô tô mới."
+   },
+   {
+    "word": "günstig",
+    "type": "adjective",
+    "meaning_vi": "giá tốt, thuận lợi",
+    "example_de": "Das Hotel war günstig und sauber.",
+    "example_vi": "Khách sạn giá tốt và sạch sẽ."
+   }
+  ],
+  "topic_vi": "Tiêu dùng & quảng cáo"
+ },
+ {
+  "level": "B1",
+  "topic": "Politik & Recht",
+  "words": [
+   {
+    "word": "Politik",
+    "article": "die",
+    "type": "noun",
+    "meaning_vi": "chính trị, chính sách",
+    "example_de": "Viele Jugendliche interessieren sich für Politik.",
+    "example_vi": "Nhiều thanh thiếu niên quan tâm đến chính trị."
+   },
+   {
+    "word": "Regierung",
+    "article": "die",
+    "plural": "Regierungen",
+    "type": "noun",
+    "meaning_vi": "chính phủ",
+    "example_de": "Die Regierung hat neue Maßnahmen beschlossen.",
+    "example_vi": "Chính phủ đã thông qua các biện pháp mới."
+   },
+   {
+    "word": "Wahl",
+    "article": "die",
+    "plural": "Wahlen",
+    "type": "noun",
+    "meaning_vi": "cuộc bầu cử, sự lựa chọn",
+    "example_de": "Die nächste Wahl ist im September.",
+    "example_vi": "Cuộc bầu cử tới diễn ra vào tháng Chín."
+   },
+   {
+    "word": "Partei",
+    "article": "die",
+    "plural": "Parteien",
+    "type": "noun",
+    "meaning_vi": "đảng phái",
+    "example_de": "Welche Partei hat gewonnen?",
+    "example_vi": "Đảng nào đã thắng?"
+   },
+   {
+    "word": "Gesetz",
+    "article": "das",
+    "plural": "Gesetze",
+    "type": "noun",
+    "meaning_vi": "luật",
+    "example_de": "Das neue Gesetz gilt ab Januar.",
+    "example_vi": "Luật mới có hiệu lực từ tháng Một."
+   },
+   {
+    "word": "Recht",
+    "article": "das",
+    "plural": "Rechte",
+    "type": "noun",
+    "meaning_vi": "quyền, pháp luật",
+    "example_de": "Jedes Kind hat das Recht auf Bildung.",
+    "example_vi": "Mọi trẻ em đều có quyền được giáo dục."
+   },
+   {
+    "word": "Pflicht",
+    "article": "die",
+    "plural": "Pflichten",
+    "type": "noun",
+    "meaning_vi": "nghĩa vụ",
+    "example_de": "Es ist seine Pflicht, die Wahrheit zu sagen.",
+    "example_vi": "Nghĩa vụ của anh ta là nói sự thật."
+   },
+   {
+    "word": "Bürger",
+    "article": "der",
+    "plural": "Bürger",
+    "type": "noun",
+    "meaning_vi": "công dân",
+    "example_de": "Die Bürger protestieren gegen das Projekt.",
+    "example_vi": "Người dân phản đối dự án."
+   },
+   {
+    "word": "Freiheit",
+    "article": "die",
+    "plural": "Freiheiten",
+    "type": "noun",
+    "meaning_vi": "tự do",
+    "example_de": "Freiheit ist nicht selbstverständlich.",
+    "example_vi": "Tự do không phải là điều hiển nhiên."
+   },
+   {
+    "word": "Frieden",
+    "article": "der",
+    "type": "noun",
+    "meaning_vi": "hòa bình",
+    "example_de": "Alle wünschen sich Frieden.",
+    "example_vi": "Mọi người đều mong hòa bình."
+   },
+   {
+    "word": "Krieg",
+    "article": "der",
+    "plural": "Kriege",
+    "type": "noun",
+    "meaning_vi": "chiến tranh",
+    "example_de": "Im Krieg verlor sie ihr Zuhause.",
+    "example_vi": "Trong chiến tranh bà ấy đã mất nhà."
+   },
+   {
+    "word": "Gericht",
+    "article": "das",
+    "plural": "Gerichte",
+    "type": "noun",
+    "meaning_vi": "tòa án, món ăn",
+    "example_de": "Das Gericht entscheidet nächste Woche.",
+    "example_vi": "Tòa án sẽ quyết định vào tuần sau."
+   },
+   {
+    "word": "Zeuge",
+    "article": "der",
+    "plural": "Zeugen",
+    "type": "noun",
+    "meaning_vi": "nhân chứng",
+    "example_de": "Die Polizei sucht einen Zeugen.",
+    "example_vi": "Cảnh sát đang tìm một nhân chứng."
+   },
+   {
+    "word": "Strafe",
+    "article": "die",
+    "plural": "Strafen",
+    "type": "noun",
+    "meaning_vi": "hình phạt, tiền phạt",
+    "example_de": "Wer zu schnell fährt, bekommt eine Strafe.",
+    "example_vi": "Ai lái quá tốc độ sẽ bị phạt."
+   },
+   {
+    "word": "wählen",
+    "type": "verb",
+    "meaning_vi": "bầu, chọn",
+    "example_de": "Ab 18 darf man in Deutschland wählen.",
+    "example_vi": "Ở Đức từ 18 tuổi được đi bầu cử."
+   },
+   {
+    "word": "fordern",
+    "type": "verb",
+    "meaning_vi": "đòi hỏi, yêu cầu",
+    "example_de": "Die Gewerkschaft fordert höhere Löhne.",
+    "example_vi": "Công đoàn đòi tăng lương."
+   },
+   {
+    "word": "verbieten",
+    "type": "verb",
+    "meaning_vi": "cấm",
+    "example_de": "Die Stadt will Autos im Zentrum verbieten.",
+    "example_vi": "Thành phố muốn cấm ô tô ở trung tâm."
+   },
+   {
+    "word": "erlauben",
+    "type": "verb",
+    "meaning_vi": "cho phép",
+    "example_de": "Meine Eltern erlauben mir das nicht.",
+    "example_vi": "Bố mẹ không cho phép tôi làm thế."
+   },
+   {
+    "word": "protestieren",
+    "type": "verb",
+    "meaning_vi": "biểu tình, phản đối",
+    "example_de": "Tausende protestierten auf dem Marktplatz.",
+    "example_vi": "Hàng nghìn người đã biểu tình ở quảng trường."
+   },
+   {
+    "word": "gerecht",
+    "type": "adjective",
+    "meaning_vi": "công bằng",
+    "example_de": "Ich finde diese Entscheidung nicht gerecht.",
+    "example_vi": "Tôi thấy quyết định này không công bằng."
+   }
+  ],
+  "topic_vi": "Chính trị & pháp luật"
+ },
+ {
+  "level": "B1",
+  "topic": "Beziehungen & Gefühle",
+  "words": [
+   {
+    "word": "Beziehung",
+    "article": "die",
+    "plural": "Beziehungen",
+    "type": "noun",
+    "meaning_vi": "mối quan hệ",
+    "example_de": "Sie haben eine gute Beziehung zueinander.",
+    "example_vi": "Họ có mối quan hệ tốt với nhau."
+   },
+   {
+    "word": "Freundschaft",
+    "article": "die",
+    "plural": "Freundschaften",
+    "type": "noun",
+    "meaning_vi": "tình bạn",
+    "example_de": "Unsere Freundschaft hält schon zwanzig Jahre.",
+    "example_vi": "Tình bạn của chúng tôi đã kéo dài hai mươi năm."
+   },
+   {
+    "word": "Vertrauen",
+    "article": "das",
+    "type": "noun",
+    "meaning_vi": "sự tin tưởng",
+    "example_de": "Ohne Vertrauen funktioniert keine Partnerschaft.",
+    "example_vi": "Không có tin tưởng thì không mối quan hệ nào bền."
+   },
+   {
+    "word": "Liebe",
+    "article": "die",
+    "plural": "Lieben",
+    "type": "noun",
+    "meaning_vi": "tình yêu",
+    "example_de": "Es war Liebe auf den ersten Blick.",
+    "example_vi": "Đó là tình yêu sét đánh."
+   },
+   {
+    "word": "Ehe",
+    "article": "die",
+    "plural": "Ehen",
+    "type": "noun",
+    "meaning_vi": "hôn nhân",
+    "example_de": "Ihre Ehe dauerte fünfzig Jahre.",
+    "example_vi": "Hôn nhân của họ kéo dài năm mươi năm."
+   },
+   {
+    "word": "Scheidung",
+    "article": "die",
+    "plural": "Scheidungen",
+    "type": "noun",
+    "meaning_vi": "ly hôn",
+    "example_de": "Nach der Scheidung zog er in eine andere Stadt.",
+    "example_vi": "Sau ly hôn anh ấy chuyển đến thành phố khác."
+   },
+   {
+    "word": "Enttäuschung",
+    "article": "die",
+    "plural": "Enttäuschungen",
+    "type": "noun",
+    "meaning_vi": "sự thất vọng",
+    "example_de": "Das Ergebnis war eine große Enttäuschung.",
+    "example_vi": "Kết quả là một nỗi thất vọng lớn."
+   },
+   {
+    "word": "Hoffnung",
+    "article": "die",
+    "plural": "Hoffnungen",
+    "type": "noun",
+    "meaning_vi": "hy vọng",
+    "example_de": "Gib die Hoffnung nicht auf!",
+    "example_vi": "Đừng từ bỏ hy vọng!"
+   },
+   {
+    "word": "Eifersucht",
+    "article": "die",
+    "type": "noun",
+    "meaning_vi": "sự ghen tuông",
+    "example_de": "Eifersucht kann eine Liebe zerstören.",
+    "example_vi": "Ghen tuông có thể phá hủy tình yêu."
+   },
+   {
+    "word": "Geduld",
+    "article": "die",
+    "type": "noun",
+    "meaning_vi": "sự kiên nhẫn",
+    "example_de": "Mit kleinen Kindern braucht man viel Geduld.",
+    "example_vi": "Với trẻ nhỏ cần nhiều kiên nhẫn."
+   },
+   {
+    "word": "Verständnis",
+    "article": "das",
+    "type": "noun",
+    "meaning_vi": "sự thấu hiểu",
+    "example_de": "Danke für Ihr Verständnis.",
+    "example_vi": "Cảm ơn sự thông cảm của ông/bà."
+   },
+   {
+    "word": "sich verlieben",
+    "type": "verb",
+    "meaning_vi": "phải lòng, yêu",
+    "example_de": "Er hat sich in seine Kollegin verliebt.",
+    "example_vi": "Anh ấy đã phải lòng nữ đồng nghiệp."
+   },
+   {
+    "word": "vertrauen",
+    "type": "verb",
+    "meaning_vi": "tin tưởng",
+    "example_de": "Ich vertraue dir völlig.",
+    "example_vi": "Tôi hoàn toàn tin tưởng bạn."
+   },
+   {
+    "word": "streiten",
+    "type": "verb",
+    "meaning_vi": "cãi nhau, tranh cãi",
+    "example_de": "Die Geschwister streiten jeden Tag.",
+    "example_vi": "Anh chị em cãi nhau mỗi ngày."
+   },
+   {
+    "word": "(sich) entschuldigen",
+    "type": "verb",
+    "meaning_vi": "xin lỗi (sich), tha lỗi",
+    "example_de": "Ich möchte mich für den Fehler entschuldigen.",
+    "example_vi": "Tôi muốn xin lỗi vì lỗi sai."
+   },
+   {
+    "word": "verzeihen",
+    "type": "verb",
+    "meaning_vi": "tha thứ",
+    "example_de": "Kannst du mir noch einmal verzeihen?",
+    "example_vi": "Bạn có thể tha thứ cho tôi lần nữa không?"
+   },
+   {
+    "word": "vermissen",
+    "type": "verb",
+    "meaning_vi": "nhớ, thiếu vắng",
+    "example_de": "Ich vermisse meine Familie sehr.",
+    "example_vi": "Tôi rất nhớ gia đình."
+   },
+   {
+    "word": "enttäuscht",
+    "type": "adjective",
+    "meaning_vi": "thất vọng",
+    "example_de": "Sie war von dem Geschenk enttäuscht.",
+    "example_vi": "Cô ấy thất vọng về món quà."
+   },
+   {
+    "word": "einsam",
+    "type": "adjective",
+    "meaning_vi": "cô đơn",
+    "example_de": "Viele alte Menschen fühlen sich einsam.",
+    "example_vi": "Nhiều người già cảm thấy cô đơn."
+   },
+   {
+    "word": "stolz",
+    "type": "adjective",
+    "meaning_vi": "tự hào",
+    "example_de": "Wir sind stolz auf unsere Tochter.",
+    "example_vi": "Chúng tôi tự hào về con gái mình."
+   }
+  ],
+  "topic_vi": "Quan hệ & tình cảm"
+ },
+ {
+  "level": "B1",
+  "topic": "Meinung & Diskussion",
+  "words": [
+   {
+    "word": "Meinung",
+    "article": "die",
+    "plural": "Meinungen",
+    "type": "noun",
+    "meaning_vi": "ý kiến",
+    "example_de": "Meiner Meinung nach ist das falsch.",
+    "example_vi": "Theo ý kiến tôi điều đó sai."
+   },
+   {
+    "word": "Vorteil",
+    "article": "der",
+    "plural": "Vorteile",
+    "type": "noun",
+    "meaning_vi": "ưu điểm, lợi thế",
+    "example_de": "Ein Vorteil ist der niedrige Preis.",
+    "example_vi": "Một ưu điểm là giá thấp."
+   },
+   {
+    "word": "Nachteil",
+    "article": "der",
+    "plural": "Nachteile",
+    "type": "noun",
+    "meaning_vi": "nhược điểm, bất lợi",
+    "example_de": "Das Leben auf dem Land hat auch Nachteile.",
+    "example_vi": "Cuộc sống ở nông thôn cũng có nhược điểm."
+   },
+   {
+    "word": "Grund",
+    "article": "der",
+    "plural": "Gründe",
+    "type": "noun",
+    "meaning_vi": "lý do",
+    "example_de": "Aus welchem Grund bist du umgezogen?",
+    "example_vi": "Vì lý do gì mà bạn chuyển nhà?"
+   },
+   {
+    "word": "Beispiel",
+    "article": "das",
+    "plural": "Beispiele",
+    "type": "noun",
+    "meaning_vi": "ví dụ",
+    "example_de": "Können Sie ein Beispiel nennen?",
+    "example_vi": "Ông/bà có thể nêu một ví dụ không?"
+   },
+   {
+    "word": "Vorschlag",
+    "article": "der",
+    "plural": "Vorschläge",
+    "type": "noun",
+    "meaning_vi": "đề xuất",
+    "example_de": "Ich habe einen Vorschlag für das Wochenende.",
+    "example_vi": "Tôi có một đề xuất cho cuối tuần."
+   },
+   {
+    "word": "Entscheidung",
+    "article": "die",
+    "plural": "Entscheidungen",
+    "type": "noun",
+    "meaning_vi": "quyết định",
+    "example_de": "Das war keine leichte Entscheidung.",
+    "example_vi": "Đó không phải là quyết định dễ dàng."
+   },
+   {
+    "word": "Lösung",
+    "article": "die",
+    "plural": "Lösungen",
+    "type": "noun",
+    "meaning_vi": "giải pháp",
+    "example_de": "Wir haben endlich eine Lösung gefunden.",
+    "example_vi": "Cuối cùng chúng tôi đã tìm ra giải pháp."
+   },
+   {
+    "word": "Diskussion",
+    "article": "die",
+    "plural": "Diskussionen",
+    "type": "noun",
+    "meaning_vi": "cuộc thảo luận",
+    "example_de": "Nach dem Vortrag gab es eine lange Diskussion.",
+    "example_vi": "Sau bài thuyết trình có cuộc thảo luận dài."
+   },
+   {
+    "word": "diskutieren",
+    "type": "verb",
+    "meaning_vi": "thảo luận",
+    "example_de": "Wir diskutieren über die neuen Pläne.",
+    "example_vi": "Chúng tôi thảo luận về các kế hoạch mới."
+   },
+   {
+    "word": "zustimmen",
+    "type": "verb",
+    "meaning_vi": "đồng ý, tán thành",
+    "example_de": "In diesem Punkt stimme ich dir zu.",
+    "example_vi": "Ở điểm này tôi đồng ý với bạn."
+   },
+   {
+    "word": "ablehnen",
+    "type": "verb",
+    "meaning_vi": "từ chối",
+    "example_de": "Sie hat das Angebot abgelehnt.",
+    "example_vi": "Cô ấy đã từ chối lời đề nghị."
+   },
+   {
+    "word": "vorschlagen",
+    "type": "verb",
+    "meaning_vi": "đề xuất",
+    "example_de": "Ich schlage vor, dass wir morgen weitermachen.",
+    "example_vi": "Tôi đề xuất ngày mai chúng ta làm tiếp."
+   },
+   {
+    "word": "(sich) entscheiden",
+    "type": "verb",
+    "meaning_vi": "quyết định",
+    "example_de": "Du musst dich bis Freitag entscheiden.",
+    "example_vi": "Bạn phải quyết định trước thứ Sáu."
+   },
+   {
+    "word": "behaupten",
+    "type": "verb",
+    "meaning_vi": "khẳng định, cho rằng",
+    "example_de": "Er behauptet, nichts gewusst zu haben.",
+    "example_vi": "Anh ta khẳng định không biết gì."
+   },
+   {
+    "word": "begründen",
+    "type": "verb",
+    "meaning_vi": "nêu lý do",
+    "example_de": "Begründen Sie bitte Ihre Antwort.",
+    "example_vi": "Hãy nêu lý do cho câu trả lời."
+   },
+   {
+    "word": "obwohl",
+    "type": "conjunction",
+    "meaning_vi": "mặc dù",
+    "example_de": "Obwohl er krank war, ging er zur Arbeit.",
+    "example_vi": "Mặc dù bị ốm, anh ấy vẫn đi làm."
+   },
+   {
+    "word": "damit",
+    "type": "conjunction",
+    "meaning_vi": "để mà",
+    "example_de": "Ich spreche langsam, damit alle mich verstehen.",
+    "example_vi": "Tôi nói chậm để mọi người hiểu."
+   },
+   {
+    "word": "außerdem",
+    "type": "adverb",
+    "meaning_vi": "ngoài ra",
+    "example_de": "Die Wohnung ist teuer und außerdem zu klein.",
+    "example_vi": "Căn hộ đắt và ngoài ra còn quá nhỏ."
+   },
+   {
+    "word": "überzeugt",
+    "type": "adjective",
+    "meaning_vi": "tin chắc",
+    "example_de": "Ich bin davon überzeugt, dass es klappt.",
+    "example_vi": "Tôi tin chắc rằng việc đó sẽ thành công."
+   }
+  ],
+  "topic_vi": "Ý kiến & thảo luận"
+ }
+]

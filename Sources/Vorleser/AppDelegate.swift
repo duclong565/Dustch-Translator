@@ -70,6 +70,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         }
 
         VocabStore.shared.syncWidgetTheme(settings.theme.rawValue)
+        PackStore.shared.refill()
         settings.objectWillChange.sink { [weak self] _ in
             DispatchQueue.main.async {
                 guard let self else { return }
@@ -82,7 +83,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             DispatchQueue.main.async { self?.updateStatusIcon() }
         }.store(in: &cancellables)
         dueTimer = Timer.scheduledTimer(withTimeInterval: 1800, repeats: true) { [weak self] _ in
-            MainActor.assumeIsolated { self?.updateStatusIcon() }
+            MainActor.assumeIsolated {
+                PackStore.shared.refill() // a new day brings new words
+                self?.updateStatusIcon()
+            }
         }
 
         if !settings.onboarded || !SelectionReader.isTrusted {
@@ -319,7 +323,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         menu.addItem(.separator())
         let due = VocabStore.shared.dueCount
         let reviewTitle = due > 0 ? "Ôn tập 🃏 — \(due) từ đến hạn" : "Ôn tập 🃏"
-        for (title, tab, key) in [("Sổ từ 💗", SettingsTab.words, "w"), (reviewTitle, .review, "r"), ("Cài đặt…", .settings, ",")] {
+        for (title, tab, key) in [("Kho từ 📚", SettingsTab.packs, "k"), ("Sổ từ 💗", .words, "w"), (reviewTitle, .review, "r"), ("Cài đặt…", .settings, ",")] {
             let it = NSMenuItem(title: title, action: #selector(openTab(_:)), keyEquivalent: key)
             it.representedObject = tab.rawValue
             it.target = self
