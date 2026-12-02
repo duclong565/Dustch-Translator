@@ -141,3 +141,4 @@ Các lệnh render (`--preview`, `--lookup`, …) không ghi đè cài đặt c�
 - Dùng chung với bản Mac: `VocabStore.swift`, `PackStore.swift`, toàn bộ `Sources/VorleserWidget`, `Resources/Packs`. Không đưa AppKit/UIKit vào các file này.
 - App và widget trao đổi dữ liệu qua App Group `group.app.vorleser.ios`.
 - Team ký app để trong `ios/Config/Local.xcconfig` (không commit): `DEVELOPMENT_TEAM = XXXXXXXXXX`
+- Kiểm tra tự động (bấm qua app, đặt widget và đoán mạo từ): `DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer xcodebuild -project ios/Vorleser.xcodeproj -scheme Vorleser -destination "platform=iOS Simulator,name=VorleserTest" -derivedDataPath build/ios-dd CODE_SIGN_IDENTITY=- test`

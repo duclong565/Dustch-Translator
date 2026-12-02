@@ -143,7 +143,7 @@ struct WordsScreen: View {
             }
             .overlay { if shown.isEmpty { ContentUnavailableView(query.isEmpty ? "Sổ từ còn trống" : "Không tìm thấy", systemImage: "heart") } }
             .scrollContentBackground(.hidden).screen(p)
-            .searchable(text: $query, prompt: "Tìm từ hoặc nghĩa")
+            .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: "Tìm từ hoặc nghĩa")
             .navigationTitle("Sổ từ")
         }
     }
