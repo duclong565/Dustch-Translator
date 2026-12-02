@@ -41,12 +41,13 @@ enum WidgetData {
         (try? String(contentsOf: folder.appendingPathComponent("widget-theme.txt"), encoding: .utf8)) ?? "milk"
     }
 
-    /// The same five words all day, the ones waiting for review first.
+    /// The same few words all day (as many as the user learns per day, at least five), the ones waiting for review first.
     /// then words coming up next when the notebook is still short.
     static func today(_ all: [WidgetWord], now: Date) -> [WidgetWord] {
         let next = (try? JSONDecoder().decode([WidgetWord].self, from: Data(contentsOf: folder.appendingPathComponent("upcoming.json")))) ?? []
+        let count = (try? String(contentsOf: folder.appendingPathComponent("widget-count.txt"), encoding: .utf8)).flatMap { Int($0) } ?? 5
         let mine = all.sorted { ($0.due ?? .distantPast) < ($1.due ?? .distantPast) }
-        return Array((mine + next.map { w in var p = w; p.preview = true; return p }).prefix(5))
+        return Array((mine + next.map { w in var p = w; p.preview = true; return p }).prefix(count))
     }
 }
 

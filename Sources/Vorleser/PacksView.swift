@@ -21,11 +21,9 @@ struct PacksView: View {
                     .buttonStyle(.plain)
                 }
                 Spacer()
-                Toggle("Thêm \(PackStore.newPerDay) từ mới mỗi ngày", isOn: $packs.daily)
-                    .toggleStyle(.switch).controlSize(.small)
-                    .font(currentUI.font(12, .semibold))
             }
             .padding(.horizontal, 22)
+            DailyCountRow().padding(.horizontal, 22)
             ScrollView {
                 VStack(spacing: 8) {
                     ForEach(packs.topics(packs.level)) { topic in TopicCard(topic: topic, open: $open) }
@@ -34,6 +32,69 @@ struct PacksView: View {
             }
             .scrollIndicators(.hidden)
         }
+    }
+}
+
+/// "Từ mới mỗi ngày": presets, a number of your own, and an off switch.
+private struct DailyCountRow: View {
+    @ObservedObject private var packs = PackStore.shared
+    @ObservedObject private var vocab = VocabStore.shared
+    @ObservedObject private var settings = AppSettings.shared
+    @State private var custom = ""
+    @FocusState private var typing: Bool
+    private let presets = [2, 5, 10, 20]
+    private var t: Theme { settings.palette }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            HStack(spacing: 6) {
+                Text("Từ mới mỗi ngày").font(currentUI.font(13, .bold))
+                ForEach(presets, id: \.self) { n in
+                    let on = packs.perDay == n
+                    Button { typing = false; custom = ""; packs.perDay = n } label: {
+                        Text("\(n)").font(currentUI.font(13, .bold))
+                            .padding(.horizontal, 10).padding(.vertical, 4)
+                            .foregroundStyle(on ? Color.white : t.accent)
+                            .themedChip(t, fill: on ? t.accent : (t.isPixel ? t.card : t.accentSoft), stroke: t.isPixel ? t.outline : nil)
+                    }
+                    .buttonStyle(.plain)
+                }
+                // Drawn by hand: the system field turns black in dark mode, whatever the app's theme.
+                TextField("", text: $custom, prompt: Text("Tự nhập").foregroundStyle(t.subtext))
+                    .textFieldStyle(.plain).multilineTextAlignment(.center)
+                    .font(currentUI.font(13, .bold)).foregroundStyle(t.text)
+                    .padding(.horizontal, 8).padding(.vertical, 4).frame(width: 84)
+                    .themedChip(t, fill: t.card, stroke: typing || !custom.isEmpty ? t.accent : (t.isPixel ? t.outline : t.border))
+                    .focused($typing)
+                    .onSubmit(commit)
+                    .onChange(of: typing) { _, now in if !now { commit() } }
+                    .help("Từ \(PackStore.perDayRange.lowerBound) đến \(PackStore.perDayRange.upperBound), rồi bấm Enter")
+                Spacer(minLength: 0)
+                Toggle("", isOn: $packs.daily).toggleStyle(.switch).controlSize(.small).labelsHidden()
+                    .help("Bật hoặc tắt việc tự thêm từ mới")
+            }
+            .opacity(packs.daily ? 1 : 0.6)
+            Text(note).font(currentUI.font(11)).foregroundStyle(t.subtext).fixedSize(horizontal: false, vertical: true)
+        }
+        .onAppear { if !presets.contains(packs.perDay) { custom = "\(packs.perDay)" } }
+    }
+
+    private var note: String {
+        if !packs.daily { return "Đang tắt: app không tự thêm từ mới." }
+        if packs.isWaiting { return "Tạm ngừng thêm vì còn \(vocab.dueCount) từ chưa ôn. Ôn bớt thì app thêm tiếp." }
+        return packs.perDay > 10 ? "Nhiều từ mới thì số thẻ phải ôn mỗi ngày cũng tăng nhanh sau vài tuần."
+                                 : "Từ bạn tự lưu trong ngày cũng được tính vào số này."
+    }
+
+    /// Anything that isn't a number falls back to the current value.
+    private func commit() {
+        guard let n = Int(custom.trimmingCharacters(in: .whitespaces)) else {
+            custom = presets.contains(packs.perDay) ? "" : "\(packs.perDay)"
+            return
+        }
+        let v = min(max(n, PackStore.perDayRange.lowerBound), PackStore.perDayRange.upperBound)
+        if packs.perDay != v { packs.perDay = v }
+        custom = presets.contains(v) ? "" : "\(v)"
     }
 }
 

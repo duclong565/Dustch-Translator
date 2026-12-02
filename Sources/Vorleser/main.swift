@@ -45,10 +45,11 @@ if let i = CommandLine.arguments.firstIndex(of: "--marked"), i + 2 < CommandLine
     RunLoop.main.run()
 }
 
-// Debug: `CFFIXED_USER_HOME=/tmp/x Vorleser --packs-days 3` simulates days of new words. Only with a throwaway home.
+// Debug: `CFFIXED_USER_HOME=/tmp/x Vorleser --packs-days 3 [perDay]` simulates days of new words. Only with a throwaway home.
 if let i = CommandLine.arguments.firstIndex(of: "--packs-days"), i + 1 < CommandLine.arguments.count,
    ProcessInfo.processInfo.environment["CFFIXED_USER_HOME"] != nil {
     let packs = PackStore.shared, vocab = VocabStore.shared
+    if i + 2 < CommandLine.arguments.count, let n = Int(CommandLine.arguments[i + 2]) { packs.perDay = n }
     for day in 1...(Int(CommandLine.arguments[i + 1]) ?? 1) {
         UserDefaults.standard.removeObject(forKey: "packDay")
         let before = Set(vocab.words.map(\.id))

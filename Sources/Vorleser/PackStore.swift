@@ -25,12 +25,14 @@ struct PackTopic: Codable, Identifiable {
 final class PackStore: ObservableObject {
     static let shared = PackStore()
     static let levels = ["A1", "A2", "B1", "B2", "C1"]
-    static let newPerDay = 2
-    /// Don't pile new words on top of an unreviewed backlog.
-    static let maxWaiting = 10
+    static let perDayRange = 1...50
+    /// Don't pile new words on top of an unreviewed backlog: three days' worth, at least 10.
+    var maxWaiting: Int { max(10, perDay * 3) }
+    var isWaiting: Bool { daily && VocabStore.shared.dueCount >= maxWaiting }
 
     private let d = UserDefaults.standard
     @Published var level: String { didSet { if AppSettings.persist { d.set(level, forKey: "packLevel"); changed() } } }
+    @Published var perDay: Int { didSet { if AppSettings.persist { d.set(perDay, forKey: "packPerDay"); changed() } } }
     @Published var daily: Bool { didSet { if AppSettings.persist { d.set(daily, forKey: "packDaily"); changed() } } }
     @Published private(set) var skippedTopics: Set<String>
     @Published private(set) var known: Set<String>
@@ -38,6 +40,7 @@ final class PackStore: ObservableObject {
 
     private init() {
         level = d.string(forKey: "packLevel") ?? "A1"
+        perDay = min(max(d.object(forKey: "packPerDay") as? Int ?? 5, Self.perDayRange.lowerBound), Self.perDayRange.upperBound)
         daily = d.object(forKey: "packDaily") as? Bool ?? true
         skippedTopics = Set(d.stringArray(forKey: "packSkippedTopics") ?? [])
         known = Set(d.stringArray(forKey: "packKnown") ?? [])
@@ -122,7 +125,7 @@ final class PackStore: ObservableObject {
             if d.string(forKey: "packDay") != Self.today { d.set(Self.today, forKey: "packDay"); d.set(0, forKey: "packAdded") }
             let added = d.integer(forKey: "packAdded")
             let own = VocabStore.shared.words.filter { $0.source == nil && Calendar.current.isDateInToday($0.date) }.count
-            let room = min(Self.newPerDay - added - own, Self.maxWaiting - VocabStore.shared.dueCount)
+            let room = min(perDay - added - own, maxWaiting - VocabStore.shared.dueCount)
             if room > 0 {
                 let new = upcoming(room)
                 if !new.isEmpty {
@@ -132,7 +135,9 @@ final class PackStore: ObservableObject {
                 }
             }
         }
-        VocabStore.shared.writePreview(daily ? upcoming(5) : [])
+        // The widget rotates through the day's words: at least 5, at most 20.
+        let count = min(max(5, perDay), 20)
+        VocabStore.shared.writePreview(daily ? upcoming(count) : [], count: daily ? count : 5)
     }
 
     private func changed() {
