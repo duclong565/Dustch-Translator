@@ -1,7 +1,7 @@
-import AppKit
 import Foundation
-import UniformTypeIdentifiers
 import WidgetKit
+
+// Shared with the iPhone app (ios/): keep this file free of AppKit/UIKit.
 
 struct SavedWord: Codable, Identifiable, Equatable {
     var id = UUID()
@@ -32,12 +32,22 @@ final class VocabStore: ObservableObject {
     static let shared = VocabStore()
     @Published private(set) var words: [SavedWord] = []
 
-    private let url: URL = {
-        let dir = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-            .appendingPathComponent("Vorleser", isDirectory: true)
+    /// Debug renders never write settings.
+    static var persist = true
+
+    /// Where the notebook lives; the widgets read the same folder (WidgetData.folder).
+    static let folder: URL = {
+        #if os(iOS)
+        let base = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: "group.app.vorleser.ios")
+            ?? FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
+        #else
+        let base = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
+        #endif
+        let dir = base.appendingPathComponent("Vorleser", isDirectory: true)
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
-        return dir.appendingPathComponent("words.json")
+        return dir
     }()
+    private let url = VocabStore.folder.appendingPathComponent("words.json")
 
     private init() {
         if let data = try? Data(contentsOf: url),
@@ -121,28 +131,4 @@ final class VocabStore: ObservableObject {
     }
 
     var dueCount: Int { words.filter(\.isDue).count }
-
-    /// CSV that Anki imports directly (header lines tell Anki the separator and that fields contain HTML).
-    func exportCSV() {
-        let panel = NSSavePanel()
-        panel.nameFieldStringValue = "so-tu-tieng-duc.csv"
-        panel.allowedContentTypes = [.commaSeparatedText]
-        NSApp.activate()
-        guard panel.runModal() == .OK, let dest = panel.url else { return }
-        func q(_ s: String) -> String { "\"" + s.replacingOccurrences(of: "\"", with: "\"\"") + "\"" }
-        var lines = ["#separator:Semicolon", "#html:true", "#columns:Front;Back"]
-        for w in words {
-            var back = w.translation
-            if let p = w.plural { back += "<br>Pl. \(p)" }
-            if let ipa = w.ipa { back += "<br>[\(ipa)]" }
-            if let s = w.sentence {
-                back += "<br><br>„" + s.replacingOccurrences(of: w.word, with: "<b>\(w.word)</b>") + "“"
-            } else if let ex = w.example {
-                back += "<br><i>\(ex)</i>"
-                if let tr = w.exampleTranslation { back += "<br>\(tr)" }
-            }
-            lines.append(q(w.display) + ";" + q(back))
-        }
-        try? lines.joined(separator: "\n").write(to: dest, atomically: true, encoding: .utf8)
-    }
 }

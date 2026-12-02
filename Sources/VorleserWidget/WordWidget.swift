@@ -17,14 +17,21 @@ struct WidgetWord: Codable, Equatable {
     var pluralOnly: Bool?
     /// From the built-in lists, not in the notebook yet.
     var preview: Bool?
+
+    var display: String { [article, word].compactMap { $0 }.joined(separator: " ") }
 }
 
 /// Reads the app's own files. The extension is sandboxed, with a read-only exception for this one folder
 /// (App Groups would need a paid team ID).
 enum WidgetData {
     static var folder: URL {
+        #if os(iOS)
+        let base = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: "group.app.vorleser.ios")
+        return (base ?? FileManager.default.temporaryDirectory).appendingPathComponent("Vorleser")
+        #else
         let home = getpwuid(getuid()).flatMap { String(validatingCString: $0.pointee.pw_dir) } ?? NSHomeDirectory()
         return URL(fileURLWithPath: home).appendingPathComponent("Library/Application Support/Vorleser")
+        #endif
     }
 
     static func words() -> [WidgetWord] {
@@ -101,34 +108,6 @@ struct WordProvider: TimelineProvider {
     }
 }
 
-struct WidgetPalette {
-    let top, bottom, text, sub, der, die, das, verb: Color
-    let pixel: Bool
-
-    static func named(_ n: String) -> WidgetPalette {
-        switch n {
-        case "night": WidgetPalette(top: c(0x2E1A29), bottom: c(0x3D1F36), text: c(0xFFE8F1), sub: c(0xDDA6BF),
-                                    der: c(0x8DBDFF), die: c(0xFF8DBA), das: c(0x6FE0B8), verb: c(0xC9A7F5), pixel: false)
-        case "pixel": WidgetPalette(top: c(0xFFF3F8), bottom: c(0xFCE4F0), text: c(0x5B2343), sub: c(0x8A5573),
-                                    der: c(0x4A6BE8), die: c(0xD9448A), das: c(0x1F8A66), verb: c(0x8050C4), pixel: true)
-        default: WidgetPalette(top: c(0xFFF6FA), bottom: c(0xFFE2EE), text: c(0x5A2A41), sub: c(0x8F5570),
-                               der: c(0x2F6FDC), die: c(0xE0357C), das: c(0x148060), verb: c(0x8050C4), pixel: false)
-        }
-    }
-
-    private static func c(_ h: UInt32) -> Color {
-        Color(.sRGB, red: Double((h >> 16) & 255) / 255, green: Double((h >> 8) & 255) / 255, blue: Double(h & 255) / 255)
-    }
-
-    func color(_ article: String?) -> Color {
-        switch article { case "der": der; case "die": die; case "das": das; default: verb }
-    }
-
-    func font(_ size: CGFloat, _ weight: Font.Weight) -> Font {
-        pixel ? .custom("VT323", fixedSize: size * 1.25) : .system(size: size, weight: weight, design: .rounded)
-    }
-}
-
 struct WordView: View {
     let entry: WordEntry
     let medium: Bool
@@ -174,19 +153,63 @@ struct WordView: View {
 private struct WordWidgetBody: View {
     let entry: WordEntry
     @Environment(\.widgetFamily) private var family
+
+    @ViewBuilder private var content: some View {
+        #if os(iOS)
+        switch family {
+        case .accessoryRectangular: LockScreenWord(word: entry.word)
+        case .accessoryInline: Text(entry.word.map { "\($0.display): \($0.translation)" } ?? "Vorleser")
+        default: WordView(entry: entry, medium: family != .systemSmall)
+        }
+        #else
+        WordView(entry: entry, medium: family != .systemSmall)
+        #endif
+    }
+
     var body: some View {
         let p = WidgetPalette.named(entry.theme)
-        WordView(entry: entry, medium: family != .systemSmall)
+        content
             .containerBackground(for: .widget) { LinearGradient(colors: [p.top, p.bottom], startPoint: .top, endPoint: .bottom) }
             .widgetURL(URL(string: "vorleser://review"))
     }
 }
 
+#if os(iOS)
+/// Lock screen: the system draws it in one colour, so the article is told apart by weight, not hue.
+struct LockScreenWord: View {
+    let word: WidgetWord?
+    var body: some View {
+        VStack(alignment: .leading, spacing: 1) {
+            if let w = word {
+                Text("\(Text(w.article.map { $0 + " " } ?? "").fontWeight(.regular))\(Text(w.word).fontWeight(.heavy))")
+                    .font(.system(size: 18, design: .rounded)).lineLimit(1).minimumScaleFactor(0.5).widgetAccentable()
+                Text(w.translation).font(.system(size: 14, weight: .semibold, design: .rounded)).lineLimit(1).minimumScaleFactor(0.7)
+                if let s = w.sentence ?? w.example {
+                    Text(s).font(.system(size: 11, design: .rounded)).foregroundStyle(.secondary).lineLimit(1)
+                }
+            } else {
+                Text("Vorleser").font(.headline)
+                Text("Mở app để thêm từ").font(.caption)
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+}
+#endif
+
 struct WordWidget: Widget {
+    private var families: [WidgetFamily] {
+        #if os(iOS)
+        [.systemSmall, .systemMedium, .accessoryRectangular, .accessoryInline]
+        #else
+        [.systemSmall, .systemMedium]
+        #endif
+    }
+
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: "word", provider: WordProvider()) { WordWidgetBody(entry: $0) }
             .configurationDisplayName("Từ lúc này")
             .description("Từ trong Sổ từ của bạn, đổi mỗi nửa giờ.")
-            .supportedFamilies([.systemSmall, .systemMedium])
+            .supportedFamilies(families)
     }
 }

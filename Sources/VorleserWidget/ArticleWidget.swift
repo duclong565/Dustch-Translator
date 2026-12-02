@@ -198,7 +198,7 @@ struct ArticleWidget: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: "article", provider: ArticleProvider()) { ArticleWidgetBody(entry: $0) }
             .configurationDisplayName("Đoán der/die/das")
-            .description("Bấm đoán mạo từ ngay trên màn hình nền.")
+            .description("Bấm đoán mạo từ ngay trên widget.")
             .supportedFamilies([.systemSmall, .systemMedium])
     }
 }

@@ -4,6 +4,7 @@ import SwiftUI
 PixelFonts.register()
 if CommandLine.arguments.contains(where: { ["--preview", "--preview-settings", "--lookup", "--is-german", "--doctor", "--probe-ax", "--marked"].contains($0) }) {
     AppSettings.persist = false
+    VocabStore.persist = false
 }
 
 // Debug: `Vorleser --lookup Haus ging schön` prints parsed dictionary info and exits.

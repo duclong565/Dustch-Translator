@@ -1,0 +1,2 @@
+// DEVELOPMENT_TEAM goes into Local.xcconfig (not committed), so choosing a team never dirties the repo.
+#include? "Local.xcconfig"

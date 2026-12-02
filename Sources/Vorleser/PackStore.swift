@@ -1,5 +1,6 @@
 import Foundation
-import WidgetKit
+
+// Shared with the iPhone app (ios/): keep this file free of AppKit/UIKit.
 
 struct PackWord: Codable, Identifiable, Equatable {
     var word: String
@@ -31,9 +32,9 @@ final class PackStore: ObservableObject {
     var isWaiting: Bool { daily && VocabStore.shared.dueCount >= maxWaiting }
 
     private let d = UserDefaults.standard
-    @Published var level: String { didSet { if AppSettings.persist { d.set(level, forKey: "packLevel"); changed() } } }
-    @Published var perDay: Int { didSet { if AppSettings.persist { d.set(perDay, forKey: "packPerDay"); changed() } } }
-    @Published var daily: Bool { didSet { if AppSettings.persist { d.set(daily, forKey: "packDaily"); changed() } } }
+    @Published var level: String { didSet { if VocabStore.persist { d.set(level, forKey: "packLevel"); changed() } } }
+    @Published var perDay: Int { didSet { if VocabStore.persist { d.set(perDay, forKey: "packPerDay"); changed() } } }
+    @Published var daily: Bool { didSet { if VocabStore.persist { d.set(daily, forKey: "packDaily"); changed() } } }
     @Published private(set) var skippedTopics: Set<String>
     @Published private(set) var known: Set<String>
     private var cache: [String: [PackTopic]] = [:]

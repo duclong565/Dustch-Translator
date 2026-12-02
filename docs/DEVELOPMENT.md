@@ -134,3 +134,10 @@ Các lệnh render (`--preview`, `--lookup`, …) không ghi đè cài đặt c�
 - `Resources/Packs/*.json`: danh sách từ theo trình độ. `PackStore` chọn từ mới mỗi ngày và ghi `upcoming.json` và `widget-count.txt` để widget luôn đủ từ.
 - Thử nhiều ngày mà không đụng Sổ từ thật: `CFFIXED_USER_HOME=/tmp/x .build/release/Vorleser --packs-days 7`
 - Xem giao diện: `.build/release/Vorleser --preview-settings out.png packs [pixel]`
+
+## Bản iPhone (`ios/`)
+
+- Mở `ios/Vorleser.xcodeproj` trong Xcode. Project do `python3 ios/make-project.py` tạo ra: thêm hay đổi tên file thì sửa danh sách trong script rồi chạy lại.
+- Dùng chung với bản Mac: `VocabStore.swift`, `PackStore.swift`, toàn bộ `Sources/VorleserWidget`, `Resources/Packs`. Không đưa AppKit/UIKit vào các file này.
+- App và widget trao đổi dữ liệu qua App Group `group.app.vorleser.ios`.
+- Team ký app để trong `ios/Config/Local.xcconfig` (không commit): `DEVELOPMENT_TEAM = XXXXXXXXXX`
