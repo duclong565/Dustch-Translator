@@ -21,7 +21,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     /// Last selection auto mode skipped as "not German" — offered in the menu so a skip is never a mystery.
     private var lastSkipped: (text: String, context: String?, point: NSPoint, at: Date)?
     private var lastSkipHint = Date.distantPast
-    private var dueTimer: Timer?
+    private var dayTimer: Timer?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         vlog.notice("launch: trusted=\(SelectionReader.isTrusted, privacy: .public) mode=\(self.settings.mode.rawValue, privacy: .public) paused=\(self.settings.paused, privacy: .public)")
@@ -79,15 +79,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
                 VocabStore.shared.syncWidgetTheme(self.settings.theme.rawValue)
             }
         }.store(in: &cancellables)
-        // Cards due for review show as a small number next to the menu bar icon.
-        VocabStore.shared.$words.sink { [weak self] _ in
-            DispatchQueue.main.async { self?.updateStatusIcon() }
-        }.store(in: &cancellables)
-        dueTimer = Timer.scheduledTimer(withTimeInterval: 1800, repeats: true) { [weak self] _ in
-            MainActor.assumeIsolated {
-                PackStore.shared.refill() // a new day brings new words
-                self?.updateStatusIcon()
-            }
+        dayTimer = Timer.scheduledTimer(withTimeInterval: 1800, repeats: true) { _ in
+            MainActor.assumeIsolated { PackStore.shared.refill() } // a new day brings new words
         }
 
         if !settings.onboarded || !SelectionReader.isTrusted {
@@ -225,10 +218,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     }
 
     private func updateStatusIcon() {
-        let due = VocabStore.shared.dueCount
-        statusItem.button?.imagePosition = .imageLeading
-        statusItem.button?.title = due > 0 ? "\(due)" : ""
-        statusItem.button?.font = .monospacedDigitSystemFont(ofSize: 11, weight: .semibold)
         if settings.palette.isPixel, !settings.paused, let img = NSImage.pixelHeart(settings.palette) {
             img.isTemplate = false
             statusItem.button?.image = img
