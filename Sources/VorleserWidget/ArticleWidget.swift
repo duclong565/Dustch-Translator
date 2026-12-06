@@ -120,6 +120,8 @@ struct ArticleProvider: TimelineProvider {
 struct ArticleView: View {
     let entry: ArticleEntry
     let medium: Bool
+    /// Tinted and clear widget styles paint all content in one colour: a solid fill would hide its label.
+    @Environment(\.widgetRenderingMode) private var renderingMode
 
     var body: some View {
         let p = WidgetPalette.named(entry.theme)
@@ -176,8 +178,10 @@ struct ArticleView: View {
         Text(s).font(p.font(14, .heavy)).foregroundStyle(color)
             .frame(maxWidth: .infinity).frame(height: 30)
             .background {
-                if p.pixel { Rectangle().fill(.white).overlay(Rectangle().strokeBorder(color, lineWidth: 2)) }
-                else { Capsule().fill(color.opacity(0.14)) }
+                if p.pixel {
+                    Rectangle().fill(renderingMode == .fullColor ? .white : color.opacity(0.14))
+                        .overlay(Rectangle().strokeBorder(color, lineWidth: 2))
+                } else { Capsule().fill(color.opacity(0.14)) }
             }
             .contentShape(Rectangle())
     }
