@@ -86,6 +86,36 @@ if let i = CommandLine.arguments.firstIndex(of: "--is-german") {
     exit(0)
 }
 
+// Debug: `Vorleser --ocr-check` checks how text lines from a screen capture are joined.
+if CommandLine.arguments.contains("--ocr-check") {
+    precondition(ScreenText.join(["Arztbesuch vor-", "legen."]) == "Arztbesuch vorlegen.")
+    precondition(ScreenText.join(["Vor-", "und Nachname"]) == "Vor- und Nachname")
+    precondition(ScreenText.join(["E-Mail-", "Adresse"]) == "E-Mail-Adresse")
+    precondition(ScreenText.join(["Ich heiße", "Anna."]) == "Ich heiße Anna.")
+    precondition(SelectionReader.normalize(ScreenText.join(["Kühlschrank"])) == "Kühlschrank")
+    precondition(SelectionReader.normalize(ScreenText.join([])) == nil)
+    precondition(SelectionReader.normalize(ScreenText.join(["12:30", "—"])) == nil)
+    print("ocr-check ok")
+    exit(0)
+}
+
+// Debug: `Vorleser --ocr image.png` prints the lines read from an image, then the text that would be looked up.
+if let i = CommandLine.arguments.firstIndex(of: "--ocr"), i + 1 < CommandLine.arguments.count {
+    let url = URL(fileURLWithPath: CommandLine.arguments[i + 1])
+    Task {
+        do {
+            let lines = try await ScreenText.recognize(url)
+            lines.forEach { print($0) }
+            print("→", SelectionReader.normalize(ScreenText.join(lines)) ?? "nil")
+            exit(0)
+        } catch {
+            print("ocr failed:", error)
+            exit(1)
+        }
+    }
+    RunLoop.main.run()
+}
+
 // Debug: `Vorleser --preview-settings out.png [pixel|night] [words]` renders the settings window.
 if let i = CommandLine.arguments.firstIndex(of: "--preview-settings") {
     let args = Array(CommandLine.arguments[(i + 1)...])
