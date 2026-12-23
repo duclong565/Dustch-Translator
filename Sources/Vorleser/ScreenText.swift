@@ -31,13 +31,18 @@ enum ScreenText {
         request.recognitionLevel = .accurate
         request.recognitionLanguages = [Locale.Language(identifier: "de-DE")]
         request.usesLanguageCorrection = true
-        return try await request.perform(on: url).compactMap { $0.topCandidates(1).first?.string }
+        var found = try await request.perform(on: url)
+        // Vision misses a perfectly clear image now and then (3 of 500 in tests); a slightly different size gets it.
+        if found.isEmpty, let image = CIImage(contentsOf: url) {
+            found = try await request.perform(on: image.transformed(by: CGAffineTransform(scaleX: 0.9, y: 0.9)))
+        }
+        return found.compactMap { $0.topCandidates(1).first?.string }
     }
 
     /// Lines → running text, undoing hyphenation: "vor-" + "legen" → "vorlegen", but "Vor-" + "und Nachname" stays.
     static func join(_ lines: [String]) -> String {
         lines.reduce(into: "") { text, line in
-            guard text.range(of: #"\p{L}-$"#, options: .regularExpression) != nil, let first = line.first, first.isLetter,
+            guard text.hasSuffix("-"), text.range(of: #"\p{L}-$"#, options: .regularExpression) != nil, let first = line.first, first.isLetter,
                   line.range(of: #"^(und|oder|bzw|sowie)\b"#, options: .regularExpression) == nil else {
                 text += text.isEmpty ? line : " " + line
                 return

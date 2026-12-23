@@ -222,7 +222,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             } else if let text = SelectionReader.normalize(raw) {
                 present(text, at: p, speak: settings.autoSpeak)
             } else {
-                bubble.showHint("🙈 Không thấy chữ trong vùng này", at: p)
+                bubble.showHint("🙈 Không thấy chữ, thử kéo khung sát chữ hơn nhé", at: p)
             }
         }
     }

@@ -120,7 +120,7 @@ Thông báo:
 |---|---|---|
 | Chưa có quyền | `🔒 Cần quyền Ghi màn hình (bật xong hãy mở lại Vorleser)` | `Mở Cài đặt`, hiện 8 giây |
 | OCR chưa khởi động xong | `⏳ Đang chuẩn bị nhận chữ lần đầu, chờ chút nhé` | không, hiện 30 giây |
-| Không thấy chữ | `🙈 Không thấy chữ trong vùng này` | không |
+| Không thấy chữ | `🙈 Không thấy chữ, thử kéo khung sát chữ hơn nhé` | không |
 | Quá dài | `✂️ Nhiều chữ quá, chọn vùng nhỏ hơn nhé` | không |
 
 - [ ] **Step 3: Nối vào app**

@@ -30,7 +30,7 @@ Không làm: dịch đè lên ảnh, dịch phụ đề liên tục, bản iPhon
 | Tình huống | Xử lý |
 |---|---|
 | Bấm Esc khi đang chọn | Thoát, không báo lỗi |
-| Không thấy chữ | „🙈 Không thấy chữ trong vùng này“ |
+| Không thấy chữ | „🙈 Không thấy chữ, thử kéo khung sát chữ hơn nhé“ |
 | Quá 800 ký tự | Báo chọn vùng nhỏ hơn |
 | Chưa có quyền Ghi màn hình | Giải thích, có nút mở đúng trang Cài đặt hệ thống |
 | Bấm phím lần nữa khi đang chụp | Bỏ qua |
