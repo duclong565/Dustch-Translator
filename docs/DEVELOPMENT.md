@@ -66,6 +66,7 @@ flowchart LR
 Sources/Vorleser/
   AppDelegate.swift      menu bar, phím tắt, điều phối chung
   SelectionReader.swift  lấy vùng chọn (AX / ⌘C), lấy câu xung quanh, lọc ngôn ngữ, theo dõi chuột
+  ScreenText.swift       chụp vùng màn hình (⌃⌥S), nhận chữ bằng Vision, nối từ ngắt dòng
   Wiktionary.swift       tải + parse de.wiktionary (từ gốc, giống, số nhiều, IPA, nghĩa…), cache
   ContextSense.swift     chọn nghĩa theo câu (AI trên máy + luật ngữ pháp), động từ tách
   Translator.swift       Apple Translation, dự phòng Google, cache
@@ -102,6 +103,8 @@ $B --lookup heiße Bank ging                          # in ra các nghĩa gốc 
 $B --preview out.png heiße --context "Ich heiße Anna" # render panel ra ảnh PNG (thêm `en`, `night`, `pixel` nếu muốn)
 $B --preview-settings out.png pixel card             # render cửa sổ Cài đặt (hoặc `words`)
 $B --is-german "Tôi tên là Anna" "Wie geht es dir?"  # thử bộ lọc ngôn ngữ của chế độ tự động
+$B --ocr-check                                       # kiểm tra cách nối dòng sau khi nhận chữ
+$B --ocr anh.png                                     # in ra chữ đọc được từ ảnh (lần đầu mất khoảng 30 giây)
 $B --demo Haus --switch-lang --check-layout          # mở panel thật và kiểm tra layout
 
 log stream --predicate 'subsystem == "app.vorleser"'  # xem log khi app đang chạy

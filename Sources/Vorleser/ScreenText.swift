@@ -1,8 +1,30 @@
-import Foundation
+import AppKit
 import Vision
 
 /// German text from an image, for places where text can't be selected (scans, videos, slides).
 enum ScreenText {
+    static func openPermissionSettings() {
+        if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_ScreenCapture") {
+            NSWorkspace.shared.open(url)
+        }
+    }
+
+    /// The system's own crosshair. Returns a temporary PNG the caller deletes, nil when cancelled.
+    static func captureRegion() async -> URL? {
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent("vorleser-\(UUID().uuidString).png")
+        let p = Process()
+        p.executableURL = URL(fileURLWithPath: "/usr/sbin/screencapture")
+        p.arguments = ["-i", "-s", "-x", url.path]
+        await withCheckedContinuation { done in
+            p.terminationHandler = { _ in done.resume() }
+            do { try p.run() } catch {
+                vlog.error("screencapture failed to start: \(error.localizedDescription, privacy: .public)")
+                done.resume() // the handler never runs if launch fails
+            }
+        }
+        return FileManager.default.fileExists(atPath: url.path) ? url : nil
+    }
+
     /// On-device OCR, one string per line. The very first call on a Mac takes ~25 s, later ones ~0.1 s.
     static func recognize(_ url: URL) async throws -> [String] {
         var request = RecognizeTextRequest()

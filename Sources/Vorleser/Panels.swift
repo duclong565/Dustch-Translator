@@ -314,7 +314,8 @@ final class BubbleController {
         panel.contentView = hosting
         panel.hasShadow = !AppSettings.shared.palette.isPixel
         let size = hosting.fittingSize
-        panel.setFrame(NSRect(x: p.x + 8, y: p.y + 6, width: size.width, height: size.height), display: true)
+        let maxX = NSScreen.screens.first { NSMouseInRect(p, $0.frame, false) }?.visibleFrame.maxX ?? .infinity
+        panel.setFrame(NSRect(x: min(p.x + 8, maxX - size.width), y: p.y + 6, width: size.width, height: size.height), display: true)
         panel.alphaValue = 1
         panel.orderFrontRegardless()
         panel.invalidateShadow()

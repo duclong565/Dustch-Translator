@@ -164,7 +164,7 @@ struct GeneralSettingsView: View {
                     Toggle("Tự đọc to khi panel hiện ra", isOn: $settings.autoSpeak)
                     Toggle("Chỉ tự bật với chữ tiếng Đức (bỏ qua tiếng Việt, tiếng Anh, code)", isOn: $settings.germanOnly)
                     Toggle("Dùng ⌘C dự phòng khi app không cho đọc vùng chọn", isOn: $settings.copyFallback)
-                    Text("Phím tắt mọi lúc: **⌃⌥D** tra + đọc · **⌃⌥T** chỉ dịch (không đọc) · **Esc** đóng panel.")
+                    Text("Phím tắt mọi lúc: **⌃⌥D** tra + đọc · **⌃⌥T** chỉ dịch (không đọc) · **⌃⌥S** chụp vùng để dịch · **Esc** đóng panel.")
                         .font(currentUI.font(11)).foregroundStyle(t.subtext)
                 }
                 Card(title: "🔊 Giọng đọc") {

@@ -75,6 +75,7 @@ Khi học tiếng Đức, gặp từ không biết đọc thì phải copy, mở
 - **Xuất CSV** để nhập vào Anki.
 
 ### 🎀 Tiện
+- **Chụp vùng để dịch** (`⌃⌥S`): chữ trong ảnh, PDF scan, phụ đề, slide… không bôi đen được thì kéo khung quanh chữ, app nhận chữ ngay trên máy rồi mở panel như thường. Lần đầu dùng cần bật quyền **Ghi màn hình** rồi mở lại app; các tính năng khác không cần quyền này.
 - 3 chế độ: *bôi đen là hiện ngay*, *hiện 2 nút nhỏ 🔊 / 文A* (giống GG Dịch), hoặc *chỉ dùng phím tắt*.
 - Ở chế độ tự động, app **chỉ bật lên với chữ tiếng Đức**: bôi đen tiếng Việt, tiếng Anh hay code thì không làm phiền.
 - Ghim 📌 panel, lịch sử tra gần đây trên menu bar, tự mở khi đăng nhập máy.
@@ -96,6 +97,7 @@ App tự kiểm tra bản mới mỗi ngày bằng [Sparkle](https://sparkle-pro
 | Bôi đen / double-click | Tra từ (tùy theo chế độ đang chọn) |
 | `⌃⌥D` | Tra và đọc chữ đang bôi đen |
 | `⌃⌥T` | Chỉ dịch, không đọc |
+| `⌃⌥S` | Kéo khung quanh chữ không bôi đen được để tra và dịch |
 | `Esc` / click ra ngoài | Đóng panel |
 
 ## Cài đặt
@@ -118,6 +120,7 @@ Dành cho người phát triển, xem **[docs/DEVELOPMENT.md](docs/DEVELOPMENT.m
 |---|---|
 | Đọc to (giọng Apple) | Trên máy |
 | Dịch (khi đã tải gói Apple) | Trên máy |
+| Nhận chữ từ vùng chụp (`⌃⌥S`) | Trên máy, ảnh bị xoá ngay. Chữ nhận được thì tra và dịch như khi bôi đen |
 | Dịch câu để hiểu ngữ cảnh | Apple (trên máy) hoặc Google |
 | AI trên máy (tuỳ chọn, mặc định tắt) | Trên máy |
 | Tra từ điển | Gửi **từ** đang tra tới `de.wiktionary.org` (lưu cache 14 ngày trong `~/Library/Caches/Vorleser`) |
@@ -137,7 +140,7 @@ Kiến trúc, build, ký app, phát hành cập nhật, sao lưu khoá và các 
 |---|---|
 | Bôi đen mà không có gì xảy ra | Kiểm tra quyền Trợ năng. Nếu đã bật mà vẫn không chạy: vào Cài đặt của app → **🔧 Sửa quyền** (app tự xoá mục quyền cũ rồi xin lại, bạn chỉ cần bật lại công tắc). |
 | Đã bật quyền mà app vẫn báo thiếu (máy mới cài) | Thường do mở app thẳng từ thư mục **Downloads**: macOS chạy một bản sao tạm (*App Translocation*). Vorleser tự phát hiện và đề nghị **chuyển vào Applications rồi mở lại**. Bấm đồng ý là xong. |
-| Không bắt được chữ trong terminal hoặc một vài app | App đó không cho đọc vùng chọn, dùng `⌃⌥D` (sẽ dùng ⌘C dự phòng). |
+| Không bắt được chữ trong terminal hoặc một vài app | App đó không cho đọc vùng chọn, dùng `⌃⌥D` (sẽ dùng ⌘C dự phòng), hoặc `⌃⌥S` để chụp vùng chữ. |
 | Bản dịch ghi nguồn „Google“ | Tải gói ngôn ngữ Apple trong Cài đặt để dịch offline. |
 | Không có thẻ „🧠 Trong câu này“ | Cần câu xung quanh: bôi đen cả câu rồi bấm vào chip của từ, hoặc dùng app/trình duyệt cho đọc ngữ cảnh. |
 

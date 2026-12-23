@@ -14,6 +14,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private let watcher = SelectionWatcher()
     private var hotKey: HotKey?
     private var translateHotKey: HotKey?
+    private var captureHotKey: HotKey?
+    /// The crosshair is up: its drag must not count as a text selection.
+    private var capturing = false
+    private var ocrReady = false
     private var settingsWindow: NSWindow?
     private var trustTimer: Timer?
     private var lastText = ""
@@ -33,6 +37,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         }
         translateHotKey = HotKey(keyCode: kVK_ANSI_T, modifiers: controlKey | optionKey, id: 2) { [weak self] in
             self?.lookupFromHotkey(speak: false)
+        }
+        captureHotKey = HotKey(keyCode: kVK_ANSI_S, modifiers: controlKey | optionKey, id: 3) { [weak self] in
+            self?.captureAndLookUp()
+        }
+        // The first OCR on a Mac takes ~25 s: get it over with before it's needed. Any image will do.
+        Task {
+            if let icon = Bundle.main.url(forResource: "AppIcon", withExtension: "icns") { _ = try? await ScreenText.recognize(icon) }
+            ocrReady = true
+            vlog.notice("ocr: ready")
         }
 
         watcher.onSelectionGesture = { [weak self] p, multi in self?.handleSelectionGesture(at: p, multiClick: multi) }
@@ -120,7 +133,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     private func handleSelectionGesture(at p: NSPoint, multiClick: Bool) {
         vlog.debug("selection gesture paused=\(self.settings.paused, privacy: .public) mode=\(self.settings.mode.rawValue, privacy: .public)")
-        guard !settings.paused, settings.mode != .hotkeyOnly else { return }
+        guard !capturing, !settings.paused, settings.mode != .hotkeyOnly else { return }
         SelectionReader.read(allowCopy: settings.copyFallback) { [weak self] raw, around in
             guard let self else { return }
             guard let raw, let text = SelectionReader.normalize(raw) else {
@@ -163,13 +176,54 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
                         self?.openSettings(tab: .settings)
                     }
                 } else {
-                    self.bubble.showHint("🙈 Chưa thấy chữ nào được bôi đen", at: p)
+                    self.bubble.showHint("🙈 Chưa thấy chữ nào được bôi đen", button: "Chụp vùng này", at: p, duration: 6) { [weak self] in
+                        self?.captureAndLookUp()
+                    }
                 }
                 return
             }
             // Looked up right after auto mode skipped it → the filter was wrong; trust this text next time.
             if let s = self.lastSkipped, s.text == text { SelectionReader.rememberAsGerman(text); self.lastSkipped = nil }
             self.present(text, context: around, at: p, speak: speak)
+        }
+    }
+
+    /// ⌃⌥S: drag a frame around text that can't be selected, read it, look it up.
+    @objc private func captureAndLookUp() {
+        guard !capturing else { return }
+        guard CGPreflightScreenCaptureAccess() else {
+            vlog.notice("capture: no screen recording permission")
+            CGRequestScreenCaptureAccess()
+            bubble.showHint("🔒 Cần quyền Ghi màn hình (bật xong hãy mở lại Vorleser)", button: "Mở Cài đặt",
+                            at: NSEvent.mouseLocation, duration: 8) { ScreenText.openPermissionSettings() }
+            return
+        }
+        capturing = true
+        bubble.hide()
+        Task {
+            // screencapture sends the shot to the clipboard while ⌃ is held, and ⌃ is part of our hotkey.
+            while !NSEvent.modifierFlags.isDisjoint(with: [.control, .option]) { try? await Task.sleep(for: .milliseconds(20)) }
+            let shot = await ScreenText.captureRegion()
+            let p = NSEvent.mouseLocation
+            defer { if let shot { try? FileManager.default.removeItem(at: shot) } }
+            // Esc in mid-drag: the button is still down. The watcher reports a drag 0.12 s after mouse-up.
+            while NSEvent.pressedMouseButtons & 1 != 0 { try? await Task.sleep(for: .milliseconds(20)) }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { self.capturing = false }
+            guard let shot else { return }
+
+            if !ocrReady { bubble.showHint("⏳ Đang chuẩn bị nhận chữ lần đầu, chờ chút nhé", at: p, duration: 30) }
+            var raw = ""
+            do { raw = ScreenText.join(try await ScreenText.recognize(shot)) } catch {
+                vlog.error("capture: OCR failed: \(error.localizedDescription, privacy: .public)")
+            }
+            vlog.notice("capture: read len=\(raw.count, privacy: .public)")
+            if raw.count > 800 { // normalize's limit
+                bubble.showHint("✂️ Nhiều chữ quá, chọn vùng nhỏ hơn nhé", at: p)
+            } else if let text = SelectionReader.normalize(raw) {
+                present(text, at: p, speak: settings.autoSpeak)
+            } else {
+                bubble.showHint("🙈 Không thấy chữ trong vùng này", at: p)
+            }
         }
     }
 
@@ -279,6 +333,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         translateOnly.keyEquivalentModifierMask = [.control, .option]
         translateOnly.target = self
         menu.addItem(translateOnly)
+
+        let capture = NSMenuItem(title: "Chụp vùng để dịch", action: #selector(captureAndLookUp), keyEquivalent: "s")
+        capture.keyEquivalentModifierMask = [.control, .option]
+        capture.target = self
+        menu.addItem(capture)
 
         let langItem = NSMenuItem(title: "Dịch sang", action: nil, keyEquivalent: "")
         let langMenu = NSMenu()
